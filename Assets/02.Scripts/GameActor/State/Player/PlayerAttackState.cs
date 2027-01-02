@@ -61,6 +61,8 @@ namespace UPlayGround.State
         // 후딜(리커버리) 꼬리 구간에선 Combat에 Recovery를 합성해 적 AI가 Punish 기회로 인식하게 한다.
         protected override ActorStateTag StateTagsCore
             => IsInRecoveryTail() ? (ActorStateTag.Combat | ActorStateTag.Recovery) : ActorStateTag.Combat;
+        public override bool IsExecutingSkill => _currentAttack?.attackKind == AttackKind.SkillAttack;
+
         public override bool CanPlayHitReaction(in UPlayGround.Combat.HitContext hit)
             => base.CanPlayHitReaction(hit) && (! (playerActor?.Techniques?.RollingBlade == true) || hit.DefenseType == AttackDefenseType.Unblockable) && (hit.DefenseType == AttackDefenseType.Unblockable || !(playerActor?.Techniques?.StormResistance > 0)) && (!_shelteredCast ||
                 hit.DefenseType == AttackDefenseType.Unblockable || !(playerActor.Techniques?.ChantScale < 1f));

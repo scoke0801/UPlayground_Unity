@@ -19,7 +19,7 @@ namespace UPlayGround.State
         protected override ActorStateTag StateTagsCore => ActorStateTag.Combat;
 
         private const float DEFAULT_DURATION = 1.2f;
-        private const float DEFAULT_DAMAGE_BY_MAX_HP_RATE = 0.2f;
+        private const float DEFAULT_DAMAGE = 400f;
         // 폴백은 임팩트 모션 이벤트가 끝내 발화하지 않을 때를 위한 백스톱이므로
         // duration에 근접한 늦은 시각으로 잡아 이벤트가 항상 우선되게 한다.
         private const float DEFAULT_FALLBACK_HIT_TIME = 1.0f;
@@ -39,7 +39,15 @@ namespace UPlayGround.State
         private ulong _sequence;
         private float _windup, _arrival, _nextEcho;
         private bool _linked;
+        private SpecialBreakAttackAsset.RangedShot _shot;
+        private Transform _muzzle;
+        private IParticleEffectService _pool;
+        private ParticleSystem _shotFx;
+        private bool _released;
+        private Vector3 _shotPosition;
         public bool IsDashing { get; private set; }
+        // 교대 잔상은 발사 이벤트를 즉시 피해로 해석하므로 착탄까지 원래 공격자가 소유한다.
+        public bool IsTransitionLocked => IsDashing || (_shot != null && !_applied);
         public override bool GrantsInvincibility => IsDashing && _attackData.linkDash.invincible;
         private float _remainingDuration;
         private float _elapsedTime;
@@ -75,7 +83,9 @@ namespace UPlayGround.State
             var combat = playerActor.GetCombat();
             combat?.RefreshCombatState();
             _attackData = combat?.SpecialBreakAttackData;
-            if (combat != null && combat.IsRemote(_targetMonster))
+            _shot = combat?.BreakShot;
+            _linked = combat != null && combat.IsLinkedBreak(_targetMonster);
+            if (_shot != null || _linked)
             {
                 var gauge = _targetMonster.BreakGauge;
                 _sequence = gauge.ExposureSequence;
@@ -85,7 +95,10 @@ namespace UPlayGround.State
                     return;
                 }
                 _lockedGauge = gauge;
-                IsDashing = _linked = true;
+            }
+            if (_linked && _shot == null)
+            {
+                IsDashing = true;
                 var dash = _attackData.linkDash;
                 _windup = dash.anticipation;
                 float distance = Vector3.ProjectOnPlane(_target.position - playerActor.transform.position, Vector3.up).magnitude;
@@ -101,7 +114,7 @@ namespace UPlayGround.State
             }
             controller.MotionWarp?.ClearTarget();
             FreezeSurroundingEnemies();
-            BeginAttack(true);
+            BeginAttack(_shot == null);
         }
 
         private void BeginAttack(bool slide)
@@ -116,6 +129,16 @@ namespace UPlayGround.State
             playerActor.GetPlayerEquipment()?.SetMainWeaponDrawn(true);
             FaceTarget();
             if (slide) PrepareSlideTarget();
+            if (_shot != null)
+            {
+                // 왼손 소켓을 별도로 등록하지 않은 활 모델도 손의 실제 시위 높이를 따른다.
+                if (!playerActor.TryGetSocket(_shot.socket, out _muzzle)
+                    && _shot.socket == ActorSocketType.LeftHand
+                    && playerActor.Animator.GetAnimator is { isHuman: true } rig)
+                    _muzzle = rig.GetBoneTransform(HumanBodyBones.LeftHand);
+                Services.TryGet(out _pool);
+                PlayShotFx(_shot.focus, MuzzlePosition);
+            }
             PlayCameraSequence();
 
             var targetController = _targetMonster.GetComponent<ActorMovementController>();
@@ -129,7 +152,7 @@ namespace UPlayGround.State
                     VictimMaxKnockbackSpeed));
 
             var animState = playerActor.Animator.PlayMotion(GetMotionKey(), 0.15f);
-            if (animState != null)
+            if (animState != null && _shot == null)
                 animState.OwnedEvents.OnEnd = Finish;
         }
 
@@ -139,6 +162,7 @@ namespace UPlayGround.State
                 CameraManager.Instance.StopCameraSnapshotSequence(_attackData.cameraProfile);
 
             if (_lockedGauge) _lockedGauge.UnlockExposure(_sequence);
+            StopShotFx(true);
             if (IsDashing) CameraManager.Instance.SetApproachFeedback(null, 0);
             IsDashing = false;
             UnfreezeSurroundingEnemies();
@@ -148,14 +172,13 @@ namespace UPlayGround.State
 
         public override void UpdateState(float deltaTime)
         {
+            if (IsTransitionLocked && !HasLockedTarget())
+            {
+                Finish();
+                return;
+            }
             if (IsDashing)
             {
-                if (!_targetMonster || !_targetMonster.isActiveAndEnabled || !_targetMonster.IsAlive()
-                    || !_lockedGauge || !_lockedGauge.ExposureLocked || _lockedGauge.ExposureSequence != _sequence)
-                {
-                    Finish();
-                    return;
-                }
                 var dash = _attackData.linkDash;
                 if (_windup > 0)
                 {
@@ -192,8 +215,14 @@ namespace UPlayGround.State
             }
             _elapsedTime += deltaTime;
 
-            if (!_applied && _elapsedTime >= FallbackHitTime)
-                ApplySpecialBreakAttack();
+            if (!_applied && !_released && _elapsedTime >= FallbackHitTime)
+                TriggerAttack();
+
+            if (_shot != null && !_applied)
+            {
+                if (_released) AdvanceShot(deltaTime);
+                else if (_shotFx) _shotFx.transform.position = MuzzlePosition;
+            }
 
             _remainingDuration -= deltaTime;
             if (_remainingDuration <= 0f)
@@ -216,6 +245,12 @@ namespace UPlayGround.State
 
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
+            if (_shot != null)
+            {
+                currentVelocity = motor.GroundingStatus.IsStableOnGround
+                    ? Vector3.zero : Vector3.Project(currentVelocity, motor.CharacterUp);
+                return;
+            }
             if (IsDashing)
             {
                 currentVelocity = _windup > 0 ? Vector3.zero : _approach.Step(motor.TransientPosition, deltaTime);
@@ -245,7 +280,69 @@ namespace UPlayGround.State
 
         public void ApplySpecialBreakAttackFromMotionEvent()
         {
+            TriggerAttack();
+        }
+
+        private bool HasLockedTarget() =>
+            _targetMonster && _targetMonster.isActiveAndEnabled && _targetMonster.IsAlive()
+            && _lockedGauge && _lockedGauge.ExposureLocked && _lockedGauge.ExposureSequence == _sequence;
+
+        private Vector3 MuzzlePosition => _muzzle && _shot.socket == ActorSocketType.Weapon
+            ? _muzzle.TransformPoint(_shot.offset)
+            : (_muzzle ? _muzzle.position : playerActor.transform.position + Vector3.up)
+                + playerActor.transform.TransformDirection(_shot.offset);
+
+        private void TriggerAttack()
+        {
+            if (IsDashing || _released || _applied) return;
+            if (_shot == null)
+            {
+                ApplySpecialBreakAttack();
+                return;
+            }
+            if (!HasLockedTarget()) return;
+            _released = true;
+            StopShotFx(true);
+            _shotPosition = MuzzlePosition;
+            PlayShotFx(_shot.flight, _shotPosition);
+        }
+
+        private void AdvanceShot(float deltaTime)
+        {
+            // 탄은 시각 효과만 담당한다. 모션 이벤트와 시간 예비 경로 모두 이 지점에서 한 번만 판정한다.
+            var aim = _targetMonster.BreakAimPoint;
+            float distance = Vector3.Distance(_shotPosition, aim);
+            float step = Mathf.Max(_shot.speed, distance / Mathf.Max(_remainingDuration, .001f)) * deltaTime;
+            var next = Vector3.MoveTowards(_shotPosition, aim, step);
+            if (Physics.Linecast(_shotPosition, next, playerActor.GetCombat().BreakObstacleMask,
+                QueryTriggerInteraction.Ignore))
+            {
+                Finish();
+                return;
+            }
+            _shotPosition = next;
+            if (_shotFx) _shotFx.transform.position = next;
+            if (next != aim) return;
+            StopShotFx(false);
             ApplySpecialBreakAttack();
+        }
+
+        private void PlayShotFx(GameObject prefab, Vector3 position)
+        {
+            if (!prefab || _pool == null) return;
+            _shotFx = _pool.RentParticles(prefab, 2);
+            if (!_shotFx) return;
+            _shotFx.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            Vector3 direction = _targetMonster.BreakAimPoint - position;
+            _shotFx.transform.SetPositionAndRotation(position, direction.sqrMagnitude > .001f
+                ? Quaternion.LookRotation(direction) : playerActor.transform.rotation);
+            _shotFx.Play(true);
+        }
+
+        private void StopShotFx(bool clear)
+        {
+            if (_shotFx) _pool.ReturnParticles(_shotFx, clear);
+            _shotFx = null;
         }
 
         private void ApplySpecialBreakAttack()
@@ -257,15 +354,14 @@ namespace UPlayGround.State
 
             _targetMonster.OnTakeSpecialBreakAttack(
                 playerActor,
-                DamageByMaxHpRate,
-                FixedDamage,
-                MinReferenceHealth);
+                Damage,
+                _shot?.contact);
 
             var feedback = _linked ? _attackData.linkDash : null;
             CombatFeedbackDispatcher.ApplyPlayerSpecialBreakImpactFeedback(
                 playerActor,
                 _targetMonster,
-                _targetMonster.transform.position,
+                _shot != null ? _shotPosition : _targetMonster.transform.position,
                 feedback?.impactStop ?? HitStopDuration,
                 HitStopScale,
                 feedback?.globalStop ?? GlobalHitStopDuration,
@@ -380,9 +476,7 @@ namespace UPlayGround.State
 
         private float Duration => _attackData != null ? Mathf.Max(0.1f, _attackData.duration) : DEFAULT_DURATION;
         private float FallbackHitTime => _attackData != null ? Mathf.Max(0f, _attackData.fallbackHitTime) : DEFAULT_FALLBACK_HIT_TIME;
-        private float DamageByMaxHpRate => _attackData != null ? Mathf.Max(0f, _attackData.damageByMaxHpRate) : DEFAULT_DAMAGE_BY_MAX_HP_RATE;
-        private float FixedDamage => _attackData != null ? Mathf.Max(0f, _attackData.fixedDamage) : 0f;
-        private float MinReferenceHealth => _attackData != null ? Mathf.Max(0f, _attackData.minReferenceHealth) : 0f;
+        private float Damage => _attackData != null ? Mathf.Max(0f, _attackData.damage) : DEFAULT_DAMAGE;
         private float HitStopDuration => _attackData != null ? Mathf.Max(0f, _attackData.hitStopDuration) : 0.08f;
         private float StartDistance => _attackData != null ? Mathf.Max(0f, _attackData.startDistance) : DEFAULT_START_DISTANCE;
         private float SlideDuration => _attackData != null ? Mathf.Max(0f, _attackData.slideDuration) : DEFAULT_SLIDE_DURATION;

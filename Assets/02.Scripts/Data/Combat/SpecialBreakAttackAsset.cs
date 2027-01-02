@@ -54,6 +54,31 @@ namespace UPlayGround.Data.Combat
 
         public LinkDash linkDash = new();
 
+        /// <summary>제자리에서 발사하는 무기의 사거리와 연출. 발사 시점은 무기별 브레이크 모션이 정한다.</summary>
+        [System.Serializable]
+        public sealed class RangedShot
+        {
+            public WeaponType weapon;
+            [Min(.1f)] public float range;
+            [Min(.1f)] public float speed;
+            public ActorSocketType socket;
+            public Vector3 offset;
+            public GameObject focus;
+            public GameObject flight;
+            public ContactFeedbackSO contact;
+        }
+
+        public RangedShot[] rangedShots;
+
+        /// <summary>등록되지 않은 무기는 기존 근접 접근 규칙을 유지한다.</summary>
+        public RangedShot GetShot(WeaponType weapon)
+        {
+            if (rangedShots != null)
+                foreach (var shot in rangedShots)
+                    if (shot != null && shot.weapon == weapon) return shot;
+            return null;
+        }
+
         [Header("Target Reaction")]
         [Tooltip("특수 브레이크 피해자 모션 시작 시 공격자 반대 방향으로 밀려나는 거리.")]
         [Min(0f)] public float victimKnockbackDistance = 0.75f;
@@ -63,10 +88,8 @@ namespace UPlayGround.Data.Combat
         [Min(0f)] public float victimMaxKnockbackSpeed = 7f;
 
         [Header("Damage")]
-        [Min(0f)] public float damageByMaxHpRate = 0.2f;
-        [Min(0f)] public float fixedDamage = 0f;
-        [Tooltip("비율 피해 계산용 기준 HP 하한. 최대 HP가 이 값보다 '낮은' 적만 이 HP를 가진 것처럼 계산해 약한 적의 타격감을 보장한다. 따라서 버프하려는 약한 적의 HP보다 '높게' 잡아야 동작한다(이하로 잡으면 아무 적에게도 적용되지 않음). 즉사를 피하려면 (기준HP × 피해율 + 고정 피해)가 가장 약한 적의 HP보다 작아야 한다. 예: 최약체 120HP·피해율 0.2 → 기준HP는 120 초과 600 미만. (0이면 비활성)")]
-        [Min(0f)] public float minReferenceHealth = 0f;
+        [Tooltip("일반 공격과 같은 기본 피해. 공격력·치명타 배율·속성과 적의 방어·취약 배율이 곱해진다. 항상 치명타다.")]
+        [Min(0f)] public float damage = 400f;
 
         [Header("Feedback")]
         [Min(0f)] public float hitStopDuration = 0.08f;

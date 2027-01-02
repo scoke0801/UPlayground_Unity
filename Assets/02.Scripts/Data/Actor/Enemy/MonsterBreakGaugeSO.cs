@@ -1,4 +1,5 @@
 using UnityEngine;
+using UPlayGround.Animation;
 using UPlayGround.Data.EnumType;
 
 namespace UPlayGround.Data.Enemy
@@ -44,6 +45,20 @@ namespace UPlayGround.Data.Enemy
         [Range(0f, 1f)] public float resetGaugeRatioOnExpire = 0.25f;
         [Tooltip("특수 브레이크 공격으로 소비했을 때 이미 깎인 비율. 0이면 잔량 100%로 재시작")]
         [Range(0f, 1f)] public float resetGaugeRatioOnSpecialAttack = 0f;
+
+        [Header("무너짐 (특수 브레이크 공격 적중 뒤)")]
+        [Tooltip("특수 브레이크 공격을 맞고 아무것도 못 하는 시간. 0이면 기존처럼 넘어진다.")]
+        [Min(0f)] public float collapseSeconds = 0f;
+        [Tooltip("무너진 동안 받는 피해 배율. 다른 취약 배율과 겹치면 큰 쪽 하나만 적용된다.")]
+        [Min(1f)] public float collapseDamageMultiplier = 1.3f;
+        [Tooltip("무너진 동안 유지할 자세. 비우면 액터의 기절 모션을 쓴다.")]
+        public MotionSetAsset collapseMotion;
+
+        [Header("반복 브레이크")]
+        [Tooltip("특수 브레이크 공격에 성공할 때마다 처음 게이지의 이 비율만큼 최대치가 커진다. 저지로 연 브레이크는 세지 않는다.")]
+        [Min(0f)] public float gaugeGrowthPerBreak = 0f;
+        [Tooltip("커진 게이지의 상한. 처음 게이지의 배수다.")]
+        [Min(1f)] public float gaugeGrowthCap = 1f;
 
         [Header("Grade")]
         public MonsterBreakGradePolicy gradePolicy = new MonsterBreakGradePolicy();

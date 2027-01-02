@@ -71,14 +71,15 @@ namespace UPlayGround.Combat
             DefenseResult defense = DefenseResolver.ResolvePlayerDefense(defenseQuery, hit);
 
             float remaining = 1f;
-            if (victim != null && victim.Techniques is { WardCapacity: > 0f } techniques &&
+            float ward = victim != null ? victim.WardCapacity : 0f;
+            if (ward > 0f &&
                 hit.DefenseType != AttackDefenseType.Unblockable &&
                 defense.Outcome is not (DefenseOutcome.Invincible or DefenseOutcome.PerfectDodge) &&
-                (!techniques.UsesShield || defense.Outcome == DefenseOutcome.None))
+                (victim.Techniques?.UsesShield != true || defense.Outcome == DefenseOutcome.None))
             {
                 float incoming = DamageResolver.ResolvePlayerDamage(victim, hit,
                     defense.Outcome is not (DefenseOutcome.GuardBreak or DefenseOutcome.Block)).FinalDamage;
-                defense = defense.WithWard(incoming, techniques.WardCapacity);
+                defense = defense.WithWard(incoming, ward);
                 if (incoming > 0) remaining -= defense.WardAbsorbed / incoming;
             }
             if (!defense.ShouldApplyDamage)
@@ -110,13 +111,7 @@ namespace UPlayGround.Combat
             if (!defense.ShouldApplyDamage)
                 return CombatResult.Build(hit, defense, default, ReactionDecision.None, ResourceChangeSet.Empty);
 
-            DamageResult damage = request.IsSpecialBreak
-                ? DamageResolver.ResolveSpecialBreakDamage(
-                    victim,
-                    request.SpecialDamageByMaxHpRate,
-                    request.SpecialFixedDamage,
-                    request.SpecialMinReferenceHealth)
-                : DamageResolver.ResolveMonsterDamage(victim, hit, breakGauge);
+            DamageResult damage = DamageResolver.ResolveMonsterDamage(victim, hit, breakGauge);
             return BuildDamageResult(hit, defense, damage);
         }
 

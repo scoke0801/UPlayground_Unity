@@ -5,6 +5,8 @@ using UPlayGround.Components;
 using UPlayGround.Data;
 using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
+using UPlayGround.MovementController;
+using UPlayGround.State;
 
 namespace UPlayGround.Combat.Tests
 {
@@ -32,6 +34,57 @@ namespace UPlayGround.Combat.Tests
             => ReactionResolver.ResolveMonsterReaction(
                 new MonsterReactionQuery(poiseBroken, canReact, true, false, grade, Policy),
                 Hit(AttackReactionType.Airborne, force));
+
+        [TestCase(AttackReactionType.Light, false)]
+        [TestCase(AttackReactionType.Hit, false)]
+        [TestCase(AttackReactionType.Heavy, false)]
+        [TestCase(AttackReactionType.KnockBack, false)]
+        [TestCase(AttackReactionType.Pull, false)]
+        [TestCase(AttackReactionType.Airborne, true)]
+        [TestCase(AttackReactionType.Knockdown, true)]
+        [TestCase(AttackReactionType.Grab, true)]
+        [TestCase(AttackReactionType.Stun, true)]
+        public void 스킬_중에는_제압만_피격_반응을_허용한다(AttackReactionType reaction, bool allowed)
+        {
+            var root = new GameObject("스킬 피격 검사");
+            root.SetActive(false);
+            try
+            {
+                var controller = root.AddComponent<PlayerMovementController>();
+                var ground = new PlayerAttackState(controller);
+                var air = new PlayerJumpAttackState(controller);
+                var enemy = new EnemyAttackState(controller, root.AddComponent<EnemyCombat>(), null, null);
+                var attack = new AttackData { attackKind = AttackKind.SkillAttack };
+                const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance
+                    | System.Reflection.BindingFlags.NonPublic;
+                typeof(PlayerAttackState).GetField("_currentAttack", flags).SetValue(ground, attack);
+                typeof(PlayerJumpAttackState).GetField("_attackData", flags).SetValue(air, attack);
+                typeof(EnemyAttackState).GetField("_currentSkill", flags).SetValue(enemy, new AbilityAttackInfo());
+                typeof(EnemyAttackState).GetField("_isAttackActive", flags).SetValue(enemy, true);
+
+                var hit = Hit(reaction);
+                Assert.That(ground.CanPlayHitReaction(hit), Is.EqualTo(allowed));
+                Assert.That(air.CanPlayHitReaction(hit), Is.EqualTo(allowed));
+                Assert.That(enemy.CanPlayHitReaction(hit), Is.EqualTo(allowed));
+
+                attack.attackKind = AttackKind.NormalAttack;
+                Assert.That(ground.CanPlayHitReaction(hit), Is.True);
+                Assert.That(air.CanPlayHitReaction(hit), Is.True);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        [Test]
+        public void 스킬_보호_중에도_경직치가_무너지면_기절한다()
+        {
+            var decision = ReactionResolver.ResolveMonsterReaction(
+                new MonsterReactionQuery(true, false, false, false), Hit(AttackReactionType.Light));
+            Assert.That(decision.ShouldEnterState, Is.True);
+            Assert.That(decision.TargetState, Is.EqualTo(CombatReactionState.Stun));
+        }
 
         [TestCase(MonsterActorGrade.Normal)]
         [TestCase(MonsterActorGrade.Weak)]

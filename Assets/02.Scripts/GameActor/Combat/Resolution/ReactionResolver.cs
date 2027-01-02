@@ -54,6 +54,11 @@ namespace UPlayGround.Combat
 
     public static class ReactionResolver
     {
+        // 경직치 고갈과 사망은 피격 리액션과 별도로 처리한다.
+        public static bool CanInterruptSkill(AttackReactionType reaction)
+            => reaction is AttackReactionType.Stun or AttackReactionType.Airborne
+                or AttackReactionType.Knockdown or AttackReactionType.Grab;
+
         public static ReactionDecision ResolvePlayerReaction(
             in PlayerReactionQuery query,
             in HitContext hit)

@@ -59,11 +59,27 @@ MonoBehaviour:
   startDistance: 1.5
   maxSlideSpeed: 18
   slideDuration: 0.25
+  rangedShots:
+  - weapon: 5
+    range: 12
+    speed: 36
+    socket: 1
+    offset: {x: 0, y: 0.04, z: 0.08}
+    focus: {fileID: 5130049925714294016, guid: c89957e180790504093eaeff1c2ee856, type: 3}
+    flight: {fileID: 2264789507976381435, guid: bd8c12b8d3b2d6c4a8f25ea420a306c7, type: 3}
+    contact: {fileID: 11400000, guid: 26d9da8285364c74fa7b24b71ceed35a, type: 2}
+  - weapon: 4
+    range: 12
+    speed: 31
+    socket: 6
+    offset: {x: 0, y: 0.73, z: 0}
+    focus: {fileID: 1918477310515474556, guid: 301e97077e6cc8243a08c94c612931a0, type: 3}
+    flight: {fileID: 7602899915613703942, guid: 59a2fd4bbace65b44941f15bc848ff1f, type: 3}
+    contact: {fileID: 11400000, guid: ffbae3bc5cdbaf64e908421d7064af17, type: 2}
   victimKnockbackDistance: 0.75
   victimKnockbackDuration: 0.18
   victimMaxKnockbackSpeed: 7
-  damageByMaxHpRate: 0.2
-  fixedDamage: 0
+  damage: 400
   hitStopDuration: 0.12
   startVfxKey: 
   hitVfxKey: 

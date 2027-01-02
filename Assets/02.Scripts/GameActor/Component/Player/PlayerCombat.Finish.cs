@@ -102,6 +102,11 @@ namespace UPlayGround.Components
 
         internal LayerMask BreakObstacleMask => _attackAssistObstacleLayers;
 
+        internal SpecialBreakAttackAsset.RangedShot BreakShot => _equipment && _specialBreakAttackData
+            ? _specialBreakAttackData.GetShot(_equipment.GetMainWeaponType()) : null;
+
+        internal bool IsLinkedBreak(MonsterActor enemy) => enemy.BreakGauge.HasLink && IsRemote(enemy);
+
         public bool IsRemote(MonsterActor enemy)
         {
             Vector3 delta = enemy.transform.position - transform.position;
@@ -118,10 +123,22 @@ namespace UPlayGround.Components
             Vector3 flat = new Vector3(delta.x, 0, delta.z);
             if (flat.sqrMagnitude <= .001f) return false;
             bool linked = enemy.BreakGauge.HasLink;
+            var shot = BreakShot;
+            var dash = _specialBreakAttackData?.linkDash;
+            if (shot != null)
+            {
+                if (delta.sqrMagnitude > shot.range * shot.range
+                    || (!linked && Vector3.Angle(transform.forward, flat) > _specialBreakAttackData.searchAngle)
+                    || (linked && (dash == null || !dash.Allows(delta, true,
+                        _playerActor.PlayerController.Motor.GroundingStatus.IsStableOnGround, false)))) return false;
+
+                // 사격은 몸이 통과할 공간 대신 발사선이 열려 있는지 확인한다.
+                return !Physics.Linecast(transform.position + Vector3.up, enemy.BreakAimPoint,
+                    BreakObstacleMask, QueryTriggerInteraction.Ignore);
+            }
             if (!IsRemote(enemy) && !linked)
                 return Vector3.Angle(transform.forward, flat) <= (_specialBreakAttackData != null
                     ? _specialBreakAttackData.searchAngle : _specialBreakAttackSearchAngle);
-            var dash = _specialBreakAttackData?.linkDash;
             var motor = _playerActor.PlayerController.Motor;
             if (dash == null || !dash.Allows(delta, linked, motor.GroundingStatus.IsStableOnGround, false))
                 return false;

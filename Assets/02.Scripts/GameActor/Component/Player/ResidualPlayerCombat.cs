@@ -89,9 +89,7 @@ namespace UPlayGround.Components
         private bool _showCharacterOnDamageFloater;
         private MonsterActor _finishTarget;
         private MonsterActor _specialBreakTarget;
-        private float _specialBreakDamageByMaxHpRate;
-        private float _specialBreakFixedDamage;
-        private float _specialBreakMinReferenceHealth;
+        private float _specialBreakDamage;
         private CombatHitboxSet _hitboxSet;
         // 명시적 범위 판정 윈도우의 단일 소유자. 부착형 그룹 저장소(_hitboxSet)와 책임을 분리한다.
         private readonly CombatCollisionSession _collisionSession = new();
@@ -126,9 +124,7 @@ namespace UPlayGround.Components
             _showCharacterOnDamageFloater = showCharacterOnDamageFloater;
             _finishTarget = snapshot.FinishTarget;
             _specialBreakTarget = snapshot.SpecialBreakTarget;
-            _specialBreakDamageByMaxHpRate = snapshot.SpecialBreakDamageByMaxHpRate;
-            _specialBreakFixedDamage = snapshot.SpecialBreakFixedDamage;
-            _specialBreakMinReferenceHealth = snapshot.SpecialBreakMinReferenceHealth;
+            _specialBreakDamage = snapshot.SpecialBreakDamage;
             _homingReachRange = snapshot.HomingReachRange;
             _homingReachAngle = snapshot.HomingReachAngle;
             _warpSearchRange = snapshot.WarpSearchRange;
@@ -318,12 +314,10 @@ namespace UPlayGround.Components
                 return;
             }
 
-            Debug.Log($"[ResidualAttack] SpecialBreak event applied. target={_specialBreakTarget.name}, rate={_specialBreakDamageByMaxHpRate}, fixed={_specialBreakFixedDamage}");
+            Debug.Log($"[ResidualAttack] SpecialBreak event applied. target={_specialBreakTarget.name}, damage={_specialBreakDamage}");
             _specialBreakTarget.OnTakeSpecialBreakAttack(
                 _ownerPlayer,
-                _specialBreakDamageByMaxHpRate,
-                _specialBreakFixedDamage,
-                _specialBreakMinReferenceHealth);
+                _specialBreakDamage);
         }
 
         private void PerformHitDetection()

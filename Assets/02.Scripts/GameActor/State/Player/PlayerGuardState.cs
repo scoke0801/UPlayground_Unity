@@ -255,7 +255,7 @@ namespace UPlayGround.State
 
             if (isPerfectGuard)
             {
-                _combat.NotifyDefenseSucceeded(DefenseOutcome.PerfectGuard);
+                _combat.NotifyDefenseSucceeded(DefenseOutcome.PerfectGuard, incomingAttack.attacker);
                 var rules = _combat.DefenseController?.Rules;
                 if (incomingAttack.attacker is MonsterActor attacker && (rules == null || !incomingAttack.isProjectile))
                 {

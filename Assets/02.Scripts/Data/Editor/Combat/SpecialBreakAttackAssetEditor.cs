@@ -16,9 +16,7 @@ namespace UPlayGround.Editor
         SerializedProperty _startDistance;
         SerializedProperty _maxSlideSpeed;
         SerializedProperty _slideDuration;
-        SerializedProperty _damageByMaxHpRate;
-        SerializedProperty _fixedDamage;
-        SerializedProperty _minReferenceHealth;
+        SerializedProperty _damage;
         SerializedProperty _hitStopDuration;
         SerializedProperty _hitStopScale;
         SerializedProperty _globalHitStopDuration;
@@ -41,9 +39,7 @@ namespace UPlayGround.Editor
             _startDistance = serializedObject.FindProperty("startDistance");
             _maxSlideSpeed = serializedObject.FindProperty("maxSlideSpeed");
             _slideDuration = serializedObject.FindProperty("slideDuration");
-            _damageByMaxHpRate = serializedObject.FindProperty("damageByMaxHpRate");
-            _fixedDamage = serializedObject.FindProperty("fixedDamage");
-            _minReferenceHealth = serializedObject.FindProperty("minReferenceHealth");
+            _damage = serializedObject.FindProperty("damage");
             _hitStopDuration = serializedObject.FindProperty("hitStopDuration");
             _hitStopScale = serializedObject.FindProperty("hitStopScale");
             _globalHitStopDuration = serializedObject.FindProperty("globalHitStopDuration");
@@ -79,18 +75,14 @@ namespace UPlayGround.Editor
                 EditorGUILayout.PropertyField(_maxSlideSpeed, new GUIContent("최대 슬라이드 속도"));
                 EditorGUILayout.PropertyField(_slideDuration, new GUIContent("슬라이드 시간"));
                 EditorGUILayout.PropertyField(serializedObject.FindProperty("linkDash"), new GUIContent("연계 돌진"), true);
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("rangedShots"), new GUIContent("제자리 원거리 공격"), true);
             }
 
             DrawSection("피해 / 피드백", new Color(1f, 0.45f, 0.25f));
             using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
             {
-                EditorGUILayout.PropertyField(_damageByMaxHpRate, new GUIContent("최대 HP 피해율"));
-                EditorGUILayout.PropertyField(_fixedDamage, new GUIContent("고정 피해"));
-                EditorGUILayout.PropertyField(_minReferenceHealth, new GUIContent("기준 HP 하한"));
-                if (_minReferenceHealth.floatValue <= 0f)
-                    EditorGUILayout.HelpBox("기준 HP 하한이 0이면 최대 HP 비율을 그대로 사용합니다. 약한 적의 타격감을 높이려면 가장 약한 적의 HP 근처 값을 넣으세요.", MessageType.None);
-                else
-                    EditorGUILayout.HelpBox($"최대 HP가 {_minReferenceHealth.floatValue:0}보다 낮은 적은 {_minReferenceHealth.floatValue:0} HP로 간주해 비율 피해를 계산합니다. 즉, 최소 {_minReferenceHealth.floatValue * _damageByMaxHpRate.floatValue:0} + 고정 피해가 보장됩니다.", MessageType.Info);
+                EditorGUILayout.PropertyField(_damage, new GUIContent("기본 피해"));
+                EditorGUILayout.HelpBox("일반 공격과 같은 공식을 씁니다. 공격력·치명타 배율·속성과 적의 방어·취약 배율이 곱해지고 항상 치명타입니다.", MessageType.None);
                 EditorGUILayout.PropertyField(_hitStopDuration, new GUIContent("히트스톱 시간"));
                 EditorGUILayout.PropertyField(_hitStopScale, new GUIContent("히트스톱 스케일"));
                 EditorGUILayout.PropertyField(_globalHitStopDuration, new GUIContent("전역 펄스 시간"));

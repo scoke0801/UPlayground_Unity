@@ -914,7 +914,7 @@ namespace UPlayGround.Components
 
         public void SetupSpecialBreakAttackData(SpecialBreakAttackAsset specialBreakAttack, MonsterActor target)
         {
-            // 어셋 누락 시 매직 디폴트(20% MaxHP)로 일반 모션을 발화하지 않도록 fail-fast.
+            // 어셋 누락 시 임의의 기본 피해로 일반 모션을 발화하지 않도록 fail-fast.
             // 상태 진입은 호출부에서 막지 못해도, 여기서 데미지 흐름을 끊는다.
             if (specialBreakAttack == null)
             {
@@ -925,12 +925,10 @@ namespace UPlayGround.Components
             ClearResidualAttackContext();
             _currentAttackInfoBase = null;
             _currentSpecialBreakTarget = target;
-            _currentSpecialBreakDamageByMaxHpRate = Mathf.Max(0f, specialBreakAttack.damageByMaxHpRate);
-            _currentSpecialBreakFixedDamage = Mathf.Max(0f, specialBreakAttack.fixedDamage);
-            _currentSpecialBreakMinReferenceHealth = Mathf.Max(0f, specialBreakAttack.minReferenceHealth);
+            _currentSpecialBreakDamage = Mathf.Max(0f, specialBreakAttack.damage);
             _currentAttackData = new AttackData
             {
-                damage = _currentSpecialBreakFixedDamage,
+                damage = _currentSpecialBreakDamage,
                 poiseDamage = 0f,
                 breakDamage = 0f,
                 interruptActions = PlayerInterruptAction.None,

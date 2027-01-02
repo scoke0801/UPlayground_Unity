@@ -109,54 +109,6 @@ namespace UPlayGround.Combat
                 criticalMultiplier > 1f ? FloatStyle.Critical : FloatStyle.Normal);
         }
 
-        public static DamageResult ResolveSpecialBreakDamage(
-            float maxHealth,
-            float damageByMaxHpRate,
-            float fixedDamage,
-            float minReferenceHealth)
-        {
-            // 최대 HP가 기준 HP보다 낮으면 기준 HP를 가진 것처럼 계산해 비율 피해의 하한을 보장한다.
-            float effectiveHealth = Mathf.Max(Mathf.Max(0f, maxHealth), Mathf.Max(0f, minReferenceHealth));
-            float rateDamage = effectiveHealth * Mathf.Max(0f, damageByMaxHpRate);
-            float baseDamage = Mathf.Max(0f, fixedDamage) + rateDamage;
-
-            return new DamageResult(
-                baseDamage,
-                baseDamage,
-                attackerPower: 1f,
-                defenseRate: 0f,
-                damageTakenMultiplier: 1f,
-                criticalMultiplier: 1f,
-                isCritical: true,
-                FloatStyle.Critical);
-        }
-
-        public static DamageResult ResolveSpecialBreakDamage(
-            MonsterActor target,
-            float damageByMaxHpRate,
-            float fixedDamage,
-            float minReferenceHealth)
-        {
-            DamageResult baseResult = ResolveSpecialBreakDamage(
-                target != null ? target.MaxHealth : 0f,
-                damageByMaxHpRate,
-                fixedDamage,
-                minReferenceHealth);
-            float codexMultiplier = target != null
-                ? Svc.MonsterCodexReader?.GetDamageDealtMultiplier(target.ActorId) ?? 1f
-                : 1f;
-
-            return new DamageResult(
-                baseResult.BaseDamage,
-                baseResult.FinalDamage * codexMultiplier,
-                baseResult.AttackerPower,
-                baseResult.DefenseRate,
-                codexMultiplier,
-                baseResult.CriticalMultiplier,
-                baseResult.IsCritical,
-                baseResult.FloaterStyle);
-        }
-
         private static float ResolveCriticalMultiplier(float multiplier)
             => multiplier > 1f ? multiplier : 1f;
 

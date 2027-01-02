@@ -21,9 +21,7 @@ namespace UPlayGround.Components
         public readonly Quaternion Rotation;
         public readonly MonsterActor FinishTarget;
         public readonly MonsterActor SpecialBreakTarget;
-        public readonly float SpecialBreakDamageByMaxHpRate;
-        public readonly float SpecialBreakFixedDamage;
-        public readonly float SpecialBreakMinReferenceHealth;
+        public readonly float SpecialBreakDamage;
         // 캐릭터 공통 호밍/워프 reach — 잔상은 스왑 후에도 살아있어 활성 PlayerCombat을 라이브로 읽을 수 없으므로 스냅샷 시점 값을 캡처한다.
         public readonly float HomingReachRange;
         public readonly float HomingReachAngle;
@@ -46,9 +44,7 @@ namespace UPlayGround.Components
             Quaternion rotation,
             MonsterActor finishTarget,
             MonsterActor specialBreakTarget,
-            float specialBreakDamageByMaxHpRate,
-            float specialBreakFixedDamage,
-            float specialBreakMinReferenceHealth,
+            float specialBreakDamage,
             float homingReachRange,
             float homingReachAngle,
             float warpSearchRange,
@@ -71,9 +67,7 @@ namespace UPlayGround.Components
             Rotation = rotation;
             FinishTarget = finishTarget;
             SpecialBreakTarget = specialBreakTarget;
-            SpecialBreakDamageByMaxHpRate = specialBreakDamageByMaxHpRate;
-            SpecialBreakFixedDamage = specialBreakFixedDamage;
-            SpecialBreakMinReferenceHealth = specialBreakMinReferenceHealth;
+            SpecialBreakDamage = specialBreakDamage;
             HomingReachRange = homingReachRange;
             HomingReachAngle = homingReachAngle;
             WarpSearchRange = warpSearchRange;

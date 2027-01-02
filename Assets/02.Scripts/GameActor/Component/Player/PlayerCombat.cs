@@ -184,9 +184,7 @@ namespace UPlayGround.Components
         private MonsterActor      _pendingSwapAttackTarget;
         private MonsterActor      _currentAttackPreferredTarget;
         private MonsterActor      _currentSpecialBreakTarget;
-        private float             _currentSpecialBreakDamageByMaxHpRate;
-        private float             _currentSpecialBreakFixedDamage;
-        private float             _currentSpecialBreakMinReferenceHealth;
+        private float             _currentSpecialBreakDamage;
         private AttackState       _attackState         = AttackState.NormalAttack;
         // 약/강 콤보 체인별 보존 인덱스. -1 = 미시작. 약↔강 전환 시 서로 리셋하지 않고 각자 진행도 유지.
         // (ResetCombo에서만 -1 초기화 → 콤보가 실제로 끝날 때만 리셋)
@@ -372,8 +370,8 @@ namespace UPlayGround.Components
         /// 방어 성공 자체를 알린다. 반격 창 개방 여부와 분리해 협주·패시브 같은
         /// 성공 보상이 방어 타입에 따라 누락되지 않게 한다.
         /// </summary>
-        public void NotifyDefenseSucceeded(DefenseOutcome outcome)
-            => OnDefenseSucceeded?.Invoke(outcome);
+        public void NotifyDefenseSucceeded(DefenseOutcome outcome, GameActor attacker)
+            => OnDefenseSucceeded?.Invoke(outcome, attacker);
 
         public bool ConsumeDodgeCounterWindow()
         {
@@ -462,7 +460,7 @@ namespace UPlayGround.Components
 
         public event Action<AttackData>                        OnAttackStarted;
         public event Action<AttackData>                        OnAttackHit;
-        public event Action<DefenseOutcome>                    OnDefenseSucceeded;
+        public event Action<DefenseOutcome, GameActor>         OnDefenseSucceeded;
         public event Action                                    OnComboReset;
 
         public bool TryCreateResidualAttackSnapshot(
@@ -514,9 +512,7 @@ namespace UPlayGround.Components
                 sourceModel.transform.rotation,
                 canUseCombatData ? _currentFinishTarget : null,
                 canUseCombatData ? _currentSpecialBreakTarget : null,
-                canUseCombatData ? _currentSpecialBreakDamageByMaxHpRate : 0f,
-                canUseCombatData ? _currentSpecialBreakFixedDamage : 0f,
-                canUseCombatData ? _currentSpecialBreakMinReferenceHealth : 0f,
+                canUseCombatData ? _currentSpecialBreakDamage : 0f,
                 _homingReachRange,
                 _homingReachAngle,
                 AttackAssistSearchRange,
@@ -657,8 +653,12 @@ namespace UPlayGround.Components
             if (Time.timeScale == 0f) LastInputInterruption = Time.unscaledTime;
             // 워프 타이머는 MotionWarpController.Update 가 처리.
             _combatStateTracker?.Tick();
-            if (_equipment != null && _playerActor != null && UsesBladeEnergy)
-                _equipment.RefreshBladeLight(BladeEnergy, _playerActor.Abilities.AbilitySet);
+            if (_equipment != null && _playerActor != null)
+            {
+                bool usesEnergy = UsesBladeEnergy;
+                _equipment.RefreshBladeGlow(usesEnergy ? BladeEnergy : 0,
+                    usesEnergy ? _playerActor.Abilities.AbilitySet : null);
+            }
             UpdateBreakInteractionTarget();
             SetBreakInteractionTarget(_playerActor != null
                 && _playerActor.HasBreakAction && BreakCandidate != null
@@ -685,9 +685,9 @@ namespace UPlayGround.Components
         /// <summary>지금 브레이크할 수 있는 단일 적. 0.1초 주기로 갱신한다.</summary>
         public MonsterActor BreakCandidate => _breakCandidate != null && _breakCandidate.BreakGauge != null
             && _breakCandidate.BreakGauge.IsExposed && !_breakCandidate.BreakGauge.ExposureLocked
-            && (!IsRemote(_breakCandidate) || _breakCandidate.BreakGauge.HasLink)
+            && (!IsRemote(_breakCandidate) || _breakCandidate.BreakGauge.HasLink || BreakShot != null)
                 ? _breakCandidate : null;
-        public Core.Input.ContextActionKind BreakKind => _breakCandidate && IsRemote(_breakCandidate)
+        public Core.Input.ContextActionKind BreakKind => _breakCandidate && IsLinkedBreak(_breakCandidate)
             ? Core.Input.ContextActionKind.LinkBreak : Core.Input.ContextActionKind.Break;
         private float _breakInteractionTickTimer;
         private const float BreakInteractionTickInterval = 0.1f;
@@ -1131,9 +1131,7 @@ namespace UPlayGround.Components
             _currentFinishTarget = null;
             _currentAttackPreferredTarget = null;
             _currentSpecialBreakTarget = null;
-            _currentSpecialBreakDamageByMaxHpRate = 0f;
-            _currentSpecialBreakFixedDamage = 0f;
-            _currentSpecialBreakMinReferenceHealth = 0f;
+            _currentSpecialBreakDamage = 0f;
         }
 
         private static HitPhaseData GetHitPhase(IReadOnlyList<HitPhaseData> phases, int index)

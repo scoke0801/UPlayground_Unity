@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UPlayGround.Animation;
 using UPlayGround.Combat;
 using UPlayGround.Data;
 using UPlayGround.Data.Actor;
@@ -23,6 +24,9 @@ namespace UPlayGround.Components
         private float _exposureDuration;
         private float _exposureMultiplier;
         private float _stunTimer, _stunMultiplier;
+        private int _growthCount;
+        private bool _interruptWindow, _openedByInterrupt;
+        private float _interruptGauge, _savedGauge, _savedCooldown;
 
         private float _repeatCooldownTimer;
         private bool _isExposed;
@@ -56,6 +60,15 @@ namespace UPlayGround.Components
         public void EndLink(ulong sequence)
         {
             if (sequence == ExposureSequence) _linkPause = 0f;
+        }
+
+        /// <summary>이미 무너진 적이 일어나는 시각을 늦춘다. 남은 시간 표시는 늘어난 길이를 기준으로 다시 찬다.</summary>
+        public bool ExtendExposure(float seconds)
+        {
+            if (!_isExposed || seconds <= 0f) return false;
+            _exposedTimer += seconds;
+            _exposureDuration = Mathf.Max(_exposureDuration, _exposedTimer);
+            return true;
         }
 
         private void ClearLink()
@@ -98,7 +111,11 @@ namespace UPlayGround.Components
             ? Mathf.Max(0f, _exposureMultiplier)
             : _stunTimer>0 ? _stunMultiplier : 1f;
 
-        private float MaxGauge
+        /// <summary>같은 적을 반복해 무너뜨릴수록 커지는 현재 최대치.</summary>
+        private float MaxGauge => _data == null ? BaseMaxGauge : BaseMaxGauge
+            * Mathf.Min(Mathf.Max(1f, _data.gaugeGrowthCap), 1f + Mathf.Max(0f, _data.gaugeGrowthPerBreak) * _growthCount);
+
+        private float BaseMaxGauge
         {
             get
             {
@@ -152,6 +169,7 @@ namespace UPlayGround.Components
                     UpdateUiAsCooldown();
                 }
             }
+            if (_interruptWindow) _savedCooldown = Mathf.Max(0f, _savedCooldown - deltaTime);
 
             TickExposure(deltaTime);
         }
@@ -173,6 +191,7 @@ namespace UPlayGround.Components
         public void Init(MonsterBreakGaugeSO data)
         {
             _data = data;
+            _growthCount = 0;
             ResetGauge(MaxGauge);
         }
 
@@ -232,6 +251,7 @@ namespace UPlayGround.Components
         /// <summary>
         /// 저지 가능한 시전의 시작에 게이지를 정해진 양으로 맞춘다.
         /// 직전 브레이크의 노출·재사용 대기와 무관하게 매 시전의 저지 조건을 같게 만든다.
+        /// 필요한 양은 커진 최대치가 아니라 처음 최대치로 계산한다.
         /// </summary>
         public bool TryPrepareInterruptWindow(float gaugeRatio)
         {
@@ -240,10 +260,24 @@ namespace UPlayGround.Components
             if (_isExposed) return true;
             if (!_data.allowRepeatBreak && _hasBrokenOnce) return false;
 
+            _savedGauge = _currentGauge;
+            _savedCooldown = _repeatCooldownTimer;
+            _interruptWindow = true;
             _repeatCooldownTimer = 0f;
-            _currentGauge = MaxGauge * Mathf.Clamp(gaugeRatio, 0.05f, 1f);
+            _currentGauge = _interruptGauge = BaseMaxGauge * Mathf.Clamp(gaugeRatio, 0.05f, 1f);
             RefreshUi();
             return true;
+        }
+
+        /// <summary>저지하지 못한 시전이 끝나면 시전 전 게이지와 재사용 대기로 되돌린다. 그동안 깎은 양은 남긴다.</summary>
+        public void EndInterruptWindow()
+        {
+            if (!_interruptWindow) return;
+            _interruptWindow = false;
+            float dealt = Mathf.Max(0f, _interruptGauge - _currentGauge);
+            _currentGauge = Mathf.Clamp(_savedGauge - dealt, 1f, MaxGauge);
+            _repeatCooldownTimer = _savedCooldown;
+            RefreshUi();
         }
 
         public void ConsumeBySpecialAttack()
@@ -263,10 +297,25 @@ namespace UPlayGround.Components
 
         public void EndStun() => _stunTimer=0;
 
+        /// <summary>특수 브레이크 공격 뒤 무너지는 적이면 그 시간과 자세를 돌려준다.</summary>
+        public bool TryGetCollapse(out float seconds, out MotionSetAsset motion)
+        {
+            seconds = _data != null ? _data.collapseSeconds : 0f;
+            motion = _data != null ? _data.collapseMotion : null;
+            return seconds > 0f;
+        }
+
+        public void BeginCollapse()
+        {
+            if (_data != null) ExposeForStun(_data.collapseSeconds, _data.collapseDamageMultiplier);
+        }
+
         private void ForceExpose(GameActor source)
         {
             if (!CanExpose()) return;
             EndStun();
+            _openedByInterrupt = _interruptWindow;
+            _interruptWindow = false;
             _isExposed = true;
             _hasBrokenOnce = true;
             _currentGauge = 0f;
@@ -290,6 +339,7 @@ namespace UPlayGround.Components
             ExposureLocked = false;
             _isExposed = false;
             ClearLink();
+            if (consumed && !_openedByInterrupt) _growthCount++;
             float ratio = consumed
                 ? _data.resetGaugeRatioOnSpecialAttack
                 : _data.resetGaugeRatioOnExpire;
@@ -317,6 +367,8 @@ namespace UPlayGround.Components
 
         private void ResetGauge(float value)
         {
+            _growthCount = 0;
+            _interruptWindow = _openedByInterrupt = false;
             _currentGauge = Mathf.Clamp(value, 0f, MaxGauge);
             ExposureLocked = false;
             _isExposed = false;

@@ -66,9 +66,6 @@ namespace UPlayGround.Combat
         public readonly bool GuaranteedReaction;
         public readonly AttackReactionData ReactionData;
         public readonly HitRequestType RequestType;
-        public readonly float SpecialDamageByMaxHpRate;
-        public readonly float SpecialFixedDamage;
-        public readonly float SpecialMinReferenceHealth;
         public readonly CombatTargetPolicy TargetPolicy;
         /// <summary>같은 창의 결과를 모은 뒤 대표 피격자 한 명에게만 충돌음을 요청한다.</summary>
         public readonly bool GroupImpact;
@@ -105,9 +102,6 @@ namespace UPlayGround.Combat
             bool guaranteedReaction,
             AttackReactionData reactionData,
             HitRequestType requestType = HitRequestType.Standard,
-            float specialDamageByMaxHpRate = 0f,
-            float specialFixedDamage = 0f,
-            float specialMinReferenceHealth = 0f,
             bool isReflectableProjectile = false,
             string abilityId = null,
             string abilityVariantId = null,
@@ -168,9 +162,6 @@ namespace UPlayGround.Combat
             GuaranteedReaction = guaranteedReaction;
             ReactionData = reactionData;
             RequestType = requestType;
-            SpecialDamageByMaxHpRate = specialDamageByMaxHpRate;
-            SpecialFixedDamage = specialFixedDamage;
-            SpecialMinReferenceHealth = specialMinReferenceHealth;
             TargetPolicy = targetPolicy;
         }
 
@@ -271,19 +262,19 @@ namespace UPlayGround.Combat
                 : 1f;
         }
 
+        /// <summary>특수 브레이크 공격. 피해는 일반 공격과 같은 공식을 쓰고 공격자의 치명타 배율로 항상 치명타가 된다.</summary>
         public static HitRequest CreateSpecialBreak(
             GameActor attacker,
             MonsterActor victim,
-            float damageByMaxHpRate,
-            float fixedDamage,
-            float minReferenceHealth,
-            Vector3 hitPoint)
+            float damage,
+            Vector3 hitPoint,
+            ContactFeedbackSO contactFeedback = null)
         {
-            float effectiveHealth = Mathf.Max(
-                victim != null ? victim.MaxHealth : 0f,
-                Mathf.Max(0f, minReferenceHealth));
-            float requestedDamage = Mathf.Max(0f, fixedDamage)
-                                    + effectiveHealth * Mathf.Max(0f, damageByMaxHpRate);
+            float critical = 1f;
+            if (attacker != null && attacker.AbilitySystem != null
+                && attacker.AbilitySystem.TryGetAttribute(
+                    global::UPlayGround.Data.Stat.Attributes.Combat.CritMultiplier, current: true, out float multiplier))
+                critical = Mathf.Max(1f, multiplier);
             return new HitRequest(
                 attacker,
                 default,
@@ -291,13 +282,13 @@ namespace UPlayGround.Combat
                 AttackKind.FinishAttack,
                 AttackReactionType.Knockdown,
                 AttackDefenseType.Unblockable,
-                requestedDamage,
+                Mathf.Max(0f, damage),
                 0f,
                 0f,
                 0f,
                 false,
                 false,
-                1f,
+                critical,
                 false,
                 false,
                 false,
@@ -314,9 +305,7 @@ namespace UPlayGround.Combat
                 true,
                 null,
                 HitRequestType.SpecialBreak,
-                damageByMaxHpRate,
-                fixedDamage,
-                minReferenceHealth);
+                contactFeedback: contactFeedback);
         }
 
         /// <summary>MotionEvent 기반 피니시 공격을 치명 피해 정책에 전달할 불변 문맥으로 만든다.</summary>

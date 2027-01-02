@@ -10,6 +10,8 @@ namespace UPlayGround.State
 {
     public class PlayerJumpAttackState : PlayerActorState
     {
+        public override bool IsExecutingSkill => _attackData?.attackKind == AttackKind.SkillAttack;
+
         public override ActorStateId StateId => ActorStateId.JumpAttack;
         protected override ActorStateTag StateTagsCore => ActorStateTag.Combat;
         public override bool AllowsUpwardMotionVelocityChange =>

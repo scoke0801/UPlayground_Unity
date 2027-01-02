@@ -21,7 +21,6 @@ namespace UPlayGround.Data.Editor.Party
             CharacterActorType.Geumhwi,
             CharacterActorType.Woryeong,
             CharacterActorType.Danhong,
-            CharacterActorType.Yeohwa,
             CharacterActorType.Bom,
             CharacterActorType.Eunseol,
             CharacterActorType.Yawol,

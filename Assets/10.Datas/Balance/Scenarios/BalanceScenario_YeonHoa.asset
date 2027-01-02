@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerCharacter: 7
   playerAttributeProfile: {fileID: 11400000, guid: 6bfe413c76da493686a858e5a706ae1b, type: 2}
-  playerAbilitySet: {fileID: 11400000, guid: 79e1c4a3850ab2c48aafd3919075531a, type: 2}
+  playerAbilitySet: {fileID: 11400000, guid: 0939954bac6f72a468045bd152e7bc9c, type: 2}
   playerLevel: 1
   manualPlayerAttackPower: 1
   manualPlayerDps: 45

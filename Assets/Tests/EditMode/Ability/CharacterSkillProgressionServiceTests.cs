@@ -153,7 +153,7 @@ namespace UPlayGround.Ability.Tests
             CharacterActorType.Lili,
             CharacterActorType.Arin,
             CharacterActorType.Mukhwa, CharacterActorType.Cheongun, CharacterActorType.Geumhwi,
-            CharacterActorType.Woryeong, CharacterActorType.Danhong, CharacterActorType.Yeohwa,
+            CharacterActorType.Woryeong, CharacterActorType.Danhong,
             CharacterActorType.Bom, CharacterActorType.Eunseol, CharacterActorType.Seolhwa, CharacterActorType.Yawol,
         };
 
@@ -431,11 +431,6 @@ namespace UPlayGround.Ability.Tests
                 foreach (var type in GrowthCharacters)
                 {
                     bool registered = catalog.TryGetDefinitionAddress(type, out _);
-                    if (type == CharacterActorType.Yeohwa)
-                    {
-                        Assert.AreEqual(19, (int)type);
-                        Assert.IsTrue(registered);
-                    }
                     Assert.IsTrue(registered, type.ToString());
                     yield return type;
                 }
@@ -578,7 +573,7 @@ namespace UPlayGround.Ability.Tests
             {
                 var def = AssetDatabase.LoadAssetAtPath<PlayerCharacterDefinitionSO>(
                     $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{type}.asset");
-                if (type is CharacterActorType.Yeohwa or CharacterActorType.Lian or CharacterActorType.Sera
+                if (type is CharacterActorType.Lian or CharacterActorType.Sera
                     or CharacterActorType.YeonHoa or CharacterActorType.Mukhwa)
                 {
                     Assert.IsNull(def.guardRules, type.ToString());

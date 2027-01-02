@@ -59,7 +59,7 @@ MonoBehaviour:
   initiallyUnlockedHeavyComboCount: 2
   nodes:
   - nodeId: Inori.Attack.SixthRune
-    displayNameKey: "마력 연격 6"
+    displayNameKey: "여섯 겹의 원"
     categoryName: 기본 기술
     descriptionKey: "처음부터 사용할 수 있다."
     icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
@@ -74,7 +74,7 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000707
   - nodeId: Inori.Special.ElementalArt
-    displayNameKey: "마력탄"
+    displayNameKey: "채찍 휘두르기"
     categoryName: 기본 기술
     descriptionKey: "처음부터 사용할 수 있다."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
@@ -89,7 +89,7 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000709
   - nodeId: Inori.Special.GrandArcanum
-    displayNameKey: "대비전"
+    displayNameKey: "천 겹의 매듭"
     categoryName: 기본 기술
     descriptionKey: "게이지가 가득 차면 사용할 수 있다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
@@ -104,7 +104,7 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000713
   - nodeId: Inori.Attack.TenthRune
-    displayNameKey: "마력 연격 10"
+    displayNameKey: "되감는 파쇄"
     categoryName: 기본 기술
     descriptionKey: "처음부터 사용할 수 있다."
     icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
@@ -181,9 +181,9 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000702
   - nodeId: Inori.Special.CometArt
-    displayNameKey: "혜성"
+    displayNameKey: "휘감기"
     categoryName: 기술
-    descriptionKey: "마력을 한 줄기로 모아 쏘아 보낸다."
+    descriptionKey: "채찍으로 적을 휘감아 끌어당긴다."
     icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 2
     maxRank: 1
@@ -213,9 +213,9 @@ MonoBehaviour:
     effects:
     - rid: 8700000000000000009
   - nodeId: Inori.Special.SparkArt
-    displayNameKey: "불꽃탄"
+    displayNameKey: "삼연채"
     categoryName: 기술
-    descriptionKey: "지팡이 끝에서 작은 마력탄을 쏜다."
+    descriptionKey: "채찍을 세 번 연달아 휘두른다."
     icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 2
     maxRank: 1
@@ -295,9 +295,9 @@ MonoBehaviour:
     effects:
     - rid: 8804563990568239406
   - nodeId: Inori.Special.PulseArt
-    displayNameKey: "파동탄"
+    displayNameKey: "가시비"
     categoryName: 기술
-    descriptionKey: "마력의 파동으로 적의 자세를 흔든다."
+    descriptionKey: "다섯 번 몰아쳐 적의 자세를 무너뜨린다."
     icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 3
     maxRank: 1
@@ -311,9 +311,9 @@ MonoBehaviour:
     effects:
     - rid: 8804563990568239415
   - nodeId: Inori.Special.NovaArt
-    displayNameKey: "별의 폭발"
+    displayNameKey: "폭풍채"
     categoryName: 기술
-    descriptionKey: "응축한 마력을 한꺼번에 방출해 큰 피해를 준다."
+    descriptionKey: "쉬지 않고 여섯 번 내리쳐 큰 피해를 준다."
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 3
     maxRank: 1
@@ -440,9 +440,9 @@ MonoBehaviour:
     effects:
     - rid: 8804563990568239412
   - nodeId: Inori.Special.CometArt.Damage
-    displayNameKey: "혜성 강화"
+    displayNameKey: "휘감기 강화"
     categoryName: 기술 강화
-    descriptionKey: "혜성 피해 +6%"
+    descriptionKey: "휘감기 피해 +6%"
     icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 6
     maxRank: 1
@@ -473,9 +473,9 @@ MonoBehaviour:
     effects:
     - rid: 8700000000000000025
   - nodeId: Inori.Special.SparkArt.Cooldown
-    displayNameKey: "불꽃탄 숙련"
+    displayNameKey: "삼연채 숙련"
     categoryName: 기술 강화
-    descriptionKey: "불꽃탄 재사용 시간 -5%"
+    descriptionKey: "삼연채 재사용 시간 -5%"
     icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 6
     maxRank: 1
@@ -490,9 +490,9 @@ MonoBehaviour:
     effects:
     - rid: 8700000000000000026
   - nodeId: Inori.Special.PulseArt.Break
-    displayNameKey: "파동탄 강화"
+    displayNameKey: "가시비 강화"
     categoryName: 기술 강화
-    descriptionKey: "파동탄 브레이크 피해 +8%"
+    descriptionKey: "가시비 브레이크 피해 +8%"
     icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 6
     maxRank: 1
@@ -523,9 +523,9 @@ MonoBehaviour:
     effects:
     - rid: 8700000000000000028
   - nodeId: Inori.Special.NovaArt.Cooldown
-    displayNameKey: "별의 폭발 숙련"
+    displayNameKey: "폭풍채 숙련"
     categoryName: 기술 강화
-    descriptionKey: "별의 폭발 재사용 시간 -5%"
+    descriptionKey: "폭풍채 재사용 시간 -5%"
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 6
     maxRank: 1
@@ -588,9 +588,9 @@ MonoBehaviour:
     effects:
     - rid: 8700000000000000032
   - nodeId: Inori.Special.NovaArt.Damage
-    displayNameKey: "별의 폭발 강화"
+    displayNameKey: "폭풍채 강화"
     categoryName: 기술 강화
-    descriptionKey: "별의 폭발 피해 +8%"
+    descriptionKey: "폭풍채 피해 +8%"
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 8
     maxRank: 1
@@ -628,26 +628,26 @@ MonoBehaviour:
     - rid: 8000000000000000707
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Light.05
-        unlockedLabel: "마력 연격 6"
+        abilityId: Player.Whip.Light.05
+        unlockedLabel: "여섯 겹의 원"
         grantedByDefault: 1
     - rid: 8000000000000000709
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Ability
-        unlockedLabel: "마력탄"
+        abilityId: Player.Whip.Ability
+        unlockedLabel: "채찍 휘두르기"
         grantedByDefault: 1
     - rid: 8000000000000000713
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Ultimate
-        unlockedLabel: "대비전"
+        abilityId: Player.Whip.Ultimate
+        unlockedLabel: "천 겹의 매듭"
         grantedByDefault: 1
     - rid: 8000000000000000708
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Light.09
-        unlockedLabel: "마력 연격 10"
+        abilityId: Player.Whip.Heavy.04
+        unlockedLabel: "되감는 파쇄"
         grantedByDefault: 1
     - rid: 8804563990568239410
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -676,8 +676,8 @@ MonoBehaviour:
     - rid: 8804563990568239413
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Comet
-        unlockedLabel: "혜성"
+        abilityId: Player.Whip.Snare
+        unlockedLabel: "휘감기"
         grantedByDefault: 0
     - rid: 8700000000000000009
       type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -686,8 +686,8 @@ MonoBehaviour:
     - rid: 8804563990568239414
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Spark
-        unlockedLabel: "불꽃탄"
+        abilityId: Player.Whip.Lash
+        unlockedLabel: "삼연채"
         grantedByDefault: 0
     - rid: 8804563990568239405
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -714,14 +714,14 @@ MonoBehaviour:
     - rid: 8804563990568239415
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Pulse
-        unlockedLabel: "파동탄"
+        abilityId: Player.Whip.Thorn
+        unlockedLabel: "가시비"
         grantedByDefault: 0
     - rid: 8804563990568239416
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Nova
-        unlockedLabel: "별의 폭발"
+        abilityId: Player.Whip.Tempest
+        unlockedLabel: "폭풍채"
         grantedByDefault: 0
     - rid: 8804563990568239408
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -764,7 +764,7 @@ MonoBehaviour:
     - rid: 8700000000000000024
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Comet
+        abilityId: Player.Whip.Snare
         kind: 0
         operation: 1
         valuePerRank: 0.06
@@ -775,14 +775,14 @@ MonoBehaviour:
     - rid: 8700000000000000026
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Spark
+        abilityId: Player.Whip.Lash
         kind: 2
         operation: 1
         valuePerRank: -0.05
     - rid: 8700000000000000027
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Pulse
+        abilityId: Player.Whip.Thorn
         kind: 1
         operation: 1
         valuePerRank: 0.08
@@ -793,7 +793,7 @@ MonoBehaviour:
     - rid: 8700000000000000029
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Nova
+        abilityId: Player.Whip.Tempest
         kind: 2
         operation: 1
         valuePerRank: -0.05
@@ -818,7 +818,7 @@ MonoBehaviour:
     - rid: 8700000000000000033
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Nova
+        abilityId: Player.Whip.Tempest
         kind: 0
         operation: 1
         valuePerRank: 0.08

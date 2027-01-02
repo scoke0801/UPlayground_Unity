@@ -133,8 +133,6 @@ namespace UPlayGround.UI.PauseMenu.EditorTools
             Sheet("PauseHeroes5.png", CharacterActorType.Mukhwa, CharacterActorType.Cheongun, CharacterActorType.Geumhwi);
             Sheet("PauseHeroes6.png", CharacterActorType.Woryeong, CharacterActorType.Danhong, CharacterActorType.Bom);
             Sheet("PauseHeroes7.png", CharacterActorType.Eunseol, CharacterActorType.Seolhwa, CharacterActorType.Yawol);
-            // 여화는 화린의 모델과 파티 전신 원화를 공유한다.
-            Sheet("PauseHeroes1.png", CharacterActorType.None, CharacterActorType.Yeohwa);
         }
 
         private static RectTransform Node(Transform parent, string name, float x, float y, float right, float top)

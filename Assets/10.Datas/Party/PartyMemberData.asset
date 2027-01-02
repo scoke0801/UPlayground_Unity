@@ -218,18 +218,6 @@ MonoBehaviour:
     angrySprite: {fileID: 0}
     happySprite: {fileID: 0}
     blueSprite: {fileID: 0}
-  - type: 19
-    fullBodySprite: {fileID: 21300000, guid: 14c413fb56d43e74f8cb481ec701acad, type: 3}
-    headSprite: {fileID: 21300000, guid: 1bdbb5857ecc96d479a1cd4d9637a065, type: 3}
-    hudPortraitSize: 158
-    hudPortraitOffset: {x: 2, y: 16}
-    weaponIcon: {fileID: 21300000, guid: 5baa22294cd25e347927bf1d8d0c3d5d, type: 3}
-    name: 여화
-    weaponName: "\uC30D\uB3C4\uB07C"
-    combatElement: 1
-    angrySprite: {fileID: 0}
-    happySprite: {fileID: 0}
-    blueSprite: {fileID: 0}
   - type: 20
     fullBodySprite: {fileID: 21300000, guid: 1020d8a795ec455ba33f98f67968d457, type: 3}
     headSprite: {fileID: 21300000, guid: 12506d971a58424f8267b8acc64358d5, type: 3}

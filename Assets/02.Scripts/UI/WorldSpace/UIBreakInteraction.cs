@@ -35,7 +35,9 @@ namespace UPlayGround.UI
         private UIWorldSpaceHudLayer _owner;
 
         [SerializeField] private Sprite _ringSprite;
-        private Image _ring, _emblem;
+        private Image _ring, _emblem, _effect;
+        private RectTransform _badge;
+        private float _callRemaining;
         private RectTransform _arrow;
         private UIInputPromptIcon _button;
         private MonsterBreakGauge _gauge;
@@ -46,11 +48,15 @@ namespace UPlayGround.UI
         private static readonly Color Jade = new Color32(98, 255, 226, 255);
         private static readonly Color Amber = new Color32(255, 200, 101, 255);
 
-        internal void SetCallPortrait(Sprite face)
+        /// <summary>부를 동료의 얼굴, 협공으로 일어날 효과, 남은 시간을 함께 보여 준다.</summary>
+        internal void SetCallPortrait(Sprite face, Sprite effect, float remaining)
         {
             if (!_call) SetPrompt(true);
             _emblem.enabled = true;
             _emblem.sprite = face;
+            _callRemaining = remaining;
+            _effect.sprite = effect;
+            if (_badge.gameObject.activeSelf != (bool)effect) _badge.gameObject.SetActive(effect);
         }
 
         private void SetPrompt(bool call)
@@ -63,6 +69,7 @@ namespace UPlayGround.UI
             _emblem.rectTransform.sizeDelta = Vector2.one * (call ? 101 : 73);
             _emblem.rectTransform.anchoredPosition = Vector2.up * (call ? 3 : 6);
             _ring.color = call ? Jade : Amber;
+            if (!call) _badge.gameObject.SetActive(false);
         }
 
         internal static Image MakeImage(Transform parent, string label, float width, float height)
@@ -105,6 +112,15 @@ namespace UPlayGround.UI
             _button = key.gameObject.AddComponent<UIInputPromptIcon>();
             _button.StyleHud(52, 104);
             _arrow = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Marker, Vector2.one * 34, Vector2.zero).rectTransform;
+            // 아래쪽 입력 그림과 겹치지 않도록 얼굴의 오른쪽 위에 붙인다.
+            var back = MakeImage(transform, "Effect", 70, 70);
+            back.sprite = _ringSprite;
+            back.color = new Color(.12f, .1f, .08f, .95f);
+            _badge = back.rectTransform;
+            _badge.anchoredPosition = new Vector2(52, 42);
+            _effect = MakeImage(_badge, "Icon", 44, 44);
+            HudGoldTrim.Create(_badge, HudGoldTrim.Shape.Ring, Vector2.one * 54, Vector2.zero);
+            _badge.gameObject.SetActive(false);
         }
 
         public void Init(
@@ -142,7 +158,7 @@ namespace UPlayGround.UI
                 return false;
             }
 
-            _ring.fillAmount = _gauge != null ? _gauge.ExposureRemaining : 0f;
+            _ring.fillAmount = _call ? _callRemaining : _gauge != null ? _gauge.ExposureRemaining : 0f;
             if (_call && Svc.Input != null && _device != Svc.Input.ActiveDevice) SetPrompt(true);
             UpdatePosition();
             UpdatePulse(unscaledTime);

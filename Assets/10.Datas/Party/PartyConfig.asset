@@ -130,6 +130,93 @@ MonoBehaviour:
     linkStrikeDelay: 0.22
     linkRecovery: 0.32
     linkBonus: 0.6
+    replySeconds: 1.6
+    replyCooldown: 8
+    linkRules:
+    - ability: {fileID: -8678234927173442343, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 1
+    - ability: {fileID: -7515727278010894285, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 1
+    - ability: {fileID: -2930937279347409208, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 1
+    - ability: {fileID: 5084188849275578372, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 2
+    - ability: {fileID: 914479137507227194, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 2
+    - ability: {fileID: -8413231383725378653, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 3
+    - ability: {fileID: -5754327582368764739, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 3
+    - ability: {fileID: -4406605194855109505, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 4
+    - ability: {fileID: -6076718019894570224, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 5
+    - ability: {fileID: -1141024060970604468, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 6
+    - ability: {fileID: 5939348697059220867, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+      kind: 6
+    linkEffects:
+    - kind: 1
+      icon: {fileID: 21300000, guid: 30d7283117e94c70aaed5c26383d8899, type: 3}
+      label: 자세 흔들림
+      amount: 0.2
+      seconds: 1.5
+      radius: 0
+    - kind: 2
+      icon: {fileID: 21300000, guid: 1843b9164d1d4c9fb31a47a0b3110b11, type: 3}
+      label: 끌어모음
+      amount: 1.6
+      seconds: 0.5
+      radius: 7
+    - kind: 3
+      icon: {fileID: 21300000, guid: e549a38e8e8c4f76a99fce29116d4662, type: 3}
+      label: 
+      amount: 0.1
+      seconds: 0
+      radius: 0
+    - kind: 4
+      icon: {fileID: 21300000, guid: abaa94b75f6f45d4a9ac09e4fe407a3b, type: 3}
+      label: 약점
+      amount: 0.15
+      seconds: 6
+      radius: 0
+    - kind: 5
+      icon: {fileID: 21300000, guid: b4288de2e70043b28b5cd8f4ec9ae1b0, type: 3}
+      label: 보호막
+      amount: 0.12
+      seconds: 5
+      radius: 0
+    - kind: 6
+      icon: {fileID: 21300000, guid: 489de8c09a6b48078564fcf20b7e4e02, type: 3}
+      label: 기세 상승
+      amount: 0.1
+      seconds: 0
+      radius: 0
+    impactVolume: 0.28
+    heavyImpactVolume: 0.45
+    warningVolume: 0.45
+    impactInterval: 0.07
+    contactScale: 0.65
+    hurtVolume: 0.4
+    hurtRecoil:
+      disabled: 0
+      stiffness: 21
+      damping: 0.42
+      maximumDegrees: 20
+      headLagSeconds: 0.028
+      hitStopRate: 0.45
+      flinchOnlyFromFront: 0
+      peakDegrees:
+        normalAttack: 8
+        heavyAttack: 14
+        jumpAttack: 11
+        dashAttack: 11
+        finishAttack: 15
+        skillAttack: 12
+        chargeAttack: 15
+    staggerSeconds: 0.55
+    staggerImmunity: 4
+    holdTargetSeconds: 1.2
     chainWindowSeconds: 1.25
     chainTimeScale: 0.15
     chainFreezeRadius: 30
@@ -172,7 +259,8 @@ MonoBehaviour:
     rest: 1.2
     linkDelay: 0.12
     comboLength: 3
-    damageShare: 0.45
+    damageShares: {x: 0.25, y: 0.36, z: 0.45}
+    breakShare: 0.45
     dodgeChance: 0.6
     warning: 0.45
     areaReactionDelay: 0.24
@@ -304,7 +392,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9c02f1cf73574efdb719d88fc63d9d47, type: 2}
   - {fileID: 11400000, guid: 9f8a0da25a3842fa9b293015877b8ed7, type: 2}
   - {fileID: 11400000, guid: 4d0a8347f5434a65b04d303d5434a069, type: 2}
-  - {fileID: 11400000, guid: 82758bf9c7cc4ff79ce426eb8122babe, type: 2}
   - {fileID: 11400000, guid: 8f9277dc77cc48a48d4aad0799b18ad8, type: 2}
   - {fileID: 11400000, guid: 7182bd3710ad491aa9a0ef472e33c029, type: 2}
   characterSkillTrees:
@@ -327,7 +414,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cf044e366096452ab25cdd7ef9f63522, type: 2}
   - {fileID: 11400000, guid: 5374e28d64f14cb19b3305545e13bfd5, type: 2}
   - {fileID: 11400000, guid: 0cff0b8539bb49378805ca955b56b1a7, type: 2}
-  - {fileID: 11400000, guid: 957f89da33794db88108d842d5bdb2a7, type: 2}
   - {fileID: 11400000, guid: 15d8667d0adb48f584fc3a4de51ab4fa, type: 2}
   - {fileID: 11400000, guid: 75ffe02fc06b43f791160c3758a4d767, type: 2}
   skillPointRule:

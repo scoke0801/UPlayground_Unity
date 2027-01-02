@@ -120,6 +120,7 @@ namespace UPlayGround.UI
 
         PlayerActor ActiveCharacter { get; }
         bool TryGetBreakLink(out MonsterActor target, out CompanionActor partner);
+        bool TryGetCompanionLink(out MonsterActor target, out CompanionActor partner, out float remaining);
         bool TryGetRecovery(CharacterActorType member, out float progress);
         CharacterActorType RecoveryBoostTarget { get; }
         CharacterActorType ActiveCharacterType { get; }

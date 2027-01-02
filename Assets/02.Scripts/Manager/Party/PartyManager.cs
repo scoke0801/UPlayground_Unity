@@ -1293,7 +1293,7 @@ namespace UPlayGround.Manager
             if (_battleOrder.Count < 2) return false;
 
             var currentState = _player?.PlayerController?.CurrentState;
-            if (currentState is UPlayGround.State.PlayerSpecialBreakAttackState { IsDashing: true }) return false;
+            if (currentState is UPlayGround.State.PlayerSpecialBreakAttackState { IsTransitionLocked: true }) return false;
             if (currentState is UPlayGround.State.PlayerFinishAttackState { IsTransitionLocked: true })
                 return false;
 
@@ -2019,8 +2019,11 @@ namespace UPlayGround.Manager
                     : 6f);
         }
 
-        private void OnPlayerDefenseSucceeded(DefenseOutcome outcome)
+        private void OnPlayerDefenseSucceeded(DefenseOutcome outcome, GameActor attacker)
         {
+            if (_config != null && attacker is MonsterActor enemy && outcome is DefenseOutcome.PerfectGuard
+                    or DefenseOutcome.AttackClash or DefenseOutcome.PerfectDodge)
+                _battlefield.OpenReply(enemy, Time.time, _config.companions.replySeconds);
             float amount = outcome switch
             {
                 DefenseOutcome.PerfectGuard => _config != null

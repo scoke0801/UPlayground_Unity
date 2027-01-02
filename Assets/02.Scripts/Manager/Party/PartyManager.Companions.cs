@@ -26,11 +26,8 @@ namespace UPlayGround.Manager
             target = null;
             partner = null;
             var exposed = MonsterActor.ExposedMonsters;
-            if (exposed.Count == 0 || !_player || !_player.IsAlive() || _companions.Count == 0
-                || _storyProtagonistPresentationHolds > 0 || Time.timeScale <= 0f) return false;
+            if (exposed.Count == 0 || !CanOfferLink()) return false;
             var combat = _player.GetCombat();
-            if (!combat || _player.PlayerController?.CurrentState?.StateId == UPlayGround.State.ActorStateId.SpecialBreakAttack)
-                return false;
             var locked = CameraManager.Instance.GetLockOnTarget();
             bool remote = true;
             float nearest = float.PositiveInfinity;
@@ -54,13 +51,38 @@ namespace UPlayGround.Manager
             return partner != null;
         }
 
+        private bool CanOfferLink() => _player && _player.IsAlive() && _companions.Count > 0
+            && _storyProtagonistPresentationHolds <= 0 && Time.timeScale > 0f && _player.GetCombat()
+            && _player.PlayerController?.CurrentState?.StateId != UPlayGround.State.ActorStateId.SpecialBreakAttack;
+
+        /// <summary>무너진 적을 먼저 보고, 없으면 방금 공격을 막아 낸 상대에게 부를 동료를 찾는다.</summary>
+        public bool TryGetCompanionLink(out MonsterActor target, out CompanionActor partner, out float remaining)
+        {
+            if (TryGetBreakLink(out target, out partner))
+            {
+                remaining = target.BreakGauge.ExposureRemaining;
+                return true;
+            }
+            remaining = 0f;
+            if (!CanOfferLink() || !_battlefield.TryGetReply(Time.time, out var enemy, out float left)) return false;
+            partner = NearestLinkPartner(enemy, true);
+            if (!partner) return false;
+            target = enemy;
+            remaining = left;
+            return true;
+        }
+
         private CompanionActor SelectLinkPartner(MonsterActor enemy)
         {
             var gauge = enemy.BreakGauge;
             if (gauge.HasLink && gauge.BreakerType != ActiveCharacterType &&
                 _companions.TryGetValue(gauge.BreakerType, out var breaker) && breaker)
                 return breaker.CanCallLink(enemy) ? breaker : null;
+            return NearestLinkPartner(enemy, false);
+        }
 
+        private CompanionActor NearestLinkPartner(MonsterActor enemy, bool reply)
+        {
             CompanionActor nearest = null;
             float best = float.PositiveInfinity;
             foreach (var ally in _companions.Values)
@@ -68,7 +90,8 @@ namespace UPlayGround.Manager
                 if (!ally || ally.CharacterType == ActiveCharacterType) continue;
                 float distance = (ally.transform.position - enemy.transform.position).sqrMagnitude;
                 if (distance > best || (distance == best && nearest != null
-                    && (int)ally.CharacterType >= (int)nearest.CharacterType) || !ally.CanCallLink(enemy)) continue;
+                    && (int)ally.CharacterType >= (int)nearest.CharacterType)
+                    || !(reply ? ally.CanCallReply(enemy) : ally.CanCallLink(enemy))) continue;
                 nearest = ally;
                 best = distance;
             }

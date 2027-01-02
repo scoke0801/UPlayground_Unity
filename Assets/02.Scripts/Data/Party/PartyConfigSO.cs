@@ -24,6 +24,34 @@ namespace UPlayGround.Data.Party
         public CompanionSkillUse use;
     }
 
+    /// <summary>협공으로 부른 동료의 무기가 타격과 함께 일으키는 일.</summary>
+    public enum CompanionLinkKind { None, Crush, Gather, Heal, Weaken, Ward, Surge }
+
+    /// <summary>협공 공격 하나가 맡는 효과. 같은 무기의 공격은 같은 효과를 가리킨다.</summary>
+    [System.Serializable]
+    public struct CompanionLinkRule
+    {
+        public GameplayAbilitySO ability;
+        public CompanionLinkKind kind;
+    }
+
+    /// <summary>협공 효과의 세기와 화면 표시.</summary>
+    [System.Serializable]
+    public struct CompanionLinkEffect
+    {
+        public CompanionLinkKind kind;
+        [Tooltip("호출 안내 옆에 붙는 그림")]
+        public Sprite icon;
+        [Tooltip("명중했을 때 적 위에 뜨는 짧은 말")]
+        public string label;
+        [Tooltip("자세 무너뜨리기: 브레이크 최대치 비율 / 모으기: 대상과 남길 거리(m) / 회복·보호막: 최대 체력 비율 / 약점: 추가 피해 비율 / 기세: 궁극기 게이지 비율")]
+        [Min(0)] public float amount;
+        [Tooltip("자세 무너뜨리기: 이미 무너진 적의 노출 연장 시간 / 모으기: 끌려오는 시간 / 약점·보호막: 유지 시간")]
+        [Min(0)] public float seconds;
+        [Tooltip("모으기가 닿는 반경(m)")]
+        [Min(0)] public float radius;
+    }
+
     [System.Serializable]
     public struct ElementalImbueAbilityEntry
     {
@@ -85,6 +113,57 @@ namespace UPlayGround.Data.Party
             [Min(.01f)] public float linkStrikeDelay;
             [Min(.01f)] public float linkRecovery;
             [Min(0)] public float linkBonus;
+
+            [Header("협공 효과")]
+            [Tooltip("퍼펙트 가드·쳐내기·퍼펙트 회피 직후 동료를 부를 수 있는 시간(초). 0이면 쓰지 않는다.")]
+            [Min(0)] public float replySeconds;
+            [Tooltip("방어 성공 협공을 쓴 뒤 다시 부를 수 있을 때까지의 시간(초)")]
+            [Min(0)] public float replyCooldown;
+            public CompanionLinkRule[] linkRules = System.Array.Empty<CompanionLinkRule>();
+            public CompanionLinkEffect[] linkEffects = System.Array.Empty<CompanionLinkEffect>();
+
+            /// <summary>협공 공격에 연결된 효과를 찾는다. 연결이 없으면 타격만 남는다.</summary>
+            public bool TryGetLinkEffect(GameplayAbilitySO ability, out CompanionLinkEffect effect)
+            {
+                effect = default;
+                if (ability == null || linkRules == null || linkEffects == null) return false;
+                foreach (var rule in linkRules)
+                {
+                    if (rule.ability != ability) continue;
+                    foreach (var candidate in linkEffects)
+                    {
+                        if (candidate.kind != rule.kind || candidate.kind == CompanionLinkKind.None) continue;
+                        effect = candidate;
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+
+            [Header("동료 타격과 피격의 표현")]
+            [Tooltip("동료 약공격의 충돌음 크기. 조작 인물의 충돌음이 1이다.")]
+            [Range(0, 1)] public float impactVolume;
+            [Tooltip("동료 강공격과 기술의 충돌음 크기")]
+            [Range(0, 1)] public float heavyImpactVolume;
+            [Tooltip("막을 수 없는 공격이나 장판 예고가 있는 동안 동료 소리에 곱하는 크기")]
+            [Range(0, 1)] public float warningVolume;
+            [Tooltip("동료 전체가 약공격 충돌음을 다시 낼 수 있는 간격(초). 강공격은 약공격을 기다리지 않는다.")]
+            [Min(0)] public float impactInterval;
+            [Tooltip("동료의 무기별 명중 효과 크기. 조작 인물의 효과가 1이다.")]
+            [Range(0, 1)] public float contactScale;
+            [Tooltip("동료가 맞았을 때의 충돌음 크기")]
+            [Range(0, 1)] public float hurtVolume;
+            [Tooltip("동료가 맞은 방향으로 상체가 휘청이는 정도")]
+            public CombatReactionPolicySO.HitRecoilRule hurtRecoil = new();
+            [Tooltip("강한 공격에 비틀거리는 최대 시간(초). 0이면 비틀거리지 않는다.")]
+            [Min(0)] public float staggerSeconds;
+            [Tooltip("한 번 비틀거린 뒤 다시 비틀거리지 않는 시간(초)")]
+            [Min(0)] public float staggerImmunity;
+            [Tooltip("조작 인물이 때린 적을 동료의 타격이 밀지 않는 시간(초)")]
+            [Min(0)] public float holdTargetSeconds;
+
+            [Header("연쇄 궁극기")]
             [Min(0.01f)] public float chainWindowSeconds;
             [Range(.001f, 1f)] public float chainTimeScale;
             [Min(0f)] public float chainFreezeRadius;
@@ -156,7 +235,18 @@ namespace UPlayGround.Data.Party
             [Min(0)] public float rest;
             [Min(0)] public float linkDelay;
             [Min(0)] public int comboLength;
-            [Min(0)] public float damageShare;
+            [Tooltip("동료 1·2·3명 순서의 피해 합계. 적 체력 보정보다 빨리 늘어야 합류할수록 전투가 빨라진다.")]
+            public Vector3 damageShares;
+            [Tooltip("동료 전체의 경직·브레이크 피해 합계. 인원수로 나눈다.")]
+            [UnityEngine.Serialization.FormerlySerializedAs("damageShare")]
+            [Min(0)] public float breakShare;
+
+            /// <summary>동료 한 명의 피해 배율. 합계를 인원수로 나눈다.</summary>
+            public float DamageScale(int allies) => allies <= 0 ? 0f
+                : Mathf.Max(0f, damageShares[Mathf.Min(allies, 3) - 1]) / allies;
+
+            /// <summary>동료 한 명의 경직·브레이크 피해 배율.</summary>
+            public float BreakScale(int allies) => breakShare / Mathf.Max(1, allies);
             [Min(0)] public float dodgeChance;
             [Min(0)] public float warning;
             [Min(0)] public float areaReactionDelay;

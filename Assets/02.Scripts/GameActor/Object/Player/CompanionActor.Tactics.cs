@@ -250,7 +250,7 @@ namespace UPlayGround
             var origin = transform.position;
             if (_leader.IsAlive() && (radius <= 0 || (origin - _leader.transform.position).sqrMagnitude <= radius * radius) &&
                 (heal ? _leader.GetHealthPercent() <= _settings.healBelow && _leader.Techniques?.Regenerating != true
-                      : !(_leader.Techniques?.WardCapacity > 0f))) return true;
+                      : _leader.WardCapacity <= 0f)) return true;
             foreach (var ally in _party.Values)
             {
                 if (!ally || !ally.isActiveAndEnabled || !ally.IsAlive() ||

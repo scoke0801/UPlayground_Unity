@@ -163,6 +163,7 @@ namespace UPlayGround
                 _linkInfo = info;
                 _linkMotion = motion;
                 _releaseTime = LinkReleaseTime(motion);
+                _settings.TryGetLinkEffect(ability, out _linkEffect);
                 return true;
             }
             return false;
@@ -199,12 +200,14 @@ namespace UPlayGround
         }
 
         /// <summary>평소 공격 대기, 회피, 재사용 시간과 무관하게 호출 가능한지 확인한다.</summary>
-        public bool CanCallLink(MonsterActor enemy)
+        public bool CanCallLink(MonsterActor enemy) =>
+            enemy && enemy.BreakGauge && enemy.BreakGauge.CanCallCompanion && CanReachLink(enemy);
+
+        private bool CanReachLink(MonsterActor enemy)
         {
             if (Linking || !_placed || _down || !CanTakeDamage() || !_leader.IsAlive() || IsHoldingForLeader
                 || _leader.CharacterType == CharacterType || RescueTarget != null || _rescueOrder ||
-                Time.time < _evadingUntil || !enemy ||
-                !enemy.BreakGauge || !enemy.BreakGauge.CanCallCompanion || !enemy.CanTakeDamage()
+                Time.time < _evadingUntil || !enemy.CanTakeDamage()
                 || !CombatRelationUtility.CanTarget(this, enemy)) return false;
             Vector3 point = enemy.transform.position;
             return (point - transform.position).sqrMagnitude <= _settings.linkRange * _settings.linkRange
@@ -213,11 +216,17 @@ namespace UPlayGround
                     : LinkPath(transform.position, point));
         }
 
-        /// <summary>표시한 노출과 동료가 여전히 유효한 경우에만 일반 행동을 인계받는다.</summary>
+        /// <summary>표시한 기회와 동료가 여전히 유효한 경우에만 일반 행동을 인계받는다.</summary>
         public bool TryCallLink(MonsterActor enemy, ulong sequence)
         {
-            if (!CanCallLink(enemy) || !enemy.BreakGauge.TryBeginLink(sequence, _settings.linkPauseSeconds))
+            bool reply = enemy && !(enemy.BreakGauge && enemy.BreakGauge.IsExposed);
+            if (reply)
+            {
+                if (!CanCallReply(enemy) || !_field.TakeReply(enemy, Time.time, _settings.replyCooldown)) return false;
+            }
+            else if (!CanCallLink(enemy) || !enemy.BreakGauge.TryBeginLink(sequence, _settings.linkPauseSeconds))
                 return false;
+            _linkReply = reply;
             _linkTarget = enemy;
             _linkSequence = sequence;
             float next = _nextAttack;
@@ -252,8 +261,9 @@ namespace UPlayGround
         private void TickLink(float delta)
         {
             var enemy = _linkTarget;
-            if (!enemy || !enemy.isActiveAndEnabled || !enemy.IsAlive() || !enemy.BreakGauge
-                || !enemy.BreakGauge.IsExposed || enemy.BreakGauge.ExposureSequence != _linkSequence
+            if (!enemy || !enemy.isActiveAndEnabled || !enemy.IsAlive()
+                || (!_linkReply && (!enemy.BreakGauge || !enemy.BreakGauge.IsExposed
+                    || enemy.BreakGauge.ExposureSequence != _linkSequence))
                 || !CanTakeDamage() || !_leader.IsAlive() || _leader.CharacterType == CharacterType
                 || RescueTarget != null || IsHoldingForLeader)
             {
@@ -319,7 +329,12 @@ namespace UPlayGround
             else if (_linkTime < _settings.linkStrikeDelay) return;
 
             // 일시 무적이 풀릴 때까지 기다리되 노출 정지 한도를 연장하지 않는다.
-            if (!enemy.CanTakeDamage()) return;
+            if (!enemy.CanTakeDamage())
+            {
+                // 노출이 없는 협공은 끝나는 시각이 없으므로 같은 한도를 넘기면 포기한다.
+                if (_linkReply && _linkTime >= _settings.linkPauseSeconds) EndLink();
+                return;
+            }
             _linkTime = 0f;
             StopLinkTrail(false);
             StrikeLink();
@@ -354,9 +369,13 @@ namespace UPlayGround
             data.hitPoint = enemy.transform.position + Vector3.up;
             data.attackDirection = transform.forward;
             PlayLinkFx(_settings.linkImpactFx, data.hitPoint);
-            enemy.SetExternalHitReactionSuppressed(true);
-            try { enemy.ReceiveHit(HitRequest.FromCompanionLink(data)); }
-            finally { if (enemy) enemy.SetExternalHitReactionSuppressed(false); }
+            // 무너진 적은 마무리를 기다리는 자세를 지켜야 한다. 막 공격을 막아 낸 적은 그대로 움찔하게 둔다.
+            bool hold = enemy.BreakGauge && enemy.BreakGauge.IsExposed;
+            CombatResult result = default;
+            if (hold) enemy.SetExternalHitReactionSuppressed(true);
+            try { result = enemy.ReceiveHit(HitRequest.FromCompanionLink(data)); }
+            finally { if (hold && enemy) enemy.SetExternalHitReactionSuppressed(false); }
+            if (result.DamageApplied) ApplyLinkEffect(enemy, data.hitPoint);
         }
 
         private void EndLink()
@@ -364,7 +383,8 @@ namespace UPlayGround
             if (!Linking) return;
             StopLinkTrail(true);
             _linkPool = null;
-            if (_linkTarget && _linkTarget.BreakGauge) _linkTarget.BreakGauge.EndLink(_linkSequence);
+            if (!_linkReply && _linkTarget && _linkTarget.BreakGauge) _linkTarget.BreakGauge.EndLink(_linkSequence);
+            _linkReply = false;
             _linkTarget = null;
             _target = null;
             ResetFollow();
@@ -508,6 +528,7 @@ namespace UPlayGround
                         _attackers.RemoveAt(i);
                 _attackers.Add((attacker, Time.time + _settings.retaliationSeconds));
             }
+            if (resolved.FinalDamage > 0f) ShowHurt(resolved);
             return resolved;
         }
 
@@ -1040,10 +1061,9 @@ namespace UPlayGround
         {
             var data = PlayerAttackController.CreateFromAbility(info, kind, 0, this);
             data.abilityId = abilityId;
-            float scale = _settings.damageShare / Mathf.Max(1, _party.Count);
-            data.damageMultiplier = scale * (Svc.Party?.GetAbilityScalar(
+            data.damageMultiplier = _settings.DamageScale(_party.Count) * (Svc.Party?.GetAbilityScalar(
                 CharacterType, abilityId, AbilityScalarKind.Damage) ?? 1f);
-            data.poiseMultiplier = scale;
+            data.poiseMultiplier = _settings.BreakScale(_party.Count);
             data.breakDamageMultiplier = breakScale * (Svc.Party?.GetAbilityScalar(
                 CharacterType, abilityId, AbilityScalarKind.BreakDamage) ?? 1f);
             PlayerAttackController.ApplyHitPhase(data, info.baseInfo.GetHitPhase(0), 0);

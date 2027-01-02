@@ -15,6 +15,46 @@ namespace UPlayGround
         internal readonly List<(EnemyAttackThreat hit, float start)> Areas = new(16);
         private int _frame = -1;
         private int _enemyLayer;
+        private MonsterActor _reply;
+        private float _replyUntil, _replySeconds, _replyReady;
+        private float _lightImpact = float.NegativeInfinity, _heavyImpact = float.NegativeInfinity;
+
+        /// <summary>방금 공격을 막아 낸 상대를 잠깐 협공 대상으로 연다. 재사용 대기 중이면 열지 않는다.</summary>
+        public bool OpenReply(MonsterActor enemy, float now, float seconds)
+        {
+            if (!enemy || seconds <= 0f || now < _replyReady) return false;
+            _reply = enemy;
+            _replySeconds = seconds;
+            _replyUntil = now + seconds;
+            return true;
+        }
+
+        /// <summary>협공을 부를 수 있는 상대와 남은 시간 비율을 읽는다.</summary>
+        public bool TryGetReply(float now, out MonsterActor enemy, out float remaining)
+        {
+            bool open = _reply && now < _replyUntil;
+            enemy = open ? _reply : null;
+            remaining = open ? Mathf.Clamp01((_replyUntil - now) / _replySeconds) : 0f;
+            return open;
+        }
+
+        /// <summary>열린 기회를 한 번만 쓰고 재사용 대기를 시작한다.</summary>
+        public bool TakeReply(MonsterActor enemy, float now, float cooldown)
+        {
+            if (!TryGetReply(now, out var open, out _) || open != enemy) return false;
+            _reply = null;
+            _replyReady = now + cooldown;
+            return true;
+        }
+
+        /// <summary>동료 여럿이 한꺼번에 맞혀도 충돌음이 뭉치지 않게 한 번씩만 허용한다.</summary>
+        public bool TryTakeImpact(float now, bool heavy, float interval)
+        {
+            if (now - _heavyImpact < interval || (!heavy && now - _lightImpact < interval)) return false;
+            if (heavy) _heavyImpact = now;
+            else _lightImpact = now;
+            return true;
+        }
 
         /// <summary>조작권이 넘어간 프레임에는 이동한 자리에서 다시 탐색한다.</summary>
         public void Clear()

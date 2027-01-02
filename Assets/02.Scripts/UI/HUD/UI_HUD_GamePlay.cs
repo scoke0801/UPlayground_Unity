@@ -144,12 +144,15 @@ namespace UPlayGround.UI
             if (!damage || result.Victim is not MonsterActor monster ||
                 (result.Attacker != active && result.Attacker is not CompanionActor)) return;
             if (monster.Grade == MonsterActorGrade.Boss) _boss = monster;
-            _count++;
+            // 연타 수와 유지 시간은 직접 맞힌 것만 센다. 동료 몫은 이어지는 동안의 누적 피해에만 더한다.
+            bool mine = result.Attacker == active;
+            if (!mine && _count == 0) return;
             _damage += result.FinalDamage;
+            _total.SetText("<size=78%>누적 피해</size>  {0}", Mathf.Round(_damage));
+            if (!mine) return;
+            _count++;
             _remaining = _feedback.comboWindow;
             _hits.SetText("{0}<size=44%> 연타</size>", _count);
-            _total.SetText("<size=78%>누적 피해</size>  {0}", Mathf.Round(_damage));
-            if (result.Attacker != active) return;
 
             _idle = 0;
             var hit = result.Hit;

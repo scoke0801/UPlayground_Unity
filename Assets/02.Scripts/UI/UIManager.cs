@@ -761,8 +761,8 @@ namespace UPlayGround.Manager
             GameActor actor,
             AbilityAttackInfo skill,
             float duration) => CreateDangerRing(actor, skill, duration);
-        IActorBreakInteractionView IActorUIService.CreateBreakInteraction(GameActor actor) =>
-            CreateBreakInteraction(actor);
+        // 일반 브레이크는 우측 하단 HUD에서만 안내한다. 동료 협공은 월드 HUD가 별도로 표시한다.
+        IActorBreakInteractionView IActorUIService.CreateBreakInteraction(GameActor actor) => null;
 
         public bool HideHud(UIKeyType key)
         {

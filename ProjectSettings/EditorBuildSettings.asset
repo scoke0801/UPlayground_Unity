@@ -18,9 +18,6 @@ EditorBuildSettings:
     path: Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity
     guid: 2a857c3a0529ef44c961a9d2c630a22f
   - enabled: 0
-    path: Assets/01.Scenes/Scenario/OpenWorld/LakeVillageWorld.unity
-    guid: 1e4e737871acd4a468c5917796b2a958
-  - enabled: 0
     path: Assets/WorldBuilder/Worlds/a808a808a808a808a808a808a808a808/P08Bootstrap.unity
     guid: 1d24770aba890c9409671b8583ce3812
   - enabled: 1

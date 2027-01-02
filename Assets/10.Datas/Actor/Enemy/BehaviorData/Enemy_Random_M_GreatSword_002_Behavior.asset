@@ -13,8 +13,11 @@ MonoBehaviour:
   m_Name: Enemy_Random_M_GreatSword_002_Behavior
   m_EditorClassIdentifier: 
   behaviorTree: {fileID: 11400000, guid: 4ac6267322f1a6548a0b03a666063320, type: 2}
+  engagementMotion: {fileID: 0}
+  combatIdleMotion: {fileID: 0}
   aiRole: 0
-  intentWeights: {fileID: 11400000, guid: b9ad27919c1308e4eb3f0b00a4a629a8, type: 2}
+  carriesShield: 0
+  intentWeights: {fileID: 11400000, guid: 9683cc39729fd74499e5359132230a18, type: 2}
   combatStrategy: {fileID: 11400000, guid: f994e2ddfad468540b715cd2fcfb14cc, type: 2}
   combatMovement:
     territoryRadius: 18
@@ -34,7 +37,7 @@ MonoBehaviour:
     movementObstacleMask:
       serializedVersion: 2
       m_Bits: 4294967295
-  rearAngle: 120
+  rearAngle: 270
   guardBrokenMemoryDuration: 2
   playerLowHealthThreshold: 0.3
   optimalCombatDistance: 2.8
@@ -45,10 +48,11 @@ MonoBehaviour:
   continueAttackChance: 0.3
   guardChance: 0.2
   retreatChance: 0.12
+  stationary: 0
   chaseSpeedMultiplier: 1.2
-  circleDuration: 2.5
+  circleDuration: 1.8
   guardDuration: 1.5
-  retreatDistance: 3
+  retreatDistance: 3.4
   actionDelayMin: 0.5
   actionDelayMax: 1.5
   missActionDelayPenaltyMin: 0.6
@@ -57,7 +61,7 @@ MonoBehaviour:
   comboPressureDelayMax: 0.38
   levelTendency: {fileID: 11400000, guid: 31a2aac81009df242838b85879efe821, type: 2}
   breatherDurationOverride: -1
-  faceTargetWhileIdle: 0
+  faceTargetWhileIdle: 1
   idleFaceTargetSharpness: 6
   enablePatrol: 1
   patrolRadius: 5

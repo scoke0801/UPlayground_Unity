@@ -1,0 +1,182 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: DitchDog_03_Frenzy
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: DitchDog_03_Frenzy
+    sections:
+    - id: section_a55906fce2fc4e5a88bb14fdef5361e1
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: deb985fcc2a04ef6828951ec68094c78
+      motionName: DitchDog_03_Frenzy_1
+      motionClip: {fileID: 1830703480376786796, guid: da715b0e84ef0184bb6ba046400d93f1, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.65
+      playbackSpeed: 0.9
+      events: []
+    - id: f0d1c3db8c3e4d04839cff0271f73b5c
+      motionName: DitchDog_03_Frenzy_2
+      motionClip: {fileID: 1830703480376786796, guid: da715b0e84ef0184bb6ba046400d93f1, type: 3}
+      markers: []
+      clipStartTime: 0.2
+      clipEndTime: 0.65
+      playbackSpeed: 1.1
+      events: []
+    - id: 123ffa5b20cb44588b950e1defebaee9
+      motionName: DitchDog_03_Frenzy_3
+      motionClip: {fileID: 1830703480376786796, guid: da715b0e84ef0184bb6ba046400d93f1, type: 3}
+      markers: []
+      clipStartTime: 0.1
+      clipEndTime: 1
+      playbackSpeed: 0.65
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807380985
+    - rid: 958012201807380986
+    - rid: 958012201807380987
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807380985
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.511
+        endTime: 0.6
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 0
+        hitboxGroupId: BodyStrike
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 958012201807380986
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.959
+        endTime: 1.031
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 1
+        collisionSource: 0
+        hitboxGroupId: BodyStrike
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 958012201807380987
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.685
+        endTime: 1.824
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 2
+        collisionSource: 0
+        hitboxGroupId: BodyStrike
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

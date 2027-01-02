@@ -40,6 +40,8 @@
 
 ### 2.2 BT 연결 현황 (2026-11-14 GUID 대조)
 
+> 개선 전 기록이다. 계열별 분화 뒤의 연결은 [P3 구현 결과](#p3-구현-결과-계열별-데이터)를 본다.
+
 지상 몬스터는 BehaviorData가 BT의 단일 소스다. `EnemyAIController.EnsureBehaviorTreeRunner`가 `restartIfRunning: true`로 프리팹에 직렬화된 BT를 덮어쓴다. 비행 몬스터는 `EnemyFlyingAIController`가 컴포넌트에 직렬화된 `_behaviorTree`를 쓰므로 BehaviorData의 BT를 읽지 않는다.
 
 | BT | 참조하는 BehaviorData | 문제 |
@@ -199,6 +201,58 @@ griffin, Skeleton, PlantChild, Monster_*, Default*, traning_dummy BehaviorData�
 - 자동 검사: P1 검증기 통과. 원형별 JSON 차이 비교(정체성 그룹 존재 여부).
 - 사용자 테스트 대기: 원형마다 한 종씩 상대해 대응법이 다르게 느껴지는지 확인한다. 밸런스(TTK) 변화가 있으면 [밸런스 도구](../../../guide/BALANCE_DESIGNER_TOOL_GUIDE.md)로 측정한다.
 
+#### P3 구현 결과: 계열별 데이터
+
+위 원형 표보다 잘게, **계열마다 행동 트리·의도 가중치·전투 전략·무리 전술을 따로** 두었다. 행동 트리는 `SourceJson/`, 의도 가중치는 `Assets/10.Datas/AI/IntentWeights/`, 전략과 전술은 `Assets/10.Datas/Actor/Enemy/BehaviorData/{Strategy,Tactics}/`에 있다. 지역 변종은 같은 트리와 전략을 쓰고 `BehaviorData`의 행동 지연만 다르다.
+
+| 계열 | 행동 트리 | 싸우는 방식 | 대장을 잃었을 때 |
+|---|---|---|---|
+| 퍼글린 | `Puglin_Pack` | 둘러싸고 옆으로 돌아 들어온다. 둘이 나서고 나머지는 퇴로를 막는다 | 달아났다가 다시 모인다 |
+| 임프 | `Imp_Skirmisher` | 거리를 벌렸다 뛰어들어 한 번 때리고 빠진다 | 달아난다 |
+| 월식 나방 | `MoonMoth_Swoop` | 멀리서 맴돌다 한 마리씩 날아든다 | 달아난다 |
+| 해골 병사 | `Skeleton_Frontline` | 정면에서 물러서지 않고 밀고 들어온다 | 잠깐 움찔할 뿐 버틴다 |
+| 해골 검사 | `SkeletonSwordsman_Disciplined` | 간격을 재다 플레이어의 공격을 반격한다 | 〃 |
+| 해골 궁수 | `Skeleton_Archer` | 전열 뒤에서 거리를 지키며 쏜다 | 〃 |
+| 거미 새끼 | `SpiderMinion_Swarm` | 쉬지 않고 측면과 등 뒤로 기어든다 | 분노해 더 자주 덤빈다 |
+| 거미 여왕 | `SpiderQueen_Brood` | 새끼가 붙는 동안 자리를 지키다 크게 덮친다 | 〃 |
+| 엔트 | `Ent_ForestWarden` | 느리지만 맞아도 밀고 들어온다 | 분노한다 |
+| 그루터기 괴목 | `StumpTreant_Stomper` | 곧장 걸어와 내려찍고 오래 쉰다 | 분노한다 |
+| 리치 | `Lich_Conductor` | 뒤에서 마법을 쏘며 해골을 앞세운다 | 남은 해골이 움찔한다 |
+| P09 인간형 7종 | `Humanoid_{GreatSword,DoubleAxe,DualBlade,SwordShield,Spear,Bow,Staff}` | 무기마다 다르다. 순번을 기다리는 동안 둘레를 막는다 | 물러나 대열을 다시 짠다 |
+| 갈대도롱뇽 | `DitchDog_Stalker` | 웅크렸다 덮치고 한 번 물고 빠진다 | 달아난다 |
+| 가면 파수꾼 | `FoeCreature_Hesitator` | 팔을 들고 멈칫하며 박자를 흐린다 | 반응하지 않는다 |
+| 거대 달팽이 | `GiantSnail_Bulwark` | 자리를 지키다 목을 길게 뻗고, 붙으면 밀어낸다 | 〃 |
+| 용암 뿔마수 | `LavaBrute_Charger` | 멀면 뛰어오르고 가까우면 들이받는다 | 〃 |
+| 벚꽃 용 | `SakuraDragon_Breather` | 거리마다 물기·불·도약을 바꿔 쓴다 | 〃 |
+| 강변 슬라임 | `Slime_Bouncer` | 통통 뛰어 들어와 늦게 찍는다 | 〃 |
+| 부식의 악마 | `RottenDemon_Mauler` | 긴 팔로 번갈아 때리며 밀어붙인다 | 〃 |
+| 골렘 | `Golem_Juggernaut` | 멀면 돌을 던지고 둘러싸이면 돈다 | 〃 |
+| 드라이어드 | `Dryad` | 발밑 꽃과 빛줄기로 움직이게 만든다 | 〃 |
+| 식인 식물 본체·줄기·새끼 | `MainPlant_Stationary`·`PlantRoot_Stationary`·`ChildPlant_Swarm` | 본체와 줄기는 자리를 지키며 거리마다 공격을 바꾸고, 새끼가 뛰어든다 | 〃 |
+| 그리핀 | `Flying_Griffin` | 땅에서 몇 번 때리고 쉬다가 날아올라 쏘고 내리꽂는다. 비행형이라 전략·전술 데이터는 쓰지 않는다 | - |
+
+- 빈틈이 없는 플레이어에게는 응징하지 않는다(의도 가중치의 빈틈 없음 배율 0). 반격은 플레이어가 공격 중일 때만 고른다.
+- 행동 트리의 교전 거리는 `BehaviorData`의 값과 같아야 한다. 어긋나면 닿지 않는 거리에서 공격을 고른다. `MonsterSquadTacticsTests`가 검사한다.
+- 정예와 일반은 같은 `BehaviorData`를 쓰므로 등급에 따른 반응 속도 차이는 아직 없다.
+
+계열마다 늦게 오는 공격, 달려드는 공격, 체력 절반 이하 전용 공격을 더했다. 목록과 수정 전후 비교는 [계열별 일대일 점검](../../../../../docs/work-status/monster-bt-improvement/DUEL_REVIEW.md)에 있다.
+
+공격을 더할 때는 다음을 지킨다.
+
+- 달려드는 공격의 최소 거리는 추격 정지 거리보다 멀게 둔다. 그래야 대형 거리 계산에서 빠지고, 붙어 있을 때 제자리에서 나오지 않는다. `MonsterSquadTacticsTests`가 대형 끝에서 쓸 공격이 있는지 검사한다.
+- 부착 판정(`CombatHitbox`)은 상자와 캡슐 콜라이더만 인정한다. 구 콜라이더는 조용히 무시된다.
+- 적은 공격을 시작한 뒤 최대 45도만 돈다. 그래서 더 벗어난 상대에게는 `TurnBeforeStrike` 규칙이 먼저 몸을 돌리게 하고 그다음 공격한다. 기준 각도는 `BehaviorData.rearAngle` 270(정면 좌우 45도 밖이 후방)이다. 이 규칙은 공격 규칙보다 우선순위가 높아야 한다.
+- 스스로 물러나는 규칙이 여럿이면 `cooldownId` 하나를 함께 쓴다. 따로 세면 공격 없이 거푸 물러난다.
+- 비행형은 땅에서 공격한 뒤 쉬는 시간을 `EnemyFlyingSettingsSO.groundAttackDelayMin`~`Max`로 정한다.
+
+먼저 넣은 고유 공격 셋은 다음과 같다. 행동 트리가 `Skill`·`Signature` 역할로 지명하고, 재사용 대기와 공격 순번을 함께 지킨다. 지역 변종도 같은 공격을 쓴다.
+
+| 계열 | 공격 | 거리 | 예비 동작 → 판정 | 대응 |
+|---|---|---|---|---|
+| 퍼글린 | 빙글빙글 몽둥이 `GA_Puglin_03_Whirl` | 0.8~2.6m | 웅크림 → 0.66~1.30초 회전 | 웅크릴 때 물러나고 멈춘 뒤 때린다 |
+| 임프 | 도약 내려찍기 `GA_Imp_03_LeapSmash` | 2.0~3.4m | 뛰어오름 → 0.97~1.07초 충돌 | 옆으로 피하고 몽둥이가 땅에 박힌 동안 때린다 |
+| 월식 나방 | 월식 강하 `GA_MoonMoth_03_Dive` | 2.0~5.5m | 솟구침, 1.3초에 자리 고정 → 1.90~2.02초 착지 | 내려꽂히기 직전에 자리를 옮긴다 |
+
 ### P4. 의도 선택 안정화
 
 **새로 설계하지 않는다.** [Intent 가중치 외부화](MONSTER_INTENT_WEIGHTS_EXTERNALIZATION_DESIGN.md) §4.2 Phase E의 미정 항목(유지 보너스, 전환 비용, 최소 유지 시간)을 그 문서에서 확정하고 구현한다. 이 문서는 우선순위만 정한다.
@@ -206,6 +260,12 @@ griffin, Skeleton, PlantChild, Monster_*, Default*, traning_dummy BehaviorData�
 - P3 이후에 한다. 원형별 BT가 자리 잡기 전에 선택을 안정화하면 정체성 문제를 안정화 부족으로 오인하기 쉽다.
 - 피격·포이즈 브레이크·타겟 상실은 최소 유지 시간의 예외로 즉시 재선택한다(Phase E 원안 유지).
 - `LegacyIntentScoring`과의 회귀 동등성은 안정화 보정을 끈 상태에서 계속 유지한다.
+
+#### P4 구현 결과
+
+- 고른 의도를 `EnemyCombatStrategySO`의 `minimumCommitmentSeconds`~`maximumCommitmentSeconds` 동안 유지한다. 최댓값이 0이면 이전처럼 매번 다시 고른다.
+- 맞거나, 자세가 무너지거나, 상대가 바뀌면 즉시 다시 고른다. 최소 시간이 지난 뒤 플레이어의 빈틈이 보여도 다시 고른다.
+- 플레이어의 행동을 `reactionDelayMin`~`reactionDelayMax`(계열별 0.2~0.35초)만큼 늦게 알아차린다. 버튼을 누른 순간 반응하지 않게 하려는 값이다.
 
 ### P5. 그룹 역할
 
@@ -217,7 +277,7 @@ griffin, Skeleton, PlantChild, Monster_*, Default*, traning_dummy BehaviorData�
 | 견제 | 원이동, 위협 자세, 플레이어 시야 안에 머무름 | 슬롯을 못 얻은 근접 몬스터 |
 | 지원 | 거리 유지 사격, 플레이어 후딜에만 개입 | 원거리 몬스터 |
 
-- `MonsterGroupController`가 역할을 정해 각 몬스터 블랙보드 `groupRole`에 쓰고, BT는 `BlackboardCompare`로 읽는다. 새 조건 노드를 만들지 않는다.
+- `MonsterGroupController`가 역할을 정해 각 몬스터 블랙보드 `Group.Role`에 쓰고, BT는 `BlackboardCompare`로 읽는다. 새 조건 노드를 만들지 않는다.
 - 다수 전투 조작감([다인 전투 조작감 설계](../../../Complete/MULTI_ENEMY_CONTROL_FEEL_DESIGN.md))과 함께 체감을 봐야 한다. 이 단계는 단독으로 넣고 평가한다.
 
 **인수 조건**
@@ -225,9 +285,17 @@ griffin, Skeleton, PlantChild, Monster_*, Default*, traning_dummy BehaviorData�
 - 자동 검사: 3·5마리 그룹 시뮬레이션에서 동시 공격 수가 슬롯 상한을 넘지 않는다.
 - 사용자 테스트 대기: 3마리 이상 교전에서 억울함 없이 압박감이 느껴지는지 확인한다.
 
+#### P5 구현 결과: 무리 전술과 사기
+
+- 수치는 `MonsterGroupTacticsSO`가 갖고 전투 전략의 `groupTactics`로 연결한다. 전략이 없는 무리는 `CombatEncounterProfile`의 기본 전술을 쓴다. 보스가 있는 무리에는 기본 전술을 쓰지 않는다.
+- 서로 다른 적의 공격은 `attackIntervalSeconds`만큼 떨어진다. 방금 나선 적의 연속 공격은 끊지 않는다. 행동 트리가 고른 반격도 같은 순번과 간격을 따른다. 방어에 성공해 곧바로 이어지는 반격만 예외다.
+- 근접 견제기를 함께 가진 궁수·술사·리치도 `aiRole`이 근접이 아니면 원거리 순번을 쓰고 지원 역할을 맡는다.
+- 대장은 정예·보스·소환자다. 그런 구성원이 없는 무리에서는 전략의 `leadership`이 높은 적이 이끈다(해골 검사, 리치, P09 대검). 대장이 쓰러지거나 자세가 무너지면 나머지가 움찔하고, 계열에 따라 도주·분노·재정비로 넘어간다. 움찔하거나 달아나는 동안에는 새 공격을 시작하지 않는다.
+- 대장이 없어도 인원이 `lossShockRatio`까지 줄면 한 번 같은 반응이 일어난다.
+
 ### 보류: 페이크 공격
 
-`FeintAttack`(선딜 중 취소)은 타이밍을 공격 데이터·MotionSet 층이 소유한다. 몬스터별 취소 가능한 모션이 정해지기 전에는 BT 액션을 만들지 않는다. 대신 지금 가능한 "지연 공격"(`Wait` 뒤 공격)으로 낚시 효과를 낸다. [단련된 검사 §4.1](MONSTER_AI_MELEE_SWORDSMAN_DESIGN_KR.md) 참고.
+`FeintAttack`(선딜 중 취소)은 타이밍을 공격 데이터·MotionSet 층이 소유한다. 몬스터별 취소 가능한 모션이 정해지기 전에는 BT 액션을 만들지 않는다. 대신 준비 자세를 더 오래 유지하는 `DelayNextWindup`으로 구르기를 남발하는 플레이어의 박자를 빼앗는다. [단련된 검사 §4.1](MONSTER_AI_MELEE_SWORDSMAN_DESIGN_KR.md) 참고.
 
 ## 4. 범위 밖
 

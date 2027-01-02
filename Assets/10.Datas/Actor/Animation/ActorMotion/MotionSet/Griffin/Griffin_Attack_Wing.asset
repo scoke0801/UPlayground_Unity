@@ -54,7 +54,7 @@ MonoBehaviour:
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
         startTime: 0.5266204
-        endTime: 0.8043981
+        endTime: 0.68
         timeLink:
           enabled: 0
           mode: 0

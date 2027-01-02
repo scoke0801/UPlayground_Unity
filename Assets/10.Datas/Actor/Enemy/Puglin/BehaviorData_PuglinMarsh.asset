@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8546f50c0b6b6f41abb3f54dc0eda7c, type: 3}
+  m_Name: BehaviorData_PuglinMarsh
+  m_EditorClassIdentifier: 
+  behaviorTree: {fileID: 11400000, guid: 5d5be3459b4fe474dbf136722f279f3e, type: 2}
+  engagementMotion: {fileID: 0}
+  combatIdleMotion: {fileID: 0}
+  aiRole: 0
+  carriesShield: 0
+  intentWeights: {fileID: 11400000, guid: 8af20a247dd8de249bce64542bc4e731, type: 2}
+  combatStrategy: {fileID: 11400000, guid: 3bd371199a2b94a40a2584ed8407f565, type: 2}
+  combatMovement:
+    territoryRadius: 18
+    boundaryMargin: 3
+    returnArrivalDistance: 1.25
+    returnRepathInterval: 0.5
+    dodgeCooldown: 2.4
+    maxConsecutiveDodges: 1
+    dodgeChainResetDuration: 4
+    dodgeRecoveryDuration: 0.65
+    dodgeInvincibilityDuration: 0.18
+    dodgeMovementDuration: 0.32
+    dodgeSpeedRatio: 1.55
+    dodgeThreatDistance: 4.5
+    dodgeGroundProbeDepth: 1.5
+    collisionClearance: 0.05
+    movementObstacleMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+  rearAngle: 270
+  guardBrokenMemoryDuration: 2
+  playerLowHealthThreshold: 0.3
+  optimalCombatDistance: 1.2
+  minCombatDistance: 0.75
+  maintainDistance: 1
+  chaseStopDistance: 1.1
+  personalSpaceDistance: 0.7
+  continueAttackChance: 0.3
+  guardChance: 0.25
+  retreatChance: 0.2
+  stationary: 0
+  chaseSpeedMultiplier: 1.16
+  circleDuration: 1.1
+  guardDuration: 1.5
+  retreatDistance: 3.2
+  actionDelayMin: 0.42
+  actionDelayMax: 0.98
+  missActionDelayPenaltyMin: 0.6
+  missActionDelayPenaltyMax: 1.1
+  comboPressureDelayMin: 0.12
+  comboPressureDelayMax: 0.38
+  levelTendency: {fileID: 0}
+  breatherDurationOverride: -1
+  faceTargetWhileIdle: 1
+  idleFaceTargetSharpness: 6
+  enablePatrol: 1
+  patrolRadius: 5
+  patrolWaitTime: 2
+  phases: []

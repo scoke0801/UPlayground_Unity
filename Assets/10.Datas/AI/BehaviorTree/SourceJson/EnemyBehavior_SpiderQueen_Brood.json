@@ -1,0 +1,570 @@
+{
+    "schemaVersion": 1,
+    "id": "EnemyBehavior_SpiderQueen_Brood",
+    "displayName": "거미 여왕 — 새끼가 있으면 지휘하고 혼자면 달려드는 어미",
+    "actorKind": "Ground",
+    "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_spider_queen.asset",
+    "blackboard": {
+        "tickInterval": 0.08,
+        "enablePatrol": true,
+        "optimalCombatDistance": 2.2,
+        "minCombatDistance": 1.1,
+        "personalSpaceDistance": 0.9,
+        "preferredRange": 5.5,
+        "aggression": 0.55,
+        "reactionChance": 0.5,
+        "counterChance": 0.3,
+        "guardChance": 0.0,
+        "dodgeChance": 0.0,
+        "retreatChance": 0.2,
+        "punishRecoveryChance": 0.75,
+        "antiGuardChance": 0.6,
+        "revengeChance": 0.45,
+        "circleWeight": 0.4,
+        "maxComboPressureCount": 3,
+        "minRetreatCooldown": 3.0
+    },
+    "groups": [
+        {
+            "name": "00 Survival And Interrupt",
+            "priority": 1000,
+            "rules": [
+                {
+                    "name": "DefyLightCombo",
+                    "priority": 1100,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "BlockedStateKeep",
+                    "priority": 1000,
+                    "when": [
+                        { "condition": "IsBlockedEnemyState" }
+                    ],
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                },
+                {
+                    "name": "DefyLightComboAfterState",
+                    "priority": 995,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "NoTargetPatrol",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "HasTarget", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "PatrolOrIdle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "05 Last Mother",
+            "priority": 975,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "MotherRush",
+                    "priority": 975,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Alone" },
+                        { "condition": "DistanceGreater", "value": "3" },
+                        { "condition": "DistanceLessOrEqual", "value": "9" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "QueenRush" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Pressure", "style": "Charge", "cooldownId": "QueenRush", "cooldownDuration": 4.5 }
+                    ]
+                },
+                {
+                    "name": "MotherCrush",
+                    "priority": 970,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Alone" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy" },
+                        { "condition": "CooldownReady", "value": "QueenCrush" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "cooldownId": "QueenCrush", "cooldownDuration": 3.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "07 Face Before Attack",
+            "priority": 958,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 958,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "08 Below Half Health",
+            "priority": 957,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "WoundedRakes",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "QueenFlurry" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Finisher", "cooldownId": "QueenFlurry", "cooldownDuration": 10.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Attack Turn",
+            "priority": 955,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "LeapOntoPlayer",
+                    "priority": 956,
+                    "when": [
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "GapCloser" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "QueenLeap" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "GapCloser", "cooldownId": "QueenLeap", "cooldownDuration": 11.0 }
+                    ]
+                },
+                {
+                    "name": "TurnStrike",
+                    "priority": 950,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "DistanceLessOrEqual", "value": "2.6" },
+                        { "condition": "CooldownReady", "value": "QueenTurn" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "QueenTurn", "cooldownDuration": 3.8 }
+                    ]
+                },
+                {
+                    "name": "CrawlIntoReach",
+                    "priority": 948,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "2.4" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "QueenTurn" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Immediate Reactions",
+            "priority": 940,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PoiseBreakBackOff",
+                    "priority": 940,
+                    "when": [
+                        { "condition": "IsPoiseBroken" },
+                        { "condition": "CooldownReady", "value": "QueenPoise" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "QueenPoise", "cooldownDuration": 4.5 }
+                    ]
+                },
+                {
+                    "name": "CrushCrowding",
+                    "priority": 935,
+                    "when": [
+                        { "condition": "RecentHitCountGreaterOrEqual", "value": "4" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy" },
+                        { "condition": "CooldownReady", "value": "QueenCrowd" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "cooldownId": "QueenCrowd", "cooldownDuration": 4.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "20 Punish Windows",
+            "priority": 920,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "CrushStagger",
+                    "priority": 925,
+                    "when": [
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
+                    ]
+                },
+                {
+                    "name": "BiteRecovery",
+                    "priority": 920,
+                    "when": [
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" }
+                    ]
+                },
+                {
+                    "name": "WebRecovery",
+                    "priority": 915,
+                    "when": [
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "DistanceGreater", "value": "3" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" },
+                        { "condition": "CooldownReady", "value": "QueenWeb" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "cooldownId": "QueenWeb", "cooldownDuration": 5.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "25 Brood Command",
+            "priority": 905,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "WebPinForBrood",
+                    "priority": 905,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "NotEqual", "value": "Alone" },
+                        { "condition": "DistanceGreater", "value": "3.5" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" },
+                        { "condition": "CooldownReady", "value": "QueenWeb" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "cooldownId": "QueenWeb", "cooldownDuration": 5.5 }
+                    ]
+                },
+                {
+                    "name": "StepBehindBrood",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "DistanceLessOrEqual", "value": "4" },
+                        { "condition": "CooldownReady", "value": "QueenBehind" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "QueenBehind", "cooldownDuration": 5.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "30 Player Read Reactions",
+            "priority": 895,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "CrushGuard",
+                    "priority": 895,
+                    "when": [
+                        { "condition": "IsPlayerGuardingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy" },
+                        { "condition": "CooldownReady", "value": "QueenAntiGuard" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "cooldownId": "QueenAntiGuard", "cooldownDuration": 3.5 }
+                    ]
+                },
+                {
+                    "name": "LateCrushAgainstDodge",
+                    "priority": 890,
+                    "when": [
+                        { "condition": "IsPlayerDodgingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy" },
+                        { "condition": "CooldownReady", "value": "QueenAntiDodge" }
+                    ],
+                    "do": [
+                        { "action": "DelayNextWindup", "duration": 0.35 },
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "cooldownId": "QueenAntiDodge", "cooldownDuration": 4.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "40 Execute Selected Intent",
+            "priority": 880,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "IntentPunish",
+                    "priority": 880,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Punish" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" }
+                    ]
+                },
+                {
+                    "name": "IntentAttack",
+                    "priority": 875,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.65, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" },
+                        { "weight": 0.35, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
+                    ]
+                },
+                {
+                    "name": "IntentAttackApproach",
+                    "priority": 872,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentCounter",
+                    "priority": 870,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Counter" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "QueenIntentCounter" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "QueenIntentCounter", "cooldownDuration": 2.4 }
+                    ]
+                },
+                {
+                    "name": "IntentPressure",
+                    "priority": 865,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "QueenIntentPressure" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "QueenIntentPressure", "cooldownDuration": 2.8 },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentKeepDistance",
+                    "priority": 860,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "KeepDistance" },
+                        { "condition": "CooldownReady", "value": "QueenIntentKeep" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "QueenIntentKeep", "cooldownDuration": 2.8 }
+                    ]
+                },
+                {
+                    "name": "IntentDefend",
+                    "priority": 855,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Defend" },
+                        { "condition": "CooldownReady", "value": "QueenIntentDefend" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "QueenIntentDefend", "cooldownDuration": 3.4 }
+                    ]
+                },
+                {
+                    "name": "IntentRetreat",
+                    "priority": 850,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Retreat" },
+                        { "condition": "CooldownReady", "value": "QueenIntentRetreat" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "QueenIntentRetreat", "cooldownDuration": 6.0 }
+                    ]
+                },
+                {
+                    "name": "IntentChase",
+                    "priority": 845,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Chase" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentRecover",
+                    "priority": 840,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Recover" },
+                        { "condition": "CooldownReady", "value": "QueenIntentRecover" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "QueenIntentRecover", "cooldownDuration": 2.6 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "50 Default Combat Rhythm",
+            "priority": 820,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "RhythmComboReset",
+                    "priority": 825,
+                    "when": [
+                        { "condition": "ConsecutiveAttackCountGreaterOrEqual", "value": "3" },
+                        { "condition": "CooldownReady", "value": "QueenReset" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "QueenReset", "cooldownDuration": 5.0 },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Retreat", "cooldownId": "QueenReset", "cooldownDuration": 5.0 }
+                    ]
+                },
+                {
+                    "name": "RhythmStrike",
+                    "priority": 820,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.7, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" },
+                        { "weight": 0.3, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
+                    ]
+                },
+                {
+                    "name": "RhythmWebShot",
+                    "priority": 815,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "4" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" },
+                        { "condition": "CooldownReady", "value": "QueenWeb" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "cooldownId": "QueenWeb", "cooldownDuration": 6.0 }
+                    ]
+                },
+                {
+                    "name": "RhythmStalk",
+                    "priority": 810,
+                    "when": [
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "RhythmStalkClose",
+                    "priority": 805,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "optimalCombatDistance" },
+                        { "condition": "ActionDelayElapsed" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "RhythmIdle",
+                    "priority": 800,
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                }
+            ]
+        }
+    ]
+}

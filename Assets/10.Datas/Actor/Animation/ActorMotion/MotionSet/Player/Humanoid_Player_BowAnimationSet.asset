@@ -619,3 +619,6 @@ MonoBehaviour:
     - Key:
         _tagName: Motion.Action.Dash.R
       Value: {fileID: 11400000, guid: 69d3cd8b988f8a642a5ab7e75604b4c6, type: 2}
+    - Key:
+        _tagName: Motion.Action.BreakAttack
+      Value: {fileID: 11400000, guid: 83a6e3a8ee4d24e478002364a615b31e, type: 2}

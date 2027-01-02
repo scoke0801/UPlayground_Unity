@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8546f50c0b6b6f41abb3f54dc0eda7c, type: 3}
   m_Name: BehaviorData_MoonMothSwamp
   m_EditorClassIdentifier: 
-  behaviorTree: {fileID: 11400000, guid: 812a888314740a84e84d3af763621df4, type: 2}
+  behaviorTree: {fileID: 11400000, guid: c4d6c936d972d7348bfc0df17596ea55, type: 2}
   engagementMotion: {fileID: 0}
   combatIdleMotion: {fileID: 0}
   aiRole: 0
-  intentWeights: {fileID: 11400000, guid: 6b6cdbaab99927440995d026c898dd89, type: 2}
-  combatStrategy: {fileID: 0}
+  carriesShield: 0
+  intentWeights: {fileID: 11400000, guid: 36772a43568f57749b56c93d71d81b96, type: 2}
+  combatStrategy: {fileID: 11400000, guid: fde4ff828896c4640b339215c76f3dba, type: 2}
   combatMovement:
     territoryRadius: 18
     boundaryMargin: 3
@@ -36,7 +37,7 @@ MonoBehaviour:
     movementObstacleMask:
       serializedVersion: 2
       m_Bits: 4294967295
-  rearAngle: 120
+  rearAngle: 270
   guardBrokenMemoryDuration: 2
   playerLowHealthThreshold: 0.3
   optimalCombatDistance: 1.22
@@ -47,10 +48,11 @@ MonoBehaviour:
   continueAttackChance: 0.3
   guardChance: 0.25
   retreatChance: 0.2
+  stationary: 0
   chaseSpeedMultiplier: 1.16
-  circleDuration: 2.5
+  circleDuration: 1.3
   guardDuration: 1.5
-  retreatDistance: 3
+  retreatDistance: 4.6
   actionDelayMin: 0.42
   actionDelayMax: 0.98
   missActionDelayPenaltyMin: 0.6
@@ -59,7 +61,7 @@ MonoBehaviour:
   comboPressureDelayMax: 0.38
   levelTendency: {fileID: 0}
   breatherDurationOverride: -1
-  faceTargetWhileIdle: 0
+  faceTargetWhileIdle: 1
   idleFaceTargetSharpness: 6
   enablePatrol: 1
   patrolRadius: 5

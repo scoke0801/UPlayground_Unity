@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: Slime_Motions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 0
+  groundRetreat: 0
+  walkStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 0}
+  slotStrides: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 0
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: bda07580050ccbc498133981e02a39bb, type: 2}
   abilityMotions:
@@ -20,6 +56,15 @@ MonoBehaviour:
     - Key:
         value: Slime.Basic.01
       Value: {fileID: 11400000, guid: b36c7339382dbd54eaced2598bc21619, type: 2}
+    - Key:
+        value: Slime.Leap.02
+      Value: {fileID: 11400000, guid: e7a2197947066eb48bc44d22e0ae8fd1, type: 2}
+    - Key:
+        value: Slime.Slam.03
+      Value: {fileID: 11400000, guid: d8fa9df85558b3b4daae34f4ea99c0e5, type: 2}
+    - Key:
+        value: Slime.BounceRush.04
+      Value: {fileID: 11400000, guid: 40c94ca6354df604b9097989b93c66bb, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

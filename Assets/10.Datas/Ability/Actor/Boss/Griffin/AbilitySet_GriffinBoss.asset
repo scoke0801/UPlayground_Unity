@@ -33,19 +33,65 @@ MonoBehaviour:
   - sourceAbility: {fileID: 11400000, guid: 9d4b602fa1c74e83b5e719c8d3f26a05, type: 2}
     operation: 1
     replacementAbility: {fileID: 0}
+  - sourceAbility: {fileID: 11400000, guid: f61cd62d710717b478ef833dd5f879d3, type: 2}
+    operation: 1
+    replacementAbility: {fileID: 0}
   playerSlots: []
+  skillPool: []
   additionalAbilities:
   - {fileID: 11400000, guid: 936aab773f3c55149a19753f0dedafd8, type: 2}
   combatBindings: []
   overrideCharge: 0
   charge:
+    stance: {fileID: 0}
+    stageSounds: []
+    lightHoldSeconds: 0
+    lightFullSeconds: 0
+    consumeCells: 0
+    consumeShield: 0
+    consumeFervor: 0
+    damagePerBlade: 0
+    beatReward: 0
+    beatEarly: 0
+    beatLate: 0
+    beatDamage: 0
+    beatBreak: 0
+    finishPerStep: 0
+    finishCap: 0
+    cellSeconds: 0
+    swiftCellSeconds: 0
+    fullHoldSeconds: 0
+    flashEarly: 0
+    flashLate: 0
+    flashDamage: 1
+    flashBreak: 1
+    armorAfter: 0
+    resistance: 0
+    riposteWindow: 0
+    riposteSafe: 0
+    riposteRange: 0
     stages: []
     stageThresholds: []
+    stanceSeconds: 0
+    readySeconds: 0
+    readyDamageMultiplier: 1
+    holdFacing: 0
+    drawWalkSpeed: 0
+    minimumDrawDamage: 0
     interruptActions: 1
     fullChargeVfxKey: 
+    chargeFocus: {fileID: 0}
+    initialFocusScale: 0.45
     fullChargeVfxSocket: 3
     fullChargeVfxOffset: {x: 0, y: 0, z: 0}
   overrideComboRoutes: 0
+  appendComboRoutes: 0
+  reserveJumpFinisher: 0
+  counterBladeEnergy: 0
+  bladeGlow: {r: 0, g: 0, b: 0, a: 0}
+  bladeGlowIntensity: 0
+  weaponTrailDurationScale: 1
+  evadeBladeEnergy: 0
   comboRoutes: []
   overrideComboLinkWindow: 0
   comboLinkWindow: 1

@@ -155,6 +155,9 @@ namespace UPlayGround
             _rendBonus = bonus;
         }
 
+        private float _playerHitAt = float.NegativeInfinity;
+        internal bool HitByPlayerWithin(float seconds) => ActorTime - _playerHitAt < seconds;
+
         // 비활성화했다 다시 쓰는 같은 오브젝트에 이전 전투의 지연 타격이 따라붙지 않도록 한다.
         internal uint ActivationId { get; private set; }
 
@@ -162,6 +165,7 @@ namespace UPlayGround
         {
             ActivationId++;
             _guardOpenedUntil = _rendUntil = 0;
+            _playerHitAt = float.NegativeInfinity;
             ClearPetDistraction();
             // 비활성 자식은 활성화되는 시점에 Awake 캐시가 완성된다.
             // 부모 그룹의 Start 수집이 먼저 실행됐더라도 여기서 바인딩을 재시도한다.
@@ -287,7 +291,9 @@ namespace UPlayGround
 
             if (combatResult.DamageApplied)
             {
+                if (request.Attacker is PlayerActor) _playerHitAt = ActorTime;
                 _combat?.ActivePattern?.OnHit(request,combatResult.FinalDamage);
+                _combat?.RecordPressure(request,MovementController?.CurrentState?.StateId==ActorStateId.Stun);
                 _combat?.TryReturnBlade(request.Attacker,request.CastFrame);
             }
             if (request.WeaponHit.openGuardSeconds > 0 && combatResult.DamageApplied)
@@ -466,25 +472,36 @@ namespace UPlayGround
             OnDeath();
         }
 
+        /// <summary>중심 소켓이 발밑 루트에 연결된 적도 몸통에 착탄하도록 한다.</summary>
+        internal Vector3 BreakAimPoint
+        {
+            get
+            {
+                var capsule = ActorController?.Motor?.Capsule;
+                if (capsule) return capsule.transform.TransformPoint(capsule.center);
+                return TryGetSocket(ActorSocketType.Center, out var center) && center && center.position.y > transform.position.y
+                    ? center.position : transform.position + Vector3.up;
+            }
+        }
+
         /// <summary>
         /// 브레이크 특수공격 전용 데미지 진입점.
         /// 호출자는 타겟이 `BreakGauge.IsExposed` 상태임을 보장해야 한다.
         /// 일반 데미지 가드(`_isInvincible`, Guard, `OnDamaged` 흐름)를 의도적으로 우회한다.
         /// </summary>
-        public void OnTakeSpecialBreakAttack(GameActor attacker, float damageByMaxHpRate, float fixedDamage, float minReferenceHealth)
+        public void OnTakeSpecialBreakAttack(GameActor attacker, float damage, ContactFeedbackSO contactFeedback = null)
         {
             if (!IsAlive()) return;
 
-            Vector3 hitPoint = TryGetSocket(ActorSocketType.Center, out var center)
+            Vector3 hitPoint = contactFeedback != null ? BreakAimPoint : TryGetSocket(ActorSocketType.Center, out var center)
                 ? center.position
                 : transform.position;
             ReceiveHit(HitRequest.CreateSpecialBreak(
                 attacker,
                 this,
-                damageByMaxHpRate,
-                fixedDamage,
-                minReferenceHealth,
-                hitPoint));
+                damage,
+                hitPoint,
+                contactFeedback));
             if (attacker is PlayerActor player)
                 player.TrySpawnWeightRecovery(hitPoint, VitalOrbTrigger.FinishAttackHit, true);
         }
@@ -497,14 +514,32 @@ namespace UPlayGround
                 Abilities?.IssueTriggerEvent(GameplayTags.Trigger_Monster_EliteBreak, request.Attacker, this, request.Attacker);
             _breakGauge?.ConsumeBySpecialAttack();
             CombatFeedbackDispatcher.ApplyColorHit(_colorChanger);
-            CombatFeedbackDispatcher.ShowDamageFloater(
-                CombatFeedbackContext.FromCombatResult(combatResult, transform.position));
+            var feedback = CombatFeedbackContext.FromCombatResult(combatResult, transform.position);
+            CombatFeedbackDispatcher.ShowDamageFloater(feedback);
+            if (combatResult.DamageApplied && request.ContactFeedback is { } contact)
+            {
+                CombatFeedbackDispatcher.ShowHitFx(feedback);
+                if (!string.IsNullOrEmpty(contact.sound))
+                    Svc.Sound?.PlaySfx(contact.sound, feedback.HitPoint);
+            }
 
             if (_currentHealth <= 0)
             {
                 LastDeathWasSpecialBreak = true;
                 OnDeath();
                 return combatResult;
+            }
+
+            if (MovementController != null && _breakGauge != null
+                && _breakGauge.TryGetCollapse(out float collapseSeconds, out var collapseMotion))
+            {
+                // 이전 기절 상태가 끝나며 배율을 지우므로 전이한 뒤에 무너짐 배율을 건다.
+                MovementController.TransitionToState(
+                    new EnemyStunState(MovementController, collapseSeconds, collapseMotion, collapse: true));
+                _breakGauge.BeginCollapse();
+                return CombatResolutionPipeline.WithReaction(
+                    combatResult,
+                    new ReactionDecision(true, true, false, CombatReactionState.Stun));
             }
 
             // 생존 시 — 브레이크 공격 마무리로 넘어뜨린다. Knockdown 모션이 없으면 Stun.
@@ -694,7 +729,7 @@ namespace UPlayGround
             // 패리 직후 몬스터는 Stun 상태이고 CanPlayHitReaction이 "Stun"을 제외하므로 일반 리액션 경로로는
             // 어떤 힘도 적용되지 않는다. 또한 카운터는 패리 '보상'이므로 일반 피격 경직을 막는 등급 정책
             // (allowHit=false 등)에 묶이면 안 된다 → 정책 게이트 없이 직접 shove를 적용한다.
-            if (hit.IsCounterAttack)
+            if (hit.IsCounterAttack && MovementController?.CurrentState?.ProtectsSkillFrom(hit) != true)
             {
                 ApplyBreakStyleShove(hit.Attacker);
                 CombatFeedbackDispatcher.ApplyColorHit(_colorChanger);
@@ -712,15 +747,18 @@ namespace UPlayGround
                     Definition != null ? Definition.EffectiveCombatReactionPolicy : null),
                 hit);
 
+            // 조작 인물이 이어 때리는 적을 동료가 밀어내면 다음 타격이 빗나간다. 움찔하는 반응은 그대로 둔다.
+            bool keepsPlace = hit.Attacker is CompanionActor ally && ally.HoldsLeaderTarget(this);
             bool appliedReactionForce = false;
             if (reactionDecision.ShouldApplyForce)
             {
                 switch (hit.ReactionType)
                 {
                     case AttackReactionType.KnockBack:
-                        MovementController.AddPlanarKnockback(
-                            ResolveKnockbackDirection(hit) * hit.KnockbackForce,
-                            hit.KnockbackDrag);
+                        if (!keepsPlace)
+                            MovementController.AddPlanarKnockback(
+                                ResolveKnockbackDirection(hit) * hit.KnockbackForce,
+                                hit.KnockbackDrag);
                         appliedReactionForce = true;
                         break;
 
@@ -752,7 +790,7 @@ namespace UPlayGround
                                 hit.KnockbackDrag,
                                 VerticalLaunchVelocityPolicy.Replace);
                         }
-                        else
+                        else if (!keepsPlace)
                         {
                             MovementController.AddPlanarKnockback(
                                 planarVelocity,
@@ -777,7 +815,7 @@ namespace UPlayGround
                     or AttackReactionType.Hit
                     or AttackReactionType.Heavy;
 
-            if (reactionDecision.ShouldEnterState && isPlainPoiseBreak)
+            if (reactionDecision.ShouldEnterState && isPlainPoiseBreak && !keepsPlace)
                 ApplyShoveImpulse(hit.Attacker);
 
             // 리액션 상태 전환은 태그 트리거 Ability 경로가 단독으로 수행한다(저작 축 단일화).
@@ -785,7 +823,7 @@ namespace UPlayGround
             // 각자 표현하면 저작이 중복되고 어느 쪽이 이겼는지 추적할 수 없다.
 
             if (!reactionDecision.ShouldEnterState && !appliedReactionForce && CanPlayHitReaction(hit))
-                ApplyLightHitResponse(hit);
+                ApplyLightHitResponse(hit, keepsPlace);
             if (!reactionDecision.ShouldEnterState ||
                 (reactionDecision.TargetState == CombatReactionState.Hit && hit.ContactFeedback != null))
                 ApplyHitRecoil(hit, reactionDecision.ShouldEnterState);
@@ -802,12 +840,12 @@ namespace UPlayGround
         /// 상태 전환이 없는 일반 피격에 밀림과 상체 플린치를 얹는다.
         /// 리액션 상태에 들어가지 않으므로 이동·공격 판단은 끊기지 않는다.
         /// </summary>
-        private void ApplyLightHitResponse(in HitContext hit)
+        private void ApplyLightHitResponse(in HitContext hit, bool keepsPlace)
         {
             CombatReactionPolicySO policy = Definition != null ? Definition.EffectiveCombatReactionPolicy : null;
 
             float pushDistance = CombatPolicyResolver.GetHitPushDistance(policy, Grade, hit.AttackKind);
-            if (pushDistance > 0f && MovementController != null)
+            if (pushDistance > 0f && !keepsPlace && MovementController != null)
             {
                 Vector3 dir = ResolveKnockbackDirection(hit);
                 MovementController.AddPlanarKnockback(dir * (pushDistance * LightHitPushDrag), LightHitPushDrag);

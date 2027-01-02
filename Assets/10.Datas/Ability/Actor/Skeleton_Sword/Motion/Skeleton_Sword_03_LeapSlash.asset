@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: Skeleton_Sword_03_LeapSlash
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Skeleton_Sword_03_LeapSlash
+    sections:
+    - id: section_1681029422864d4a97cfeef14ec448f0
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: d135f32dac10472da3896e266bab1a5d
+      motionName: Skeleton_Sword_03_LeapSlash_1
+      motionClip: {fileID: 1827226128182048838, guid: cd4283abb68e8714facd022863a19027, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.47
+      playbackSpeed: 0.68
+      events: []
+    - id: d8b0787f5a5646599b21ad579833957e
+      motionName: Skeleton_Sword_03_LeapSlash_2
+      motionClip: {fileID: 1827226128182048838, guid: 94965b6cb11d3e44e830ef7b32cbe7b0, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.1
+      playbackSpeed: 1
+      events: []
+    - id: 4096dda0f7ad4eba9350ad24e9cceb1e
+      motionName: Skeleton_Sword_03_LeapSlash_3
+      motionClip: {fileID: -7935346524452279045, guid: aa8c4e3fe81fe0846857c9d324f94884, type: 3}
+      markers: []
+      clipStartTime: 0.38
+      clipEndTime: 1.67
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807381050
+    - rid: 958012201807381051
+    - rid: 958012201807381052
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807381050
+      type: {class: LinearRushAimEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.1
+        endTime: 0.52
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        hitPhaseIndex: 0
+        lockLeadTime: 0.12
+        path:
+          maxDistance: 4
+          minDistance: 1.3
+          overshootDistance: 0
+          width: 1
+          alternateAngles: []
+          obstacleLayers:
+            serializedVersion: 2
+            m_Bits: 9
+          probeClearance: 0.6
+          maxDropHeight: 1.5
+          telegraphFXKey: 
+          telegraphBaseWidth: 2
+          telegraphBaseLength: 12
+    - rid: 958012201807381051
+      type: {class: LinearRushMoveEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.52
+        endTime: 0.92
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        hitPhaseIndex: 0
+    - rid: 958012201807381052
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.901
+        endTime: 1.121
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 0
+        hitboxGroupId: MainWeapon
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

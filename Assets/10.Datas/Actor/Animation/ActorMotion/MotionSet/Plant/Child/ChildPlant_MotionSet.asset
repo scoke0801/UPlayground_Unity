@@ -13,7 +13,14 @@ MonoBehaviour:
   m_Name: ChildPlant_MotionSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
+  groundRetreat: 0
   walkStride:
     speed: 1.31
     stance: {x: 0, y: 0}
@@ -48,6 +55,8 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
+  leftToePath: 
+  rightToePath: 
   maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
@@ -59,6 +68,13 @@ MonoBehaviour:
     - Key:
         value: ChildPlant.Attack.2.02
       Value: {fileID: 11400000, guid: d4e1b15fcf27fd44ab1a5be91acc44e9, type: 2}
+    - Key:
+        value: ChildPlant.LeapBite.03
+      Value: {fileID: 11400000, guid: cf604e5e4b006274389ea6ee20799317, type: 2}
+    - Key:
+        value: ChildPlant.Chomp.04
+      Value: {fileID: 11400000, guid: b48a2ef7b9f73064b99d1e8323d99189, type: 2}
+  motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:
     - Key:

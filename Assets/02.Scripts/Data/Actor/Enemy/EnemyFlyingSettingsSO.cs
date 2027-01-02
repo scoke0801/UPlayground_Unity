@@ -68,5 +68,9 @@ namespace UPlayGround.Data.Enemy
         [Header("── GroundAttack ──")]
         [Tooltip("공격 모션 타임아웃")]
         public float groundAttackMotionTimeout = 3.0f;
+        [Tooltip("지상 공격을 마친 뒤 다음 공격까지 숨을 고르는 최소 시간(초). 이 동안 플레이어가 되받아칠 수 있다. 0이면 쉬지 않는다.")]
+        [Min(0f)] public float groundAttackDelayMin;
+        [Tooltip("지상 공격을 마친 뒤 숨을 고르는 최대 시간(초)")]
+        [Min(0f)] public float groundAttackDelayMax;
     }
 }

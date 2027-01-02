@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "id": "EnemyBehavior_PlantRoot_Stationary",
-    "displayName": "PlantRoot 정지형 근접",
+    "displayName": "가시 뿌리 — 늦은 내려치기와 솟구치기를 섞는 붙박이",
     "actorKind": "Ground",
     "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_PlantRoot.asset",
     "blackboard": {
@@ -18,8 +18,8 @@
         "dodgeChance": 0.0,
         "retreatChance": 0.0,
         "punishRecoveryChance": 0.6,
-        "antiGuardChance": 0.3,
-        "revengeChance": 0.4,
+        "antiGuardChance": 0.4,
+        "revengeChance": 0.3,
         "circleWeight": 0.0,
         "maxComboPressureCount": 2,
         "minRetreatCooldown": 999.0
@@ -64,8 +64,8 @@
                     ]
                 },
                 {
-                    "name": "NoTargetIdle",
-                    "priority": 990,
+                    "name": "NoTargetPatrol",
+                    "priority": 900,
                     "when": [
                         { "condition": "HasTarget", "invert": true }
                     ],
@@ -76,36 +76,134 @@
             ]
         },
         {
-            "name": "20 Punish Windows",
-            "priority": 935,
+            "name": "05 Rooted Nerves",
+            "priority": 975,
             "when": [
                 { "condition": "HasTarget" }
             ],
             "rules": [
                 {
-                    "name": "PunishStagger",
-                    "priority": 935,
+                    "name": "ShakenWilt",
+                    "priority": 985,
                     "when": [
-                        { "condition": "IsPlayerStaggered" },
-                        { "condition": "HasAttackInRange" },
-                        { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Shaken" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "KeepCurrentState" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Face Before Attack",
+            "priority": 958,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 958,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Below Half Health",
+            "priority": 957,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "WiltingLashes",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "PlantRootFrenzy" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher", "cooldownId": "PlantRootFrenzy", "cooldownDuration": 9.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "15 Attack Turn",
+            "priority": 955,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "BurstUnderHugger",
+                    "priority": 957,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "1.3" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Counter" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "PlantRootBurst" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Counter", "cooldownId": "PlantRootBurst", "cooldownDuration": 5.0 }
                     ]
                 },
                 {
-                    "name": "PunishRecovery",
-                    "priority": 930,
+                    "name": "TurnLash",
+                    "priority": 950,
                     "when": [
-                        { "condition": "IsPlayerRecovering" },
-                        { "condition": "HasAttackInRange" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "PlantRootTurn" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "PlantRootTurn", "cooldownDuration": 3.4 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "20 Punish Windows",
+            "priority": 920,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "LashStagger",
+                    "priority": 920,
+                    "when": [
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "LashRecovery",
+                    "priority": 915,
+                    "when": [
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 }
             ]
@@ -122,12 +220,11 @@
                     "priority": 880,
                     "when": [
                         { "condition": "SelectedIntent", "value": "Punish" },
-                        { "condition": "HasAttackInRange" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
@@ -135,12 +232,11 @@
                     "priority": 875,
                     "when": [
                         { "condition": "SelectedIntent", "value": "Attack" },
-                        { "condition": "HasAttackInRange" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
@@ -148,12 +244,12 @@
                     "priority": 870,
                     "when": [
                         { "condition": "SelectedIntent", "value": "Counter" },
-                        { "condition": "HasAttackInRange" },
+                        { "condition": "IsPlayerAttacking" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
@@ -161,63 +257,17 @@
                     "priority": 865,
                     "when": [
                         { "condition": "SelectedIntent", "value": "Pressure" },
-                        { "condition": "HasAttackInRange" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
-                    "name": "IntentChaseHoldGround",
-                    "priority": 860,
+                    "name": "IntentHoldGround",
+                    "priority": 840,
                     "when": [
-                        { "condition": "SelectedIntent", "value": "Chase" },
-                        { "condition": "HasAttackInRange", "invert": true }
-                    ],
-                    "do": [
-                        { "action": "KeepCurrentState" }
-                    ]
-                },
-                {
-                    "name": "IntentKeepDistanceHoldGround",
-                    "priority": 856,
-                    "when": [
-                        { "condition": "SelectedIntent", "value": "KeepDistance" },
-                        { "condition": "HasAttackInRange", "invert": true }
-                    ],
-                    "do": [
-                        { "action": "KeepCurrentState" }
-                    ]
-                },
-                {
-                    "name": "IntentRetreatHoldGround",
-                    "priority": 852,
-                    "when": [
-                        { "condition": "SelectedIntent", "value": "Retreat" },
-                        { "condition": "HasAttackInRange", "invert": true }
-                    ],
-                    "do": [
-                        { "action": "KeepCurrentState" }
-                    ]
-                },
-                {
-                    "name": "IntentDefendHoldGround",
-                    "priority": 848,
-                    "when": [
-                        { "condition": "SelectedIntent", "value": "Defend" },
-                        { "condition": "HasAttackInRange", "invert": true }
-                    ],
-                    "do": [
-                        { "action": "KeepCurrentState" }
-                    ]
-                },
-                {
-                    "name": "IntentRecoverHoldGround",
-                    "priority": 844,
-                    "when": [
-                        { "condition": "SelectedIntent", "value": "Recover" },
                         { "condition": "HasAttackInRange", "invert": true }
                     ],
                     "do": [
@@ -234,16 +284,14 @@
             ],
             "rules": [
                 {
-                    "name": "RhythmAttackInRange",
+                    "name": "RhythmLash",
                     "priority": 820,
                     "when": [
-                        { "condition": "HasAttackInRange" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "ConsecutiveAttackCountLessThan", "value": "3" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {

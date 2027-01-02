@@ -315,12 +315,12 @@ def validate_action(report: Report, location: str, value: Any, catalog: Catalog,
     if name == "IssueAbilityTrigger" and (not category or category == "None"):
         report.error(location, "IssueAbilityTrigger에는 None이 아닌 attackCategory가 필요합니다.")
     validate_ability_role(report, location, value, catalog, name, ABILITY_ROLE_ACTIONS)
-    if name == "Wait":
+    if name in {"Wait", "DelayNextWindup"}:
         if choice:
-            report.error(location, "choice DTO에는 duration이 없어 Wait를 사용할 수 없습니다.")
+            report.error(location, f"choice DTO에는 duration이 없어 {name}를 사용할 수 없습니다.")
         duration = value.get("duration", 0)
         if not number(duration) or duration < 0:
-            report.error(location, "Wait.duration은 0 이상의 숫자여야 합니다.")
+            report.error(location, f"{name}.duration은 0 이상의 숫자여야 합니다.")
     cooldown_duration = value.get("cooldownDuration", 0)
     if not number(cooldown_duration) or cooldown_duration < 0:
         report.error(location, "cooldownDuration은 0 이상의 숫자여야 합니다.")

@@ -13,7 +13,14 @@ MonoBehaviour:
   m_Name: DitchDog_Motions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
+  groundRetreat: 0
   walkStride:
     speed: 0.505
     stance: {x: 0, y: 0}
@@ -48,6 +55,8 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
+  leftToePath: 
+  rightToePath: 
   maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: b0fc274172f80bb469585aa509a9130d, type: 2}
@@ -56,6 +65,12 @@ MonoBehaviour:
     - Key:
         value: DitchDog.Basic.01
       Value: {fileID: 11400000, guid: 2edef7b68374d2343b86d25aa8f15bb8, type: 2}
+    - Key:
+        value: DitchDog.Pounce.02
+      Value: {fileID: 11400000, guid: 253fe8b223f73404384015880768fa03, type: 2}
+    - Key:
+        value: DitchDog.Frenzy.03
+      Value: {fileID: 11400000, guid: 1fac4fba99311f8419349897daaf36f6, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

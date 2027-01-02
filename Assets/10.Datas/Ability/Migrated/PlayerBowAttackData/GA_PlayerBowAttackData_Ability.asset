@@ -22,7 +22,7 @@ MonoBehaviour:
         imbuedHeatWeight: 0.33333334
         damage: 51.666668
         poiseDamage: 155
-        breakDamage: 55.333332
+        breakDamage: 22
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0
@@ -88,7 +88,7 @@ MonoBehaviour:
         imbuedHeatWeight: 0.33333334
         damage: 51.666668
         poiseDamage: 155
-        breakDamage: 55.333332
+        breakDamage: 22
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0
@@ -154,7 +154,7 @@ MonoBehaviour:
         imbuedHeatWeight: 0.33333334
         damage: 51.666668
         poiseDamage: 155
-        breakDamage: 55.333332
+        breakDamage: 22
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0
@@ -436,7 +436,7 @@ MonoBehaviour:
         imbuedHeatWeight: 1
         damage: 142
         poiseDamage: 426
-        breakDamage: 152
+        breakDamage: 60
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0
@@ -556,7 +556,7 @@ MonoBehaviour:
         imbuedHeatWeight: 0.25
         damage: 52.5
         poiseDamage: 157.5
-        breakDamage: 56.25
+        breakDamage: 22
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0
@@ -622,7 +622,7 @@ MonoBehaviour:
         imbuedHeatWeight: 0.25
         damage: 52.5
         poiseDamage: 157.5
-        breakDamage: 56.25
+        breakDamage: 22
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0
@@ -688,7 +688,7 @@ MonoBehaviour:
         imbuedHeatWeight: 0.25
         damage: 52.5
         poiseDamage: 157.5
-        breakDamage: 56.25
+        breakDamage: 22
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0
@@ -754,7 +754,7 @@ MonoBehaviour:
         imbuedHeatWeight: 0.25
         damage: 52.5
         poiseDamage: 157.5
-        breakDamage: 56.25
+        breakDamage: 22
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0
@@ -874,7 +874,7 @@ MonoBehaviour:
         imbuedHeatWeight: 1
         damage: 148
         poiseDamage: 444
-        breakDamage: 159
+        breakDamage: 62
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0

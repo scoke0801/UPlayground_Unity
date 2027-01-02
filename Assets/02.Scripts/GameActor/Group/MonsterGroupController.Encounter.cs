@@ -1,5 +1,6 @@
 using UnityEngine;
 using UPlayGround.Combat;
+using UPlayGround.Components;
 using UPlayGround.Manager;
 using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
@@ -13,10 +14,16 @@ namespace UPlayGround.Group
         private float _comboStartedAt;
         private float _lastComboHit;
 
-        private void OnEnable() => CombatLogRecorder.ResultObserved += ObserveContinuousAttack;
+        private void OnEnable()
+        {
+            CombatLogRecorder.ResultObserved += ObserveContinuousAttack;
+            MonsterBreakSignals.Exposed += ObserveMemberBroken;
+        }
+
         private void OnDisable()
         {
             CombatLogRecorder.ResultObserved -= ObserveContinuousAttack;
+            MonsterBreakSignals.Exposed -= ObserveMemberBroken;
             _comboVictim = _comboResponder = null;
         }
 

@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: Spider_Queen_07_Leap
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Spider_Queen_07_Leap
+    sections:
+    - id: section_04108911a4e24d4eb9fd7d6b1568f397
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 315b7a6b74a2437da7a8087e6d177e04
+      motionName: Spider_Queen_07_Leap_1
+      motionClip: {fileID: -6402709644054655732, guid: 61300fd36a0ca5d43bb588c2a8380178, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.7
+      playbackSpeed: 0.8
+      events: []
+    - id: 8232025316fb4f6289b57d2574cfb810
+      motionName: Spider_Queen_07_Leap_2
+      motionClip: {fileID: -6402709644054655732, guid: 61300fd36a0ca5d43bb588c2a8380178, type: 3}
+      markers: []
+      clipStartTime: 0.7
+      clipEndTime: 1
+      playbackSpeed: 1
+      events: []
+    - id: 68d77c99207a403380e02511c1fe3567
+      motionName: Spider_Queen_07_Leap_3
+      motionClip: {fileID: 5917537482288442099, guid: 16e3fab4f5dbede48ad490c4e7e4b958, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.2
+      playbackSpeed: 1
+      events: []
+    - id: 9087793d75c248bcb20b5ade9576dd79
+      motionName: Spider_Queen_07_Leap_4
+      motionClip: {fileID: 6480610267109901665, guid: 4b0df3ad40a044c4a947260e03477708, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 1
+      playbackSpeed: 0.9
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807381065
+    - rid: 958012201807381066
+    - rid: 958012201807381067
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807381065
+      type: {class: LinearRushAimEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.2
+        endTime: 1
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        hitPhaseIndex: 0
+        lockLeadTime: 0.12
+        path:
+          maxDistance: 7.5
+          minDistance: 2.2
+          overshootDistance: 0
+          width: 1
+          alternateAngles: []
+          obstacleLayers:
+            serializedVersion: 2
+            m_Bits: 9
+          probeClearance: 0.6
+          maxDropHeight: 1.5
+          telegraphFXKey: 
+          telegraphBaseWidth: 2
+          telegraphBaseLength: 12
+    - rid: 958012201807381066
+      type: {class: LinearRushMoveEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1
+        endTime: 1.65
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        hitPhaseIndex: 0
+    - rid: 958012201807381067
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.653
+        endTime: 1.775
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0.7, z: 0.5}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 2.6
+          boxSize: {x: 1, y: 1, z: 1}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

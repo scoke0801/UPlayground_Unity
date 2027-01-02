@@ -247,6 +247,12 @@ namespace UPlayGround.Components
         public override void OnGroundAttackFinished()
         {
             _groundAttackCount++;
+            if (_flyingSettings != null)
+                _behaviorTreeRunner?.Context?.Blackboard?.SetFloat(
+                    EnemyBlackboardKeys.NextActionAllowedTime,
+                    Time.time + Random.Range(
+                        _flyingSettings.groundAttackDelayMin,
+                        Mathf.Max(_flyingSettings.groundAttackDelayMin, _flyingSettings.groundAttackDelayMax)));
             ReleaseGroupSlot();
         }
 

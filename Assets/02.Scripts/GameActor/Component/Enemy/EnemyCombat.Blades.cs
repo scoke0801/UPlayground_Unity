@@ -19,6 +19,50 @@ namespace UPlayGround.Components
         private int _swordCount, _pickupFrame;
         private bool _outside;
         private int _missed, _heat;
+        private Transform _bladeBase, _bladeTip, _freeHand;
+        internal UPlayGround.Particle.BladeWake ActiveWake { get; set; }
+
+        internal void DuelSockets(out Transform guard,out Transform tip,out Transform hand)
+        {
+            if(!_bladeBase || !_bladeTip || !_freeHand)
+            {
+                foreach(var bone in _ownerActor.Animator.GetComponentsInChildren<Transform>(true))
+                {
+                    switch(bone.name)
+                    {
+                        case "Blade_Base": _bladeBase=bone; break;
+                        case "Blade_Tip": _bladeTip=bone; break;
+                        case "hand_l": _freeHand=bone; break;
+                    }
+                }
+            }
+            guard=_bladeBase;
+            tip=_bladeTip;
+            hand=_freeHand;
+        }
+
+        private int _frontHits, _pressureFrame = -1;
+        private float _lastPressure;
+
+        // 동일 시전의 다단 피해는 한 번만 센다. 파훼 보상 시간에는 압박을 쌓지 않는다.
+        internal void RecordPressure(in HitRequest hit,bool stunned)
+        {
+            if (!_previousTrial || !_previousTrial.IsDuel || !hit.Attacker || hit.Attacker != ActorSvc.Objects.Player) return;
+            var actor = _ownerActor;
+            if (!actor || actor.BreakGauge && actor.BreakGauge.IsExposed ||
+                stunned ||
+                ActivePattern?.IsOpening == true || hit.AttackKind != Data.EnumType.AttackKind.NormalAttack ||
+                hit.IsCounterAttack || Vector3.Dot(transform.forward,hit.Attacker.transform.position-transform.position)<=0)
+            {
+                _frontHits=0;
+                return;
+            }
+            if (_pressureFrame == hit.CastFrame) return;
+            _pressureFrame=hit.CastFrame;
+            if(actor.ActorTime-_lastPressure>_previousTrial.counterWindow) _frontHits=0;
+            _lastPressure=actor.ActorTime;
+            _frontHits++;
+        }
         private BossPatternSO _previousTrial;
         internal bool _charged;
         internal int Swords => _swordCount;
@@ -61,12 +105,16 @@ namespace UPlayGround.Components
 
         bool CanCastTrial(BossPatternSO p,float hp,float gap)
         {
+            if (p.pressureHits>0 && (_frontHits<p.pressureHits || !ActorSvc.Objects.Player ||
+                _ownerActor.ActorTime-_lastPressure>p.counterWindow ||
+                Vector3.Dot(transform.forward,ActorSvc.Objects.Player.transform.position-transform.position)<=0)) return false;
             var center=TrialCenter??transform.position;
             float rear=p.arenaRadius-Vector3.Distance(center,transform.position-transform.forward*p.rearSpace)-1;
             if(p.rearSpace>0 && rear<=0) return false; 
             if(!p.Available(hp,gap,_swordCount,_missed,_heat,BroodAlive(0)||BroodAlive(1),p.rearSpace>0?rear+p.rearSpace:0)) return false;
             if(p.rule==CounterRule.Recall && _blade) return false;
             if(p.rule==CounterRule.Muster && _swordCount>=p.capacity) return false;
+            if(p.duel is DuelMove.Landing or DuelMove.Chase) return true; // 앞서 돌진 전 거리로 검사했다.
             if(p.rule==CounterRule.Breath) return gap<=p.fields[0].length+2;
             if(p.rule is CounterRule.Lure or CounterRule.Trap) return gap<=p.reach;
             if(p.priority>0 || p.rule==CounterRule.Weight || p.rule==CounterRule.Pillar) return true;
@@ -83,6 +131,9 @@ namespace UPlayGround.Components
             if(!_previousTrial && p.first) return 50;
             if(_previousTrial==p) return 0;
             if(p.priority>0) return p.priority;
+            if(p.duel is DuelMove.Chase or DuelMove.Landing) return 14;
+            if(p.IsDuel && p.UsesBlade && distance < p.fields[0].radius)
+                return p.after==_previousTrial?.code ? 40 : 12;
             if(p.rule==CounterRule.Volley && _swordCount>=3) return 45;
             if(_previousTrial && p.after==_previousTrial.code) return 30;
             if(_previousTrial && _previousTrial.fields[0].shape==p.fields[0].shape) return 1;

@@ -1,0 +1,575 @@
+{
+    "schemaVersion": 1,
+    "id": "EnemyBehavior_Puglin_Pack",
+    "displayName": "퍼글린 무리 — 여럿이면 대담하고 혼자면 겁먹음",
+    "actorKind": "Ground",
+    "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/Puglin/BehaviorData_Puglin.asset",
+    "blackboard": {
+        "tickInterval": 0.08,
+        "enablePatrol": true,
+        "optimalCombatDistance": 1.2,
+        "minCombatDistance": 0.75,
+        "personalSpaceDistance": 0.55,
+        "preferredRange": 1.6,
+        "aggression": 0.72,
+        "reactionChance": 0.4,
+        "counterChance": 0.08,
+        "guardChance": 0.0,
+        "dodgeChance": 0.0,
+        "retreatChance": 0.22,
+        "punishRecoveryChance": 0.6,
+        "antiGuardChance": 0.3,
+        "revengeChance": 0.4,
+        "circleWeight": 0.5,
+        "maxComboPressureCount": 2,
+        "minRetreatCooldown": 2.2
+    },
+    "groups": [
+        {
+            "name": "00 Survival And Interrupt",
+            "priority": 1000,
+            "rules": [
+                {
+                    "name": "DefyLightCombo",
+                    "priority": 1100,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "BlockedStateKeep",
+                    "priority": 1000,
+                    "when": [
+                        { "condition": "IsBlockedEnemyState" }
+                    ],
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                },
+                {
+                    "name": "DefyLightComboAfterState",
+                    "priority": 995,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "NoTargetPatrol",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "HasTarget", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "PatrolOrIdle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "05 Pack Morale",
+            "priority": 975,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "ShakenBackOff",
+                    "priority": 985,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Shaken" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat" }
+                    ]
+                },
+                {
+                    "name": "BrokenRun",
+                    "priority": 980,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Broken" },
+                        { "condition": "DistanceLessOrEqual", "value": "7" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat" }
+                    ]
+                },
+                {
+                    "name": "BrokenWatchFromAfar",
+                    "priority": 975,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Broken" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle" }
+                    ]
+                },
+                {
+                    "name": "AloneSteal",
+                    "priority": 965,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Alone" },
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "AloneBackAway",
+                    "priority": 960,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Alone" },
+                        { "condition": "DistanceLessOrEqual", "value": "3.2" },
+                        { "condition": "CooldownReady", "value": "PuglinAloneBack" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "PuglinAloneBack", "cooldownDuration": 3.4 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "07 Face Before Attack",
+            "priority": 958,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 958,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "08 Below Half Health",
+            "priority": 957,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "CorneredFlurry",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "PuglinFlurry" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher", "cooldownId": "PuglinFlurry", "cooldownDuration": 9.0 }
+                    ]
+                },
+                {
+                    "name": "CorneredFlinch",
+                    "priority": 944,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "ConsecutiveAttackCountGreaterOrEqual", "value": "1" },
+                        { "condition": "CooldownReady", "value": "PuglinFlinch" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "PuglinFlinch", "cooldownDuration": 7.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Attack Turn",
+            "priority": 955,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnStrike",
+                    "priority": 950,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "PuglinTurn" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "PuglinTurn", "cooldownDuration": 3.2 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Immediate Reactions",
+            "priority": 940,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PoiseBreakScramble",
+                    "priority": 940,
+                    "when": [
+                        { "condition": "IsPoiseBroken" },
+                        { "condition": "CooldownReady", "value": "PuglinPoise" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "PuglinPoise", "cooldownDuration": 4.0 }
+                    ]
+                },
+                {
+                    "name": "HeavyHitScatter",
+                    "priority": 935,
+                    "when": [
+                        { "condition": "RecentlyHitByPlayer" },
+                        { "condition": "WasLastHitHeavy" },
+                        { "condition": "CooldownReady", "value": "PuglinScatter" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "Retreat", "cooldownId": "PuglinScatter", "cooldownDuration": 5.0 },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "PuglinScatter", "cooldownDuration": 5.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "20 Punish Windows",
+            "priority": 920,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "BiteStagger",
+                    "priority": 920,
+                    "when": [
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "BiteRecovery",
+                    "priority": 915,
+                    "when": [
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "RushStagger",
+                    "priority": 910,
+                    "when": [
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "DistanceGreater", "value": "optimalCombatDistance" },
+                        { "condition": "DistanceLessOrEqual", "value": "6" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "PuglinRush" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Pressure", "style": "Charge", "cooldownId": "PuglinRush", "cooldownDuration": 4.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "25 Pack Role",
+            "priority": 905,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PressureCloseIn",
+                    "priority": 905,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "DistanceGreater", "value": "4" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "PressureSurround",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "PuglinSurround" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.55, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "PuglinSurround", "cooldownDuration": 1.6 },
+                        { "weight": 0.45, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "PuglinSurround", "cooldownDuration": 1.6 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "30 Player Read Reactions",
+            "priority": 895,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "WhirlIn",
+                    "priority": 898,
+                    "when": [
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Signature" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "PuglinWhirl" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Signature", "cooldownId": "PuglinWhirl", "cooldownDuration": 12.0 }
+                    ]
+                },
+                {
+                    "name": "GoAroundGuard",
+                    "priority": 895,
+                    "when": [
+                        { "condition": "IsPlayerGuardingFrequently" },
+                        { "condition": "CooldownReady", "value": "PuglinAntiGuard" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "PuglinAntiGuard", "cooldownDuration": 3.0 }
+                    ]
+                },
+                {
+                    "name": "HoldBiteAgainstDodge",
+                    "priority": 890,
+                    "when": [
+                        { "condition": "IsPlayerDodgingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "PuglinAntiDodge" }
+                    ],
+                    "do": [
+                        { "action": "DelayNextWindup", "duration": 0.25 },
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "PuglinAntiDodge", "cooldownDuration": 3.5 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "40 Execute Selected Intent",
+            "priority": 880,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "IntentPunish",
+                    "priority": 880,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Punish" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "IntentAttack",
+                    "priority": 875,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.8, "action": "RequestAction", "intent": "Attack" },
+                        { "weight": 0.2, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "PuglinAttackSide", "cooldownDuration": 1.4 }
+                    ]
+                },
+                {
+                    "name": "IntentAttackApproach",
+                    "priority": 872,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentCounter",
+                    "priority": 870,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Counter" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "PuglinIntentCounter" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "PuglinIntentCounter", "cooldownDuration": 2.4 }
+                    ]
+                },
+                {
+                    "name": "IntentPressure",
+                    "priority": 865,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "PuglinIntentPressure" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.55, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "PuglinIntentPressure", "cooldownDuration": 1.5 },
+                        { "weight": 0.45, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "PuglinIntentPressure", "cooldownDuration": 1.5 }
+                    ]
+                },
+                {
+                    "name": "IntentKeepDistance",
+                    "priority": 860,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "KeepDistance" },
+                        { "condition": "CooldownReady", "value": "PuglinIntentKeep" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "PuglinIntentKeep", "cooldownDuration": 1.6 }
+                    ]
+                },
+                {
+                    "name": "IntentDefend",
+                    "priority": 855,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Defend" },
+                        { "condition": "CooldownReady", "value": "PuglinIntentDefend" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "PuglinIntentDefend", "cooldownDuration": 4.0 }
+                    ]
+                },
+                {
+                    "name": "IntentRetreat",
+                    "priority": 850,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Retreat" },
+                        { "condition": "CooldownReady", "value": "PuglinIntentRetreat" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "PuglinIntentRetreat", "cooldownDuration": 5.0 }
+                    ]
+                },
+                {
+                    "name": "IntentChase",
+                    "priority": 845,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Chase" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentRecover",
+                    "priority": 840,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Recover" },
+                        { "condition": "CooldownReady", "value": "PuglinIntentRecover" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "PuglinIntentRecover", "cooldownDuration": 2.4 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "50 Default Combat Rhythm",
+            "priority": 820,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "RhythmPackReset",
+                    "priority": 825,
+                    "when": [
+                        { "condition": "ConsecutiveAttackCountGreaterOrEqual", "value": "2" },
+                        { "condition": "CooldownReady", "value": "PuglinReset" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "Retreat", "cooldownId": "PuglinReset", "cooldownDuration": 4.0 },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "PuglinReset", "cooldownDuration": 4.0 }
+                    ]
+                },
+                {
+                    "name": "RhythmBite",
+                    "priority": 820,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "RhythmApproach",
+                    "priority": 815,
+                    "when": [
+                        { "condition": "HasAttackInRange", "invert": true },
+                        { "condition": "ActionDelayElapsed" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "RhythmWaitTurn",
+                    "priority": 810,
+                    "when": [
+                        { "condition": "HasAttackSlot", "invert": true },
+                        { "condition": "CooldownReady", "value": "PuglinWait" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "PuglinWait", "cooldownDuration": 1.0 }
+                    ]
+                },
+                {
+                    "name": "RhythmIdle",
+                    "priority": 800,
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                }
+            ]
+        }
+    ]
+}

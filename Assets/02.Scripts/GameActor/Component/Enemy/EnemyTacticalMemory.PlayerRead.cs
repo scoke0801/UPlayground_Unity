@@ -33,7 +33,8 @@ namespace UPlayGround.Components
             if (!_isPlayerTracked || _playerTransform == null) return;
             var data = _selfContext != null ? _selfContext.BehaviorData : null;
             var state = _playerController != null ? _playerController.CurrentState : null;
-            IsTargetCastingOrCharging = state != null && (state.StateTags & ActorStateTag.CastingOrCharging) != 0;
+            IsTargetCastingOrCharging = Perceives(PlayerReadFlags.CastingOrCharging,
+                state != null && (state.StateTags & ActorStateTag.CastingOrCharging) != 0);
             if (data == null) return;
             IsTargetBehind = IsWithinRearArc(transform.forward, _playerTransform.position - transform.position, data.rearAngle);
             IsPlayerLowHealth = _targetActor is IDamageable target && target.GetHealthPercent() <= data.playerLowHealthThreshold;

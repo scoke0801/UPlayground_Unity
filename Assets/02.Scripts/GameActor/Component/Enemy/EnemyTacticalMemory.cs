@@ -136,6 +136,7 @@ namespace UPlayGround.Components
 
             // 플레이어 이동 관찰
             UpdatePlayerObservation(dt);
+            UpdatePerception();
             UpdateTacticalRead();
 
             if (Time.time - _lastHitCountRefreshTime >= _hitCountResetWindow)
@@ -163,6 +164,7 @@ namespace UPlayGround.Components
                 _playerTransform = null;
                 _playerController = null;
                 _targetActor = null;
+                ResetPerception();
                 ClearTacticalRead();
                 _lastObservedPlayerStateName = "";
                 _wasPlayerRecovering = false;
@@ -180,6 +182,7 @@ namespace UPlayGround.Components
             _lastObservedPlayerStateName = GetPlayerStateName();
             _wasPlayerRecovering = false;
             _isPlayerTracked = true;
+            ResetPerception();
             UpdateTacticalRead();
         }
 
@@ -213,7 +216,7 @@ namespace UPlayGround.Components
                 _lastObservedPlayerStateName = stateName;
             }
 
-            var isRecovering = IsPlayerRecovering();
+            var isRecovering = IsPlayerRecoveringNow();
             if (isRecovering && !_wasPlayerRecovering)
                 NotifyPlayerRecoverObserved();
 
@@ -226,10 +229,10 @@ namespace UPlayGround.Components
             return _playerController?.CurrentState?.StateName ?? "";
         }
 
-        /// <summary> 플레이어가 공격 모션 중인가 </summary>
+        /// <summary>플레이어가 공격 모션 중이라고 알아차렸는가. 반응 시간이 있는 적은 그만큼 늦게 안다.</summary>
         public bool IsPlayerAttacking()
         {
-            return IsPlayerInCombatState();
+            return Perceives(PlayerReadFlags.Attacking, IsPlayerInCombatState());
         }
 
         /// <summary>
@@ -245,13 +248,13 @@ namespace UPlayGround.Components
         /// <summary> 플레이어가 가드 중인가 </summary>
         public bool IsPlayerGuarding()
         {
-            return IsPlayerGuardState(GetPlayerStateName());
+            return Perceives(PlayerReadFlags.Guarding, IsPlayerGuardState(GetPlayerStateName()));
         }
 
         /// <summary> 플레이어가 피격 경직 중인가 </summary>
         public bool IsPlayerStaggered()
         {
-            return GetPlayerStateName() == "Hit";
+            return Perceives(PlayerReadFlags.Staggered, GetPlayerStateName() == "Hit");
         }
 
         /// <summary> 플레이어가 가만히 서 있는가 (일정 시간 이상 이동 없음) </summary>
@@ -266,6 +269,9 @@ namespace UPlayGround.Components
         /// 폴백: 공격 외에 장시간 정지(Idle 1.2s 이상)도 회복으로 간주.
         /// </summary>
         public bool IsPlayerRecovering()
+            => Perceives(PlayerReadFlags.Recovering, IsPlayerRecoveringNow());
+
+        private bool IsPlayerRecoveringNow()
         {
             var state = _playerController?.CurrentState;
             if (state != null && (state.StateTags & ActorStateTag.Recovery) != 0)

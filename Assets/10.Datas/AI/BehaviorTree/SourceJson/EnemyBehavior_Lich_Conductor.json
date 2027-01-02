@@ -1,0 +1,494 @@
+{
+    "schemaVersion": 1,
+    "id": "EnemyBehavior_Lich_Conductor",
+    "displayName": "리치 — 해골 뒤에서 주문을 쏘는 지휘자",
+    "actorKind": "Ground",
+    "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_lich.asset",
+    "blackboard": {
+        "tickInterval": 0.08,
+        "enablePatrol": true,
+        "optimalCombatDistance": 9.0,
+        "minCombatDistance": 4.5,
+        "personalSpaceDistance": 2.0,
+        "preferredRange": 9.5,
+        "aggression": 0.45,
+        "reactionChance": 0.6,
+        "counterChance": 0.15,
+        "guardChance": 0.0,
+        "dodgeChance": 0.0,
+        "retreatChance": 0.6,
+        "punishRecoveryChance": 0.75,
+        "antiGuardChance": 0.3,
+        "revengeChance": 0.2,
+        "circleWeight": 0.55,
+        "maxComboPressureCount": 2,
+        "minRetreatCooldown": 1.8
+    },
+    "groups": [
+        {
+            "name": "00 Survival And Interrupt",
+            "priority": 1000,
+            "rules": [
+                {
+                    "name": "DefyLightCombo",
+                    "priority": 1100,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "BlockedStateKeep",
+                    "priority": 1000,
+                    "when": [
+                        { "condition": "IsBlockedEnemyState" }
+                    ],
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                },
+                {
+                    "name": "DefyLightComboAfterState",
+                    "priority": 995,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "NoTargetPatrol",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "HasTarget", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "PatrolOrIdle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "07 Face Before Attack",
+            "priority": 972,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 972,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "08 Below Half Health",
+            "priority": 971,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "FadingLichHoldsGround",
+                    "priority": 966,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "DistanceLessOrEqual", "value": "4.5" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "LichHold" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "LichHold", "cooldownDuration": 5.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Attack Turn",
+            "priority": 969,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "RepelWave",
+                    "priority": 969,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "2.6" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Counter" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "LichWave" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Counter", "cooldownId": "LichWave", "cooldownDuration": 8.0 }
+                    ]
+                },
+                {
+                    "name": "TurnCast",
+                    "priority": 968,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "LichTurn" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "cooldownId": "LichTurn", "cooldownDuration": 4.2 }
+                    ]
+                },
+                {
+                    "name": "TurnClaw",
+                    "priority": 967,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "2" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "LichClaw" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "LichClaw", "cooldownDuration": 3.8 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Make Casting Space",
+            "priority": 960,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PoiseBreakWithdraw",
+                    "priority": 965,
+                    "when": [
+                        { "condition": "IsPoiseBroken" },
+                        { "condition": "CooldownReady", "value": "LichPoise" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "LichPoise", "cooldownDuration": 4.5 }
+                    ]
+                },
+                {
+                    "name": "RepelClosePlayer",
+                    "priority": 960,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "1.9" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic" },
+                        { "condition": "CooldownReady", "value": "LichRepel" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "LichRepel", "cooldownDuration": 3.5 }
+                    ]
+                },
+                {
+                    "name": "WithdrawFromPressure",
+                    "priority": 955,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "minCombatDistance" },
+                        { "condition": "CooldownReady", "value": "LichSpace" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "LichSpace", "cooldownDuration": 6.0 }
+                    ]
+                },
+                {
+                    "name": "CorneredCast",
+                    "priority": 950,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "minCombatDistance" },
+                        { "condition": "CooldownReady", "invert": true, "value": "LichSpace" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "20 Punish Windows",
+            "priority": 920,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "CastOnStagger",
+                    "priority": 920,
+                    "when": [
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill" }
+                    ]
+                },
+                {
+                    "name": "CastOnRecovery",
+                    "priority": 915,
+                    "when": [
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "30 Player Read Reactions",
+            "priority": 900,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "LateCastAgainstDodge",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "IsPlayerDodgingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" },
+                        { "condition": "CooldownReady", "value": "LichAntiDodge" }
+                    ],
+                    "do": [
+                        { "action": "DelayNextWindup", "duration": 0.45 },
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "cooldownId": "LichAntiDodge", "cooldownDuration": 4.0 }
+                    ]
+                },
+                {
+                    "name": "ShiftAngleAgainstGuard",
+                    "priority": 895,
+                    "when": [
+                        { "condition": "IsPlayerGuardingFrequently" },
+                        { "condition": "CooldownReady", "value": "LichAntiGuard" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "LichAntiGuard", "cooldownDuration": 3.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "40 Execute Selected Intent",
+            "priority": 880,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "IntentPunish",
+                    "priority": 880,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Punish" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill" }
+                    ]
+                },
+                {
+                    "name": "IntentAttack",
+                    "priority": 875,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.8, "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill" },
+                        { "weight": 0.2, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "LichMeasure", "cooldownDuration": 1.4 }
+                    ]
+                },
+                {
+                    "name": "IntentAttackApproach",
+                    "priority": 872,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "DistanceGreater", "value": "preferredRange" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentCounter",
+                    "priority": 870,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Counter" },
+                        { "condition": "DistanceLessOrEqual", "value": "1.9" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic" },
+                        { "condition": "CooldownReady", "value": "LichIntentCounter" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "LichIntentCounter", "cooldownDuration": 3.0 }
+                    ]
+                },
+                {
+                    "name": "IntentPressure",
+                    "priority": 865,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "LichIntentPressure" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "LichIntentPressure", "cooldownDuration": 2.8 }
+                    ]
+                },
+                {
+                    "name": "IntentKeepDistance",
+                    "priority": 860,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "KeepDistance" },
+                        { "condition": "CooldownReady", "value": "LichIntentKeep" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "LichIntentKeep", "cooldownDuration": 2.8 },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Recover", "style": "Idle", "cooldownId": "LichIntentKeep", "cooldownDuration": 2.8 }
+                    ]
+                },
+                {
+                    "name": "IntentDefend",
+                    "priority": 855,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Defend" },
+                        { "condition": "CooldownReady", "value": "LichIntentDefend" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "LichIntentDefend", "cooldownDuration": 2.4 }
+                    ]
+                },
+                {
+                    "name": "IntentRetreat",
+                    "priority": 850,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Retreat" },
+                        { "condition": "DistanceLessOrEqual", "value": "7" },
+                        { "condition": "CooldownReady", "value": "LichIntentRetreat" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "LichIntentRetreat", "cooldownDuration": 6.0 }
+                    ]
+                },
+                {
+                    "name": "IntentChase",
+                    "priority": 845,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Chase" },
+                        { "condition": "DistanceGreater", "value": "preferredRange" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentRecover",
+                    "priority": 840,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Recover" },
+                        { "condition": "CooldownReady", "value": "LichIntentRecover" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "LichIntentRecover", "cooldownDuration": 2.4 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "50 Default Casting Rhythm",
+            "priority": 820,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "RhythmCast",
+                    "priority": 820,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill" }
+                    ]
+                },
+                {
+                    "name": "RhythmFindSight",
+                    "priority": 815,
+                    "when": [
+                        { "condition": "HasLineOfSight", "invert": true },
+                        { "condition": "CooldownReady", "value": "LichSight" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "LichSight", "cooldownDuration": 1.6 }
+                    ]
+                },
+                {
+                    "name": "RhythmApproach",
+                    "priority": 810,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "preferredRange" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "RhythmDrift",
+                    "priority": 805,
+                    "when": [
+                        { "condition": "CooldownReady", "value": "LichDrift" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "LichDrift", "cooldownDuration": 2.6 }
+                    ]
+                },
+                {
+                    "name": "RhythmIdle",
+                    "priority": 800,
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                }
+            ]
+        }
+    ]
+}

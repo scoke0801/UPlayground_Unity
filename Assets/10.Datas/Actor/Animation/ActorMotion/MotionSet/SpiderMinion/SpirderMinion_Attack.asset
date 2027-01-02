@@ -39,13 +39,22 @@ MonoBehaviour:
       motionName: 
       motionClip: {fileID: 6720303635017113406, guid: d4b8529bfd68c8e44b22f44051dc61b2, type: 3}
       markers: []
-      clipStartTime: -1
-      clipEndTime: -1
+      clipStartTime: 0
+      clipEndTime: 0.18
+      playbackSpeed: 0.45
+      events: []
+    - id: dbae58241ca34a219c9bd44212e46531
+      motionName: _Strike
+      motionClip: {fileID: 6720303635017113406, guid: d4b8529bfd68c8e44b22f44051dc61b2, type: 3}
+      markers: []
+      clipStartTime: 0.18
+      clipEndTime: 0.666667
       playbackSpeed: 1
-      events:
-      - rid: 7399917010493636622
+      events: []
+    internalBlendDuration: 0.1
     baseLayerIndex: 0
-    globalEvents: []
+    globalEvents:
+    - rid: 7399917010493636622
     layers: []
   references:
     version: 2
@@ -53,8 +62,8 @@ MonoBehaviour:
     - rid: 7399917010493636622
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 0.20629796
-        endTime: 0.38381016
+        startTime: 0.426298
+        endTime: 0.6038102
         timeLink:
           enabled: 0
           mode: 0
@@ -67,6 +76,23 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
         hitPhaseIndex: 0
+        collisionSource: 0
         hitboxGroupId: Default
         additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

@@ -12,12 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3587254fe454ee6bc7dd12cc6bd100b, type: 3}
   m_Name: CombatStrategy_Humanoid_DualBlade
   m_EditorClassIdentifier: UPlayGround.Data:UPlayGround.Data.Enemy:EnemyCombatStrategySO
-  intentWeights: {fileID: 11400000, guid: 6b6cdbaab99927440995d026c898dd89, type: 2}
+  intentWeights: {fileID: 11400000, guid: e30e609f1f93a6a498052bd2ee0a5b3e, type: 2}
   preferredAbilityTags: []
   blockedAbilityTags: []
   preferredTagScoreBonus: 2
   repeatedAbilityScoreMultiplier: 0.5
   maxConsecutiveSameAbility: 2
-  minimumCommitmentSeconds: 0.1
+  minimumCommitmentSeconds: 0.25
+  maximumCommitmentSeconds: 0.9
+  intentSharpness: 1.3
+  reactionDelayMin: 0.2
+  reactionDelayMax: 0.28
+  flankAngle: 120
+  flankRadius: 2.8
   groupPressureMultiplier: 1.1
   groupBreatherMultiplier: 1
+  groupTactics: {fileID: 11400000, guid: 8a41512a9f166e74a81f00ee84cd9b17, type: 2}

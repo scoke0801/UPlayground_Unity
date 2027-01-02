@@ -44,7 +44,6 @@ namespace UPlayGround.Data.EnumType
         Geumhwi = 16,
         Woryeong = 17,
         Danhong = 18,
-        Yeohwa = 19,
         Bom = 20,
         Eunseol = 21,
         Seolhwa = 22,

@@ -1,0 +1,198 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: Spider_Minion_03_Swarmbite
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Spider_Minion_03_Swarmbite
+    sections:
+    - id: section_e11adffe111a4e4a9b2392fcdb80bdd5
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: bf08e5f675464de2b51ed05321fd5258
+      motionName: Spider_Minion_03_Swarmbite_1
+      motionClip: {fileID: 6720303635017113406, guid: d4b8529bfd68c8e44b22f44051dc61b2, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.18
+      playbackSpeed: 0.42
+      events: []
+    - id: b30940a65c19454f926c946c25098ef1
+      motionName: Spider_Minion_03_Swarmbite_2
+      motionClip: {fileID: 6720303635017113406, guid: d4b8529bfd68c8e44b22f44051dc61b2, type: 3}
+      markers: []
+      clipStartTime: 0.18
+      clipEndTime: 0.45
+      playbackSpeed: 1
+      events: []
+    - id: 76498508b5694a1c9c0f578a696f3f23
+      motionName: Spider_Minion_03_Swarmbite_3
+      motionClip: {fileID: 6720303635017113406, guid: d4b8529bfd68c8e44b22f44051dc61b2, type: 3}
+      markers: []
+      clipStartTime: 0.08
+      clipEndTime: 0.45
+      playbackSpeed: 0.95
+      events: []
+    - id: e8d9d9d305b14734a13beb2c0e1d9799
+      motionName: Spider_Minion_03_Swarmbite_4
+      motionClip: {fileID: 6720303635017113406, guid: d4b8529bfd68c8e44b22f44051dc61b2, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.18
+      playbackSpeed: 0.32
+      events: []
+    - id: ea9c9a00b11c416e897e4f22c68fb083
+      motionName: Spider_Minion_03_Swarmbite_5
+      motionClip: {fileID: 6720303635017113406, guid: d4b8529bfd68c8e44b22f44051dc61b2, type: 3}
+      markers: []
+      clipStartTime: 0.18
+      clipEndTime: 0.66
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807381062
+    - rid: 958012201807381063
+    - rid: 958012201807381064
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807381062
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.459
+        endTime: 0.609
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 0
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 958012201807381063
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.835
+        endTime: 0.993
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 1
+        collisionSource: 0
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 958012201807381064
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.681
+        endTime: 1.831
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 2
+        collisionSource: 0
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

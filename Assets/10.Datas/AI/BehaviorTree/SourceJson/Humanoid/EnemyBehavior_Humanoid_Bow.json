@@ -85,6 +85,64 @@
       ]
     },
     {
+      "name": "05 Squad Morale",
+      "priority": 975,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "ShakenLowerGuard",
+          "priority": 985,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Morale",
+              "op": "Equal",
+              "value": "Shaken"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Circle"
+            }
+          ]
+        },
+        {
+          "name": "RegroupFallBack",
+          "priority": 980,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Morale",
+              "op": "Equal",
+              "value": "Regroup"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "9.0"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "BowRegroup"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Retreat",
+              "cooldownId": "BowRegroup",
+              "cooldownDuration": 3.4
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "10 Signature Window",
       "priority": 960,
       "when": [
@@ -122,6 +180,118 @@
               "abilityRole": "Signature",
               "cooldownId": "BowSignature",
               "cooldownDuration": 14.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "14 Face Before Attack",
+      "priority": 958,
+      "when": [
+        { "condition": "HasTarget" }
+      ],
+      "rules": [
+        {
+          "name": "TurnBeforeStrike",
+          "priority": 958,
+          "when": [
+            { "condition": "IsTargetBehind" },
+            { "condition": "ActionDelayElapsed" },
+            { "condition": "CanUseSkill" },
+            { "condition": "HasAttackSlot" }
+          ],
+          "do": [
+            { "action": "Transition", "state": "Idle" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "15 Below Half Health",
+      "priority": 957,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "WoundedVolley",
+          "priority": 950,
+          "when": [
+            {
+              "condition": "IsSelfLowHealth",
+              "value": "0.5"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "Punish"
+            },
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "HasAttackSlot"
+            },
+            {
+              "condition": "HasLineOfSight"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "BowVolley"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Skill",
+              "abilityRole": "Punish",
+              "cooldownId": "BowVolley",
+              "cooldownDuration": 8.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "17 Attack Turn",
+      "priority": 955,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "TurnShot",
+          "priority": 950,
+          "when": [
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "CanUseSkill"
+            },
+            {
+              "condition": "HasAttackSlot"
+            },
+            {
+              "condition": "HasLineOfSight"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "BowTurn"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "cooldownId": "BowTurn",
+              "cooldownDuration": 3.2
             }
           ]
         }
@@ -180,7 +350,7 @@
               "intent": "Evade",
               "style": "Dodge",
               "cooldownId": "BowPoise",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.0
             },
             {
               "weight": 0.4,
@@ -188,7 +358,7 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "BowPoise",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.0
             }
           ]
         },
@@ -213,7 +383,7 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "BowRepeated",
-              "cooldownDuration": 3.0
+              "cooldownDuration": 5.0
             },
             {
               "weight": 0.5,
@@ -221,7 +391,7 @@
               "intent": "Defend",
               "style": "Guard",
               "cooldownId": "BowRepeated",
-              "cooldownDuration": 3.0
+              "cooldownDuration": 5.0
             }
           ]
         },
@@ -249,7 +419,7 @@
               "intent": "Retreat",
               "style": "JumpBack",
               "cooldownId": "BowRead",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 5.0
             },
             {
               "weight": 0.3,
@@ -258,7 +428,7 @@
               "attackCategory": "Skill",
               "abilityRole": "Counter",
               "cooldownId": "BowRead",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 5.0
             }
           ]
         }
@@ -361,7 +531,7 @@
           ],
           "do": [
             {
-              "action": "Wait",
+              "action": "DelayNextWindup",
               "duration": 0.3
             },
             {
@@ -482,6 +652,9 @@
             {
               "condition": "SelectedIntent",
               "value": "Counter"
+            },
+            {
+              "condition": "IsPlayerAttacking"
             },
             {
               "condition": "DistanceLessOrEqual",
@@ -632,14 +805,14 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "BowIntentRetreat",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             },
             {
               "weight": 0.45,
               "action": "RequestAction",
               "intent": "Retreat",
               "cooldownId": "BowIntentRetreat",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             }
           ]
         },
@@ -873,7 +1046,7 @@
               "intent": "KeepDistance",
               "style": "Circle",
               "cooldownId": "BowReset",
-              "cooldownDuration": 2.2
+              "cooldownDuration": 3.5
             },
             {
               "weight": 0.45,
@@ -881,7 +1054,7 @@
               "intent": "KeepDistance",
               "style": "Step",
               "cooldownId": "BowReset",
-              "cooldownDuration": 2.0
+              "cooldownDuration": 3.5
             }
           ]
         },
@@ -904,7 +1077,7 @@
               "intent": "Retreat",
               "style": "JumpBack",
               "cooldownId": "BowSpacing",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 5.0
             }
           ]
         },

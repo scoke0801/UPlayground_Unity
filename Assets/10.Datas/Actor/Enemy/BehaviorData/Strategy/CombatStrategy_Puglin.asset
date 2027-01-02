@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3587254fe454ee6bc7dd12cc6bd100b, type: 3}
+  m_Name: CombatStrategy_Puglin
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Enemy.EnemyCombatStrategySO
+  intentWeights: {fileID: 11400000, guid: 8af20a247dd8de249bce64542bc4e731, type: 2}
+  preferredAbilityTags: []
+  blockedAbilityTags: []
+  preferredTagScoreBonus: 2
+  repeatedAbilityScoreMultiplier: 0.45
+  maxConsecutiveSameAbility: 2
+  minimumCommitmentSeconds: 0.4
+  maximumCommitmentSeconds: 1.4
+  intentSharpness: 1.2
+  reactionDelayMin: 0.28
+  reactionDelayMax: 0.42
+  flankAngle: 100
+  flankRadius: 2.6
+  groupPressureMultiplier: 1.3
+  groupBreatherMultiplier: 0.8
+  groupTactics: {fileID: 11400000, guid: d06d3303100d2334b82e248782c217ea, type: 2}

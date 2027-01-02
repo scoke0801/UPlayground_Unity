@@ -76,8 +76,11 @@ namespace UPlayGround.AI.BehaviorTree
             }
 
             var request = CreateRequest();
+            if (_intent == EnemyActionIntent.Counter && !TryReserveCounterSlot(request)) return BTStatus.Failure;
             if (!EnemyActionResolver.TryTransition(Context, request, _skipIfAlreadyInState, out var failureReason))
             {
+                if (_intent == EnemyActionIntent.Counter)
+                    EnemyActionResolver.ReleaseUncommittedAttackSlot(Context, Context?.GetComponentCached<ActorMovementController>());
                 Context?.Blackboard?.SetString(EnemyBlackboardKeys.ResolverFailureReason, failureReason ?? string.Empty);
                 Context?.DebugTrace?.Record(this, "RequestActionFailure", BTStatus.Failure, failureReason);
                 return BTStatus.Failure;
@@ -98,6 +101,25 @@ namespace UPlayGround.AI.BehaviorTree
         {
             _triggerRequest.Stop();
             _attackStarted = false;
+        }
+
+        /// <summary>BT가 고른 반격도 무리의 공격 순번을 받는다. 방어에 성공해 이어지는 반격은 이 경로를 거치지 않는다.</summary>
+        private bool TryReserveCounterSlot(EnemyActionRequest request)
+        {
+            var aiContext = Context?.GetComponentCached<EnemyAIContext>();
+            if (aiContext == null) return true;
+
+            // 실행하지 못할 요청이 순번과 협공 간격을 소모하지 않게 먼저 거른다.
+            var controller = Context.GetComponentCached<ActorMovementController>();
+            if (!EnemyActionResolver.IsCooldownReady(Context, _cooldownId)
+                || EnemyActionResolver.IsTransitionBlockedByActionLock(controller != null ? controller.CurrentState : null, request, out _))
+                return false;
+
+            bool reserved = aiContext.TryRequestAttackSlot();
+            Context.Blackboard?.SetBool(EnemyBlackboardKeys.HasAttackSlot, reserved);
+            if (!reserved)
+                Context.Blackboard?.SetString(EnemyBlackboardKeys.ResolverFailureReason, "반격할 공격 순번을 확보하지 못했습니다.");
+            return reserved;
         }
 
         private BTStatus UpdateAttackRequest()

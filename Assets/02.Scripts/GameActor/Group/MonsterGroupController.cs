@@ -55,6 +55,10 @@ namespace UPlayGround.Group
     {
         private const float MinimumFormationDistance = 0.05f;
 
+        /// <summary>어느 공격 순번을 쓸지 정한다. 근접 견제기를 함께 가진 궁수와 술사도 뒤에서 싸우는 역할이면 원거리 순번을 쓴다.</summary>
+        public static AttackType ResolveAttackType(bool hasRanged, bool hasMelee, EnemyAIRole role)
+            => hasRanged && (!hasMelee || role != EnemyAIRole.Melee) ? AttackType.Ranged : AttackType.Melee;
+
         public static int CalculateLimit(int aliveCount, float ratio, int cap, bool reduceForRecentHit)
         {
             var limit = Mathf.Clamp(
@@ -155,6 +159,7 @@ namespace UPlayGround.Group
         [Tooltip("활성화 트리거가 호출될 때까지 자식 몬스터를 비활성 상태로 유지합니다.")]
         [SerializeField] private bool _startDormant;
 
+        // 공격 슬롯, 그룹 휴지, 화면 밖 배율은 MonsterGroupTacticsSO가 없을 때만 아래 값을 쓴다.
         [Header("Attack Slots")]
         [Tooltip("생존 인원 중 근접 공격 슬롯으로 허용할 비율")]
         [Range(0.1f, 1f)] [SerializeField] private float _meleeSlotRatio = 0.5f;
@@ -369,7 +374,10 @@ namespace UPlayGround.Group
             if (!_priorities.ContainsKey(actor))
             {
                 if (_members.Count == 0)
+                {
                     _peakAliveCount = 0;
+                    _lossShockUsed = false;
+                }
 
                 _members.Add(actor);
                 _priorities[actor] = priority;
@@ -411,6 +419,7 @@ namespace UPlayGround.Group
         {
             if (actor == null) return;
 
+            bool wasMember = _priorities.TryGetValue(actor, out var fallenPriority);
             _members.Remove(actor);
             _priorities.Remove(actor);
             _dormantActivationMembers.Remove(actor);
@@ -418,6 +427,7 @@ namespace UPlayGround.Group
             _rangedSlotCandidates.Remove(actor);
             ReleaseAttackSlot(actor);
             ReleaseFormationSlot(actor);
+            if (wasMember) ObserveMemberFallen(actor, fallenPriority);
 
             // 전멸 감지 — 활성화된 그룹이 전부 사망했을 때만 발동
             // 저장 복원·씬 정리로 살아 있는 멤버를 제거한 것은 처치가 아니다.
@@ -446,7 +456,7 @@ namespace UPlayGround.Group
             var owners = attackType == AttackType.Melee ? _meleeSlotOwners : _rangedSlotOwners;
             var times = attackType == AttackType.Melee ? _meleeSlotAcquiredTimes : _rangedSlotAcquiredTimes;
             if (owners.ContainsKey(requester)) return true;
-            if (IsInBreatherWindow || IsInPlayerBreatherWindow) return false;
+            if (IsInBreatherWindow || IsInPlayerBreatherWindow || IsWaitingForInterval(requester) || IsMoraleBlocked(requester)) return false;
             int targetId = ResolveCombatTargetId(requester);
             int count = 0;
             foreach (var owner in owners)
@@ -476,7 +486,8 @@ namespace UPlayGround.Group
             var acquiredTimes = attackType == AttackType.Melee ? _meleeSlotAcquiredTimes : _rangedSlotAcquiredTimes;
             int maxSlots = GetDynamicSlotLimit(attackType);
 
-            if ((IsInBreatherWindow || IsInPlayerBreatherWindow) && !slotOwners.ContainsKey(requester))
+            if ((IsInBreatherWindow || IsInPlayerBreatherWindow || IsWaitingForInterval(requester) || IsMoraleBlocked(requester))
+                && !slotOwners.ContainsKey(requester))
                 return false;
 
             CleanupDeadSlotOwners(slotOwners, acquiredTimes);
@@ -682,6 +693,7 @@ namespace UPlayGround.Group
             ReleaseAttackSlot(member);
 
             var duration = ResolveBreatherDuration(member);
+            if (ownedSlot) _lastAttackEndTimes[member] = Time.time;
             if (ownedSlot && duration > 0f && _priorities.ContainsKey(member))
                 _groupBreatherUntil = Mathf.Max(_groupBreatherUntil, Time.time + duration);
         }
@@ -739,6 +751,8 @@ namespace UPlayGround.Group
                 retreatBonus += 0.15f;
 
             ApplyGroupPhaseBias(member, ref attackMultiplier, ref pressureBonus, ref keepDistanceBonus, ref retreatBonus);
+            ApplySquadBias(member, ref attackMultiplier, ref punishMultiplier, ref counterMultiplier,
+                ref pressureBonus, ref keepDistanceBonus, ref retreatBonus);
 
             if (_memory != null
                 && Time.time - _memory.LastHitOnGroupTime <= Mathf.Max(0f, _recentGroupHitResponseDuration))
@@ -861,7 +875,8 @@ namespace UPlayGround.Group
 
             if (slotOwners.Count < maxSlots)
             {
-                while (slotOwners.Count < maxSlots && TryGetBestAggroCandidate(candidates, out var openRequester, out var openCandidate))
+                // 간격이 설정되어 있으면 첫 배정이 다음 배정을 막아 한 번에 한 명만 나선다.
+                while (slotOwners.Count < maxSlots && !IsAttackIntervalActive && TryGetBestAggroCandidate(candidates, out var openRequester, out var openCandidate))
                 {
                     candidates.Remove(openRequester);
                     OccupySlot(openRequester, openCandidate.Priority, slotOwners, acquiredTimes);
@@ -889,7 +904,7 @@ namespace UPlayGround.Group
 
             foreach (var kv in candidates)
             {
-                if (ShouldSuppressForDuel(kv.Key)) continue;
+                if (ShouldSuppressForDuel(kv.Key) || IsMoraleBlocked(kv.Key)) continue;
                 var target = kv.Key.Detection != null && kv.Key.Detection.HasTarget
                     ? kv.Key.Detection.CurrentTarget
                     : null;
@@ -920,7 +935,7 @@ namespace UPlayGround.Group
 
             foreach (var kv in candidates)
             {
-                if (ShouldSuppressForDuel(kv.Key)) continue;
+                if (ShouldSuppressForDuel(kv.Key) || IsMoraleBlocked(kv.Key)) continue;
                 int requesterTargetId = ResolveCombatTargetId(kv.Key);
                 var priority = GetEffectivePriority(kv.Key, kv.Value.Priority);
                 if (!TryFindPriorityTakeoverTarget(priority, requesterTargetId, slotOwners, acquiredTimes, out var target)
@@ -1051,7 +1066,7 @@ namespace UPlayGround.Group
 
             var fitness = distanceScore * 0.5f + frontScore * 0.3f + hpScore * 0.2f;
             if (!IsVisibleFromGameplayCamera(member.transform.position))
-                fitness *= Mathf.Clamp01(_offscreenAggroMultiplier);
+                fitness *= Mathf.Clamp01(OffscreenMultiplier);
 
             return fitness;
         }
@@ -1136,8 +1151,8 @@ namespace UPlayGround.Group
                     if (_members[i] != null && _members[i].Grade == MonsterActorGrade.Boss && _members[i].IsAlive()) hasBoss = true;
                 if (!hasBoss) return 0;
             }
-            var ratio = attackType == AttackType.Melee ? _meleeSlotRatio : _rangedSlotRatio;
-            var cap = attackType == AttackType.Melee ? _meleeSlotCap : _rangedSlotCap;
+            var ratio = GetSlotRatio(attackType);
+            var cap = GetSlotCap(attackType);
             var reduceForRecentHit = attackType == AttackType.Melee
                                      && _memory != null
                                      && Time.time - _memory.LastHitOnGroupTime
@@ -1153,6 +1168,9 @@ namespace UPlayGround.Group
         {
             slotOwners[member] = priority;
             acquiredTimes[member] = Time.time;
+            if (_tactics == null) return;
+            _nextAttackStartTime = Time.time + _tactics.attackIntervalSeconds;
+            _lastAttackStarter = member;
         }
 
         private float ResolveBreatherDuration(MonsterActor member)
@@ -1163,7 +1181,7 @@ namespace UPlayGround.Group
             var overrideDuration = phase != null && phase.breatherDurationOverride >= 0f
                 ? phase.breatherDurationOverride
                 : behavior != null ? behavior.breatherDurationOverride : -1f;
-            var duration = overrideDuration >= 0f ? overrideDuration : _breatherDuration;
+            var duration = overrideDuration >= 0f ? overrideDuration : TempoBreather;
             var strategy = phase?.combatStrategyOverride ?? behavior?.combatStrategy;
             return duration * Mathf.Max(0f, strategy?.groupBreatherMultiplier ?? 1f);
         }
@@ -1201,10 +1219,11 @@ namespace UPlayGround.Group
         private AttackType GetMemberAttackType(MonsterActor member)
         {
             var combat = member != null ? member.Combat : null;
-            return combat?.HasAttackType(AttackType.Ranged) == true
-                   && !combat.HasAttackType(AttackType.Melee)
-                ? AttackType.Ranged
-                : AttackType.Melee;
+            var groundAI = member != null ? member.GroundAIController : null;
+            return MonsterGroupSlotPolicy.ResolveAttackType(
+                combat != null && combat.HasAttackType(AttackType.Ranged),
+                combat == null || combat.HasAttackType(AttackType.Melee),
+                groundAI != null && groundAI.BehaviorData != null ? groundAI.BehaviorData.aiRole : EnemyAIRole.Melee);
         }
 
         private static int ResolveCombatTargetId(MonsterActor member)

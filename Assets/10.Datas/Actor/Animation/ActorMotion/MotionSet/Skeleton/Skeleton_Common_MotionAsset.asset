@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Skeleton_Common_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
   groundRetreat: 0
   walkStride:
@@ -64,6 +70,12 @@ MonoBehaviour:
     - Key:
         value: Skeleton.Common.Attack.2.02
       Value: {fileID: 11400000, guid: 330264c3a3d27444ca09dd005b45e5ab, type: 2}
+    - Key:
+        value: Skeleton.Common.Feint.03
+      Value: {fileID: 11400000, guid: 51d0962ffc2ae4349921772589988e2c, type: 2}
+    - Key:
+        value: Skeleton.Common.Rattle.04
+      Value: {fileID: 11400000, guid: 24c2cd7cc69e8ed40bce79ca0052b4a7, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

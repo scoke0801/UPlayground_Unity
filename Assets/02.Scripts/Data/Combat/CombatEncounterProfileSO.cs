@@ -1,4 +1,5 @@
 using UnityEngine;
+using UPlayGround.Data.Enemy;
 
 namespace UPlayGround.Data.Combat
 {
@@ -19,6 +20,8 @@ namespace UPlayGround.Data.Combat
         [Min(0f)] public float guardTrackingSpeed = 360f;
         [Min(0f)] public float longComboSeconds = 3f;
         [Min(0f)] public float continuousHitGap = 1.5f;
+        [Tooltip("전용 무리 전술이 없는 필드 몬스터 무리가 쓰는 전술")]
+        public MonsterGroupTacticsSO defaultGroupTactics;
 
         public float GetAssistMultiplier(CombatEncounterKind kind, bool isDash) => kind switch
         {

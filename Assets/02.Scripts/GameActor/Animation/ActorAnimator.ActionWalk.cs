@@ -15,7 +15,9 @@ namespace UPlayGround.Animation
         private float _actionPhase, _actionWeight, _leftSupport, _rightSupport, _actionSize;
         private int _lastGaitFrame = -1;
 
-        protected virtual ActorAnimationMotionSet ResolveActionWalkSource() => null;
+        protected virtual ActorAnimationMotionSet ResolveActionWalkSource() =>
+            _actor is MonsterActor monster && monster.Combat && monster.Combat.ActivePattern?.UsesActionWalk == true && _motionSet
+                ? _motionSet.GetActionWalkSource() : null;
 
         private void UpdateActionWalk()
         {
@@ -96,7 +98,9 @@ namespace UPlayGround.Animation
                         step.loop.x < 0f || step.loop.y > 1f)
                         return false;
                 _actionWalkSource = source;
-                _actionSize = source.referenceLegLength > 0f ? _legLength / source.referenceLegLength : 1f;
+                float reference = source.actionWalk.referenceLegLength > 0f
+                    ? source.actionWalk.referenceLegLength : source.referenceLegLength;
+                _actionSize = reference > 0f ? _legLength / reference : 1f;
                 _actionWalkMixer = new ManualMixerState();
                 foreach (var step in steps) _actionWalkMixer.Add(step.clip);
                 _actionWalkMixer.DontSynchronizeChildren();

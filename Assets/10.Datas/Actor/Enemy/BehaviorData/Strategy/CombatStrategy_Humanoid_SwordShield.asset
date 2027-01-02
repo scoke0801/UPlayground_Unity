@@ -12,12 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3587254fe454ee6bc7dd12cc6bd100b, type: 3}
   m_Name: CombatStrategy_Humanoid_SwordShield
   m_EditorClassIdentifier: UPlayGround.Data:UPlayGround.Data.Enemy:EnemyCombatStrategySO
-  intentWeights: {fileID: 11400000, guid: f163c4f5d5490fa45b88dddd9574fb78, type: 2}
+  intentWeights: {fileID: 11400000, guid: ad577b24dcbb0af4ca1914405875bc6c, type: 2}
   preferredAbilityTags: []
   blockedAbilityTags: []
   preferredTagScoreBonus: 2
   repeatedAbilityScoreMultiplier: 0.4
   maxConsecutiveSameAbility: 2
-  minimumCommitmentSeconds: 0.2
+  minimumCommitmentSeconds: 0.7
+  maximumCommitmentSeconds: 1.8
+  intentSharpness: 1.5
+  reactionDelayMin: 0.2
+  reactionDelayMax: 0.3
+  flankAngle: 50
+  flankRadius: 3
   groupPressureMultiplier: 0.9
   groupBreatherMultiplier: 1
+  groupTactics: {fileID: 11400000, guid: 8a41512a9f166e74a81f00ee84cd9b17, type: 2}

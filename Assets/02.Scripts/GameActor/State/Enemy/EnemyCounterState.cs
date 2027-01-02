@@ -55,6 +55,8 @@ namespace UPlayGround.State
 
         public override bool CanTransitionState(ActorStateId fromState) => true;
 
+        public override bool IsExecutingSkill => _isActive && _skill != null;
+
         public override bool CanPlayHitReaction(in HitContext hit)
         {
             return base.CanPlayHitReaction(hit)
@@ -129,6 +131,7 @@ namespace UPlayGround.State
             base.OnExit(toState);
             _isActive = false;
             _combat.CancelCurrentAction();
+            _context?.ReleaseGroupSlot();
         }
 
         public override void UpdateState(float deltaTime)

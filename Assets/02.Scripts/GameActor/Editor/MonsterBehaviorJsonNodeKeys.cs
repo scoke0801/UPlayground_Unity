@@ -64,6 +64,7 @@ namespace UPlayGround.AI.BehaviorTree.Editor
             public const string KeepCurrentState = "KeepCurrentState";
             public const string PatrolOrIdle = "PatrolOrIdle";
             public const string BeginDefiance = "BeginDefiance";
+            public const string DelayNextWindup = "DelayNextWindup";
             public const string Transition = "Transition";
             public const string RequestAction = "RequestAction";
             public const string RequestAttackSlot = "RequestAttackSlot";

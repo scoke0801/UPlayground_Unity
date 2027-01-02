@@ -85,6 +85,75 @@
       ]
     },
     {
+      "name": "05 Squad Morale",
+      "priority": 975,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "ShakenLowerGuard",
+          "priority": 985,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Morale",
+              "op": "Equal",
+              "value": "Shaken"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Circle"
+            }
+          ]
+        },
+        {
+          "name": "RegroupFallBack",
+          "priority": 980,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Morale",
+              "op": "Equal",
+              "value": "Regroup"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "4.5"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "GreatSwordRegroup"
+            }
+          ],
+          "select": "WeightedRandom",
+          "choices": [
+            {
+              "weight": 0.5,
+              "action": "RequestAction",
+              "intent": "Evade",
+              "style": "JumpBack",
+              "cooldownId": "GreatSwordRegroup",
+              "cooldownDuration": 3.2
+            },
+            {
+              "weight": 0.5,
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Circle",
+              "cooldownId": "GreatSwordRegroup",
+              "cooldownDuration": 3.2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "10 Signature Window",
       "priority": 960,
       "when": [
@@ -132,6 +201,120 @@
       ]
     },
     {
+      "name": "14 Face Before Attack",
+      "priority": 958,
+      "when": [
+        { "condition": "HasTarget" }
+      ],
+      "rules": [
+        {
+          "name": "TurnBeforeStrike",
+          "priority": 958,
+          "when": [
+            { "condition": "IsTargetBehind" },
+            { "condition": "ActionDelayElapsed" },
+            { "condition": "CanUseSkill" },
+            { "condition": "HasAttackSlot" }
+          ],
+          "do": [
+            { "action": "Transition", "state": "Idle" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "15 Below Half Health",
+      "priority": 957,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "WoundedHeldSwing",
+          "priority": 950,
+          "when": [
+            {
+              "condition": "IsSelfLowHealth",
+              "value": "0.5"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish"
+            },
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "HasAttackSlot"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "GreatSwordHeld"
+            }
+          ],
+          "do": [
+            {
+              "action": "DelayNextWindup",
+              "duration": 0.45
+            },
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish",
+              "cooldownId": "GreatSwordHeld",
+              "cooldownDuration": 7.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "17 Attack Turn",
+      "priority": 955,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "TurnStrike",
+          "priority": 950,
+          "when": [
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "CanUseSkill"
+            },
+            {
+              "condition": "HasAttackSlot"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "GreatSwordTurn"
+            }
+          ],
+          "do": [
+            {
+              "action": "DelayNextWindup",
+              "duration": 0.2
+            },
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "cooldownId": "GreatSwordTurn",
+              "cooldownDuration": 3.8
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "20 Immediate Reactions",
       "priority": 930,
       "when": [
@@ -160,7 +343,7 @@
               "intent": "Evade",
               "style": "Dodge",
               "cooldownId": "GreatSwordPoise",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.0
             },
             {
               "weight": 0.4,
@@ -168,7 +351,7 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "GreatSwordPoise",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.0
             }
           ]
         },
@@ -193,7 +376,7 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "GreatSwordRepeated",
-              "cooldownDuration": 3.0
+              "cooldownDuration": 5.0
             },
             {
               "weight": 0.5,
@@ -201,7 +384,7 @@
               "intent": "Defend",
               "style": "Guard",
               "cooldownId": "GreatSwordRepeated",
-              "cooldownDuration": 3.0
+              "cooldownDuration": 5.0
             }
           ]
         },
@@ -229,7 +412,7 @@
               "intent": "Defend",
               "style": "Guard",
               "cooldownId": "GreatSwordRead",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             },
             {
               "weight": 0.3,
@@ -238,7 +421,7 @@
               "attackCategory": "Skill",
               "abilityRole": "Counter",
               "cooldownId": "GreatSwordRead",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             }
           ]
         }
@@ -351,7 +534,7 @@
           ],
           "do": [
             {
-              "action": "Wait",
+              "action": "DelayNextWindup",
               "duration": 0.4
             },
             {
@@ -361,6 +544,56 @@
               "abilityRole": "Punish",
               "cooldownId": "GreatSwordAntiDodge",
               "cooldownDuration": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "35 Squad Role",
+      "priority": 895,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "PressureSupportAttacker",
+          "priority": 895,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Role",
+              "op": "Equal",
+              "value": "Pressure"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "5.5"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "GreatSwordSquad"
+            }
+          ],
+          "select": "WeightedRandom",
+          "choices": [
+            {
+              "weight": 0.8,
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Circle",
+              "cooldownId": "GreatSwordSquad",
+              "cooldownDuration": 2.0
+            },
+            {
+              "weight": 0.2,
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Step",
+              "cooldownId": "GreatSwordSquad",
+              "cooldownDuration": 2.0
             }
           ]
         }
@@ -472,6 +705,9 @@
             {
               "condition": "SelectedIntent",
               "value": "Counter"
+            },
+            {
+              "condition": "IsPlayerAttacking"
             },
             {
               "condition": "DistanceLessOrEqual",
@@ -622,14 +858,14 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "GreatSwordIntentRetreat",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             },
             {
               "weight": 0.45,
               "action": "RequestAction",
               "intent": "Retreat",
               "cooldownId": "GreatSwordIntentRetreat",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             }
           ]
         },
@@ -863,7 +1099,7 @@
               "intent": "KeepDistance",
               "style": "Circle",
               "cooldownId": "GreatSwordReset",
-              "cooldownDuration": 2.2
+              "cooldownDuration": 3.5
             },
             {
               "weight": 0.45,
@@ -871,7 +1107,7 @@
               "intent": "KeepDistance",
               "style": "Step",
               "cooldownId": "GreatSwordReset",
-              "cooldownDuration": 2.0
+              "cooldownDuration": 3.5
             }
           ]
         },
@@ -894,7 +1130,7 @@
               "intent": "KeepDistance",
               "style": "Step",
               "cooldownId": "GreatSwordSpacing",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.0
             }
           ]
         },

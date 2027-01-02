@@ -12,12 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3587254fe454ee6bc7dd12cc6bd100b, type: 3}
   m_Name: CombatStrategy_Humanoid_GreatSword
   m_EditorClassIdentifier: UPlayGround.Data:UPlayGround.Data.Enemy:EnemyCombatStrategySO
-  intentWeights: {fileID: 11400000, guid: b9ad27919c1308e4eb3f0b00a4a629a8, type: 2}
+  intentWeights: {fileID: 11400000, guid: 9683cc39729fd74499e5359132230a18, type: 2}
   preferredAbilityTags: []
   blockedAbilityTags: []
   preferredTagScoreBonus: 2
   repeatedAbilityScoreMultiplier: 0.3
   maxConsecutiveSameAbility: 1
-  minimumCommitmentSeconds: 0.35
+  minimumCommitmentSeconds: 0.7
+  maximumCommitmentSeconds: 1.8
+  intentSharpness: 1.5
+  reactionDelayMin: 0.25
+  reactionDelayMax: 0.35
+  flankAngle: 70
+  flankRadius: 3.6
   groupPressureMultiplier: 0.8
   groupBreatherMultiplier: 1
+  groupTactics: {fileID: 11400000, guid: 8a41512a9f166e74a81f00ee84cd9b17, type: 2}
+  leadership: 1

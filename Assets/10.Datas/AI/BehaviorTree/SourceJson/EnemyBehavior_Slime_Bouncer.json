@@ -1,0 +1,461 @@
+{
+    "schemaVersion": 1,
+    "id": "EnemyBehavior_Slime_Bouncer",
+    "displayName": "슬라임 — 통통 튀어 덮치는 덩어리",
+    "actorKind": "Ground",
+    "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/Slime/BehaviorData_Slime.asset",
+    "blackboard": {
+        "tickInterval": 0.08,
+        "enablePatrol": true,
+        "optimalCombatDistance": 1.48,
+        "minCombatDistance": 0.6,
+        "personalSpaceDistance": 0.45,
+        "preferredRange": 2.4,
+        "aggression": 0.55,
+        "reactionChance": 0.2,
+        "counterChance": 0.1,
+        "guardChance": 0.0,
+        "dodgeChance": 0.0,
+        "retreatChance": 0.05,
+        "punishRecoveryChance": 0.45,
+        "antiGuardChance": 0.4,
+        "revengeChance": 0.3,
+        "circleWeight": 0.25,
+        "maxComboPressureCount": 2,
+        "minRetreatCooldown": 5.0
+    },
+    "groups": [
+        {
+            "name": "00 Survival And Interrupt",
+            "priority": 1000,
+            "rules": [
+                {
+                    "name": "DefyLightCombo",
+                    "priority": 1100,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "BlockedStateKeep",
+                    "priority": 1000,
+                    "when": [
+                        { "condition": "IsBlockedEnemyState" }
+                    ],
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                },
+                {
+                    "name": "DefyLightComboAfterState",
+                    "priority": 995,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "NoTargetPatrol",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "HasTarget", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "PatrolOrIdle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "05 Puddle Morale",
+            "priority": 975,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "ShakenWobble",
+                    "priority": 985,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Shaken" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Recover", "style": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Face Before Attack",
+            "priority": 958,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 958,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Below Half Health",
+            "priority": 957,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "WoundedBounces",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "SlimeBounce" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher", "cooldownId": "SlimeBounce", "cooldownDuration": 9.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "15 Attack Turn",
+            "priority": 955,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "LeapOntoPlayer",
+                    "priority": 956,
+                    "when": [
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "GapCloser" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "SlimeLeap" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "GapCloser", "cooldownId": "SlimeLeap", "cooldownDuration": 7.0 }
+                    ]
+                },
+                {
+                    "name": "HopIntoLeapRange",
+                    "priority": 952,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "4.6" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "SlimeLeap" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "TurnBump",
+                    "priority": 950,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "SlimeTurn" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "SlimeTurn", "cooldownDuration": 3.2 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "20 Punish Windows",
+            "priority": 920,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "BumpStagger",
+                    "priority": 920,
+                    "when": [
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "BumpRecovery",
+                    "priority": 915,
+                    "when": [
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "25 Puddle Role",
+            "priority": 905,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PressureHopIn",
+                    "priority": 905,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "DistanceGreater", "value": "4" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "PressureWobble",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "SlimeWobble" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "SlimeWobble", "cooldownDuration": 2.0 },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Recover", "style": "Idle", "cooldownId": "SlimeWobble", "cooldownDuration": 1.6 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "30 Player Read Reactions",
+            "priority": 895,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "SlamAgainstGuard",
+                    "priority": 896,
+                    "when": [
+                        { "condition": "IsPlayerGuardingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Punish" },
+                        { "condition": "CooldownReady", "value": "SlimeAntiGuard" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Punish", "cooldownId": "SlimeAntiGuard", "cooldownDuration": 5.0 }
+                    ]
+                },
+                {
+                    "name": "LateSlamAgainstDodge",
+                    "priority": 894,
+                    "when": [
+                        { "condition": "IsPlayerDodgingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Punish" },
+                        { "condition": "CooldownReady", "value": "SlimeAntiDodge" }
+                    ],
+                    "do": [
+                        { "action": "DelayNextWindup", "duration": 0.3 },
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Punish", "cooldownId": "SlimeAntiDodge", "cooldownDuration": 5.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "40 Execute Selected Intent",
+            "priority": 880,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "IntentPunish",
+                    "priority": 880,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Punish" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "IntentAttack",
+                    "priority": 875,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.65, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" },
+                        { "weight": 0.35, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
+                    ]
+                },
+                {
+                    "name": "IntentAttackApproach",
+                    "priority": 872,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentCounter",
+                    "priority": 870,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Counter" },
+                        { "condition": "IsPlayerAttacking" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "SlimeIntentCounter" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "SlimeIntentCounter", "cooldownDuration": 3.0 }
+                    ]
+                },
+                {
+                    "name": "IntentPressure",
+                    "priority": 865,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "SlimeIntentPressure" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.5, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "SlimeIntentPressure", "cooldownDuration": 1.8 },
+                        { "weight": 0.5, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "SlimeIntentPressure", "cooldownDuration": 1.8 }
+                    ]
+                },
+                {
+                    "name": "IntentKeepDistance",
+                    "priority": 860,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "KeepDistance" },
+                        { "condition": "CooldownReady", "value": "SlimeIntentKeep" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.5, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "SlimeIntentKeep", "cooldownDuration": 2.2 },
+                        { "weight": 0.5, "action": "RequestAction", "intent": "Recover", "style": "Idle", "cooldownId": "SlimeIntentKeep", "cooldownDuration": 1.6 }
+                    ]
+                },
+                {
+                    "name": "IntentDefend",
+                    "priority": 855,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Defend" },
+                        { "condition": "CooldownReady", "value": "SlimeIntentDefend" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Recover", "style": "Idle", "cooldownId": "SlimeIntentDefend", "cooldownDuration": 2.4 }
+                    ]
+                },
+                {
+                    "name": "IntentRetreat",
+                    "priority": 850,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Retreat" },
+                        { "condition": "CooldownReady", "value": "SlimeIntentRetreat" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "SlimeIntentRetreat", "cooldownDuration": 3.0 }
+                    ]
+                },
+                {
+                    "name": "IntentChase",
+                    "priority": 845,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Chase" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentRecover",
+                    "priority": 840,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Recover" },
+                        { "condition": "CooldownReady", "value": "SlimeIntentRecover" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Recover", "style": "Idle", "cooldownId": "SlimeIntentRecover", "cooldownDuration": 2.4 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "50 Default Combat Rhythm",
+            "priority": 820,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "RhythmBump",
+                    "priority": 820,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "RhythmHop",
+                    "priority": 815,
+                    "when": [
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "RhythmIdle",
+                    "priority": 800,
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                }
+            ]
+        }
+    ]
+}

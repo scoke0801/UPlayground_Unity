@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "id": "EnemyBehavior_MainPlant_Stationary",
-    "displayName": "MainPlant 정지형 원거리",
+    "displayName": "식인 식물 — 붙으면 삼키고 떨어지면 뱉는 붙박이",
     "actorKind": "Ground",
     "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_MainPlant.asset",
     "blackboard": {
@@ -18,8 +18,8 @@
         "dodgeChance": 0.0,
         "retreatChance": 0.0,
         "punishRecoveryChance": 0.6,
-        "antiGuardChance": 0.3,
-        "revengeChance": 0.35,
+        "antiGuardChance": 0.4,
+        "revengeChance": 0.3,
         "circleWeight": 0.0,
         "maxComboPressureCount": 2,
         "minRetreatCooldown": 999.0
@@ -64,8 +64,8 @@
                     ]
                 },
                 {
-                    "name": "NoTargetIdle",
-                    "priority": 990,
+                    "name": "NoTargetPatrol",
+                    "priority": 900,
                     "when": [
                         { "condition": "HasTarget", "invert": true }
                     ],
@@ -76,85 +76,175 @@
             ]
         },
         {
-            "name": "10 Signature Skills",
-            "priority": 950,
+            "name": "05 Rooted Nerves",
+            "priority": 975,
             "when": [
                 { "condition": "HasTarget" }
             ],
             "rules": [
                 {
-                    "name": "SkillWhenPressured",
-                    "priority": 950,
+                    "name": "ShakenWilt",
+                    "priority": 985,
                     "when": [
-                        { "condition": "IsSelfLowHealth", "value": "0.5" },
-                        { "condition": "HasLineOfSight" },
-                        { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Skill" },
-                        { "condition": "CooldownReady", "value": "MainPlantSkillDesperate" }
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Shaken" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Attack",
-                            "attackCategory": "Skill",
-                            "cooldownId": "MainPlantSkillDesperate",
-                            "cooldownDuration": 8.0
-                        }
+                        { "action": "KeepCurrentState" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Face Before Attack",
+            "priority": 958,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 958,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Below Half Health",
+            "priority": 957,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "WiltingFrenzy",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "DistanceLessOrEqual", "value": "2.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "MainPlantFrenzy" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher", "cooldownId": "MainPlantFrenzy", "cooldownDuration": 9.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "15 Attack Turn",
+            "priority": 955,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "SwallowHugger",
+                    "priority": 957,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "1.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Counter" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "MainPlantSwallow" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Counter", "cooldownId": "MainPlantSwallow", "cooldownDuration": 5.0 }
                     ]
                 },
                 {
-                    "name": "SkillRotation",
-                    "priority": 945,
+                    "name": "TurnBite",
+                    "priority": 950,
                     "when": [
-                        { "condition": "HasLineOfSight" },
-                        { "condition": "DistanceLessOrEqual", "value": "preferredRange" },
+                        { "condition": "DistanceLessOrEqual", "value": "2.5" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Skill" },
-                        { "condition": "CooldownReady", "value": "MainPlantSkillRotation" }
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "MainPlantTurn" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Attack",
-                            "attackCategory": "Skill",
-                            "cooldownId": "MainPlantSkillRotation",
-                            "cooldownDuration": 6.5
-                        }
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "MainPlantTurn", "cooldownDuration": 3.4 }
+                    ]
+                },
+                {
+                    "name": "SpitAtRange",
+                    "priority": 948,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "2.5" },
+                        { "condition": "DistanceLessOrEqual", "value": "10" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill" },
+                        { "condition": "CooldownReady", "value": "MainPlantSpit" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "cooldownId": "MainPlantSpit", "cooldownDuration": 4.5 }
                     ]
                 }
             ]
         },
         {
             "name": "20 Punish Windows",
-            "priority": 935,
+            "priority": 920,
             "when": [
                 { "condition": "HasTarget" }
             ],
             "rules": [
                 {
-                    "name": "PunishStagger",
-                    "priority": 935,
+                    "name": "BiteStagger",
+                    "priority": 920,
                     "when": [
                         { "condition": "IsPlayerStaggered" },
-                        { "condition": "HasAttackInRange" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
-                    "name": "PunishRecovery",
-                    "priority": 930,
+                    "name": "BiteRecovery",
+                    "priority": 915,
                     "when": [
                         { "condition": "IsPlayerRecovering" },
-                        { "condition": "HasAttackInRange" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "30 Player Read Reactions",
+            "priority": 895,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "LateBiteAgainstDodge",
+                    "priority": 896,
+                    "when": [
+                        { "condition": "IsPlayerDodgingFrequently" },
+                        { "condition": "DistanceLessOrEqual", "value": "2.5" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic" },
+                        { "condition": "CooldownReady", "value": "MainPlantAntiDodge" }
+                    ],
+                    "do": [
+                        { "action": "DelayNextWindup", "duration": 0.35 },
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "MainPlantAntiDodge", "cooldownDuration": 5.0 }
                     ]
                 }
             ]
@@ -171,12 +261,11 @@
                     "priority": 880,
                     "when": [
                         { "condition": "SelectedIntent", "value": "Punish" },
-                        { "condition": "HasAttackInRange" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
@@ -184,96 +273,42 @@
                     "priority": 875,
                     "when": [
                         { "condition": "SelectedIntent", "value": "Attack" },
-                        { "condition": "HasAttackInRange" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
-                    ]
-                },
-                {
-                    "name": "IntentPressureSkill",
-                    "priority": 870,
-                    "when": [
-                        { "condition": "SelectedIntent", "value": "Pressure" },
-                        { "condition": "HasLineOfSight" },
-                        { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Skill" },
-                        { "condition": "CooldownReady", "value": "MainPlantSkillPressure" }
-                    ],
-                    "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Attack",
-                            "attackCategory": "Skill",
-                            "cooldownId": "MainPlantSkillPressure",
-                            "cooldownDuration": 5.0
-                        }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
                     "name": "IntentCounter",
-                    "priority": 866,
+                    "priority": 870,
                     "when": [
                         { "condition": "SelectedIntent", "value": "Counter" },
-                        { "condition": "HasAttackInRange" },
+                        { "condition": "IsPlayerAttacking" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
-                    "name": "IntentChaseHoldGround",
-                    "priority": 860,
+                    "name": "IntentPressure",
+                    "priority": 865,
                     "when": [
-                        { "condition": "SelectedIntent", "value": "Chase" },
-                        { "condition": "HasAttackInRange", "invert": true }
+                        { "condition": "SelectedIntent", "value": "Pressure" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        { "action": "KeepCurrentState" }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
-                    "name": "IntentKeepDistanceHoldGround",
-                    "priority": 856,
+                    "name": "IntentHoldGround",
+                    "priority": 840,
                     "when": [
-                        { "condition": "SelectedIntent", "value": "KeepDistance" },
-                        { "condition": "HasAttackInRange", "invert": true }
-                    ],
-                    "do": [
-                        { "action": "KeepCurrentState" }
-                    ]
-                },
-                {
-                    "name": "IntentRetreatHoldGround",
-                    "priority": 852,
-                    "when": [
-                        { "condition": "SelectedIntent", "value": "Retreat" },
-                        { "condition": "HasAttackInRange", "invert": true }
-                    ],
-                    "do": [
-                        { "action": "KeepCurrentState" }
-                    ]
-                },
-                {
-                    "name": "IntentDefendHoldGround",
-                    "priority": 848,
-                    "when": [
-                        { "condition": "SelectedIntent", "value": "Defend" },
-                        { "condition": "HasAttackInRange", "invert": true }
-                    ],
-                    "do": [
-                        { "action": "KeepCurrentState" }
-                    ]
-                },
-                {
-                    "name": "IntentRecoverHoldGround",
-                    "priority": 844,
-                    "when": [
-                        { "condition": "SelectedIntent", "value": "Recover" },
                         { "condition": "HasAttackInRange", "invert": true }
                     ],
                     "do": [
@@ -290,36 +325,29 @@
             ],
             "rules": [
                 {
-                    "name": "RhythmBasicInRange",
+                    "name": "RhythmBite",
                     "priority": 820,
                     "when": [
-                        { "condition": "HasAttackInRange" },
+                        { "condition": "DistanceLessOrEqual", "value": "2.5" },
                         { "condition": "ActionDelayElapsed" },
-                        { "condition": "ConsecutiveAttackCountLessThan", "value": "3" },
                         { "condition": "CanActivateAbility", "attackCategory": "Basic" }
                     ],
                     "do": [
-                        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" }
                     ]
                 },
                 {
-                    "name": "RhythmSkillWhenOutOfMeleeRange",
+                    "name": "RhythmSpit",
                     "priority": 815,
                     "when": [
-                        { "condition": "HasAttackInRange", "invert": true },
+                        { "condition": "DistanceGreater", "value": "2.5" },
                         { "condition": "HasLineOfSight" },
                         { "condition": "ActionDelayElapsed" },
                         { "condition": "CanActivateAbility", "attackCategory": "Skill" },
-                        { "condition": "CooldownReady", "value": "MainPlantSkillFiller" }
+                        { "condition": "CooldownReady", "value": "MainPlantSpit" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Attack",
-                            "attackCategory": "Skill",
-                            "cooldownId": "MainPlantSkillFiller",
-                            "cooldownDuration": 4.0
-                        }
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "cooldownId": "MainPlantSpit", "cooldownDuration": 5.0 }
                     ]
                 },
                 {

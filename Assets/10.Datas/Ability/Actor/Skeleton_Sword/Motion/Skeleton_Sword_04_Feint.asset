@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: Skeleton_Sword_04_Feint
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Skeleton_Sword_04_Feint
+    sections:
+    - id: section_445974f6f5304cadad9dabc8c564b753
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 84a7f7de18394976a64a33b593d45dfd
+      motionName: Skeleton_Sword_04_Feint_1
+      motionClip: {fileID: -7935346524452279045, guid: aa8c4e3fe81fe0846857c9d324f94884, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.4
+      playbackSpeed: 1
+      events: []
+    - id: 30145cc2680c4ad5ad272da2a5709936
+      motionName: Skeleton_Sword_04_Feint_2
+      motionClip: {fileID: -7935346524452279045, guid: aa8c4e3fe81fe0846857c9d324f94884, type: 3}
+      markers: []
+      clipStartTime: 0.4
+      clipEndTime: 0.46
+      playbackSpeed: 0.133
+      events: []
+    - id: 491af6263b09498b82ebbfe930023061
+      motionName: Skeleton_Sword_04_Feint_3
+      motionClip: {fileID: -7935346524452279045, guid: aa8c4e3fe81fe0846857c9d324f94884, type: 3}
+      markers: []
+      clipStartTime: 0.46
+      clipEndTime: 1.67
+      playbackSpeed: 1.1
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807381046
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807381046
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.887
+        endTime: 1.069
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 0
+        hitboxGroupId: MainWeapon
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

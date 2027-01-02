@@ -11,7 +11,7 @@ namespace UPlayGround.Components
     /// 몬스터 전투 의도를 점수화한다.
     /// 실행 상태 전환은 하지 않고 BT가 읽을 Blackboard 값만 계산한다.
     /// </summary>
-    public class EnemyCombatDecisionEvaluator : MonoBehaviour
+    public partial class EnemyCombatDecisionEvaluator : MonoBehaviour
     {
         private const float DefaultAggression = 0.5f;
         private const float DefaultReactionChance = 0.35f;
@@ -65,10 +65,11 @@ namespace UPlayGround.Components
             var minRetreatCooldown = ReadFloat(blackboard, EnemyBlackboardKeys.AIMinRetreatCooldown, 1.5f);
             var groupMemory = _context?.CurrentGroupMemory;
 
-            var isPlayerAttacking = groupMemory != null ? groupMemory.IsPlayerAttacking : _memory != null && _memory.IsPlayerAttacking();
-            var isPlayerGuarding = groupMemory != null ? groupMemory.IsPlayerGuarding : _memory != null && _memory.IsPlayerGuarding();
-            var isPlayerStaggered = groupMemory != null ? groupMemory.IsPlayerStaggered : _memory != null && _memory.IsPlayerStaggered();
-            var isPlayerRecovering = groupMemory != null ? groupMemory.IsPlayerRecovering : _memory != null && _memory.IsPlayerRecovering();
+            // 지금 무엇을 하는지는 각자 알아차린 만큼만 안다. 습관은 무리가 함께 본 횟수를 쓴다.
+            var isPlayerAttacking = _memory != null ? _memory.IsPlayerAttacking() : groupMemory != null && groupMemory.IsPlayerAttacking;
+            var isPlayerGuarding = _memory != null ? _memory.IsPlayerGuarding() : groupMemory != null && groupMemory.IsPlayerGuarding;
+            var isPlayerStaggered = _memory != null ? _memory.IsPlayerStaggered() : groupMemory != null && groupMemory.IsPlayerStaggered;
+            var isPlayerRecovering = _memory != null ? _memory.IsPlayerRecovering() : groupMemory != null && groupMemory.IsPlayerRecovering;
             var isPlayerDodgingFrequently = groupMemory != null ? groupMemory.IsPlayerDodgingFrequently() : _memory != null && _memory.IsPlayerDodgingFrequently();
             var isPlayerAttackingFrequently = groupMemory != null ? groupMemory.IsPlayerAttackingFrequently() : _memory != null && _memory.IsPlayerAttackingFrequently();
             var isPlayerGuardingFrequently = groupMemory != null ? groupMemory.IsPlayerGuardingFrequently() : _memory != null && _memory.IsPlayerGuardingFrequently();
@@ -225,7 +226,7 @@ namespace UPlayGround.Components
                 Mathf.Clamp01(defendScore),
                 Mathf.Clamp01(recoverScore));
 
-            var selected = SelectWeightedTopIntent();
+            var selected = SelectIntent(in ctx, phase, behavior);
 
             var role = behavior != null ? behavior.aiRole : EnemyAIRole.Melee;
             var reason = BuildReason(selected.Intent, selected.Score, distance, hitAccuracy, phase, role, playerReadSummary);
@@ -290,20 +291,20 @@ namespace UPlayGround.Components
             _scores[8] = new IntentScore(CombatIntent.Recover, recover);
         }
 
-        private IntentScore SelectWeightedTopIntent()
+        private IntentScore SelectWeightedTopIntent(float sharpness)
         {
             System.Array.Sort(_scores, (a, b) => b.Score.CompareTo(a.Score));
 
             var candidateCount = Mathf.Min(3, _scores.Length);
             var totalWeight = 0f;
             for (var i = 0; i < candidateCount; i++)
-                totalWeight += Mathf.Max(0.01f, _scores[i].Score);
+                totalWeight += IntentCommitmentPolicy.ToWeight(_scores[i].Score, sharpness);
 
             var roll = Random.Range(0f, totalWeight);
             var accumulated = 0f;
             for (var i = 0; i < candidateCount; i++)
             {
-                accumulated += Mathf.Max(0.01f, _scores[i].Score);
+                accumulated += IntentCommitmentPolicy.ToWeight(_scores[i].Score, sharpness);
                 if (roll <= accumulated)
                     return _scores[i];
             }

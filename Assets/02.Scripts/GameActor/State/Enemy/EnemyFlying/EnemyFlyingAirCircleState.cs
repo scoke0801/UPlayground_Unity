@@ -15,6 +15,8 @@ namespace UPlayGround.State
     /// </summary>
     public class EnemyFlyingAirCircleState : EnemyActorState
     {
+        public override bool IsExecutingSkill => _isAttacking;
+
         public override ActorStateId StateId => ActorStateId.Flying_AirCircle;
 
         /// <summary>

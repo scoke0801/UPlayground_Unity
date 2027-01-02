@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: Lich_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 0
+  groundRetreat: 0
+  walkStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 0}
+  slotStrides: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 0
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:
@@ -29,6 +65,10 @@ MonoBehaviour:
     - Key:
         value: Lich.Skill.2.04
       Value: {fileID: 11400000, guid: 4a1e4b4ee1e152043948e9d861f21c70, type: 2}
+    - Key:
+        value: Lich.Emergence.05
+      Value: {fileID: 11400000, guid: 9e9cce2f4cb519c40962b232f0888934, type: 2}
+  motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:
     - Key:

@@ -177,6 +177,8 @@ namespace UPlayGround.Data.Actor.Animation
         public struct ActionWalkLayer
         {
             public AvatarMask mask;
+            [Tooltip("기본 보행과 다른 리그에서 측정한 경우에만 지정한다.")]
+            [Min(0f)] public float referenceLegLength;
             [Min(0f)] public float fadeSeconds;
             [Min(0f)] public float minSpeed;
             [Tooltip("정면에서 오른쪽으로 45도씩, 앞·우전·우·우후·뒤·좌후·좌·좌전 순서")]

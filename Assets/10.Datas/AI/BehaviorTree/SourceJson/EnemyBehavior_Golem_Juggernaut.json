@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "id": "EnemyBehavior_Golem_Juggernaut",
-    "displayName": "골렘 중장 압박형",
+    "displayName": "골렘 — 거리마다 다른 답을 가진 중장 압박",
     "actorKind": "Ground",
     "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_golem.asset",
     "blackboard": {
@@ -16,13 +16,13 @@
         "counterChance": 0.1,
         "guardChance": 0.0,
         "dodgeChance": 0.0,
-        "retreatChance": 0.05,
+        "retreatChance": 0.0,
         "punishRecoveryChance": 0.75,
         "antiGuardChance": 0.7,
         "revengeChance": 0.55,
         "circleWeight": 0.05,
         "maxComboPressureCount": 2,
-        "minRetreatCooldown": 6.0
+        "minRetreatCooldown": 5.0
     },
     "groups": [
         {
@@ -45,14 +45,10 @@
                     "name": "BlockedStateKeep",
                     "priority": 1000,
                     "when": [
-                        {
-                            "condition": "IsBlockedEnemyState"
-                        }
+                        { "condition": "IsBlockedEnemyState" }
                     ],
                     "do": [
-                        {
-                            "action": "KeepCurrentState"
-                        }
+                        { "action": "KeepCurrentState" }
                     ]
                 },
                 {
@@ -71,78 +67,130 @@
                     "name": "NoTargetPatrol",
                     "priority": 900,
                     "when": [
-                        {
-                            "condition": "HasTarget",
-                            "invert": true
-                        }
+                        { "condition": "HasTarget", "invert": true }
                     ],
                     "do": [
-                        {
-                            "action": "PatrolOrIdle"
-                        }
+                        { "action": "PatrolOrIdle" }
                     ]
                 }
             ]
         },
         {
-            "name": "10 Emergency Reactions",
-            "priority": 960,
+            "name": "05 Stone Nerves",
+            "priority": 975,
             "when": [
-                {
-                    "condition": "HasTarget"
-                }
+                { "condition": "HasTarget" }
             ],
             "rules": [
                 {
-                    "name": "PoiseBreakStepBack",
-                    "priority": 960,
+                    "name": "ShakenStandStill",
+                    "priority": 985,
                     "when": [
-                        {
-                            "condition": "IsPoiseBroken"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "GolemPoiseBreak"
-                        }
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Shaken" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Retreat",
-                            "cooldownId": "GolemPoiseBreak",
-                            "cooldownDuration": 3.5
-                        }
+                        { "action": "RequestAction", "intent": "Recover", "style": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Face Before Attack",
+            "priority": 958,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 958,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Below Half Health",
+            "priority": 957,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "CrackedLeap",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "GolemLeap" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Finisher", "cooldownId": "GolemLeap", "cooldownDuration": 11.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "15 Attack Turn",
+            "priority": 955,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "SpinOffCrowding",
+                    "priority": 957,
+                    "when": [
+                        { "condition": "RecentHitCountGreaterOrEqual", "value": "4" },
+                        { "condition": "DistanceLessOrEqual", "value": "2.6" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Counter" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "GolemSpin" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Counter", "cooldownId": "GolemSpin", "cooldownDuration": 8.0 }
                     ]
                 },
                 {
-                    "name": "RepeatedHitRetaliateStomp",
-                    "priority": 950,
+                    "name": "HurlStoneAtRange",
+                    "priority": 956,
                     "when": [
-                        {
-                            "condition": "RecentHitCountGreaterOrEqual",
-                            "value": "4"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Heavy"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "GolemRetaliate"
-                        }
+                        { "condition": "DistanceGreater", "value": "3.6" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "GapCloser" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "GolemHurl" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Attack",
-                            "attackCategory": "Heavy",
-                            "cooldownId": "GolemRetaliate",
-                            "cooldownDuration": 5.0
-                        }
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "GapCloser", "cooldownId": "GolemHurl", "cooldownDuration": 9.0 }
+                    ]
+                },
+                {
+                    "name": "TurnSwing",
+                    "priority": 950,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "2.6" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "GolemTurn" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.7, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "GolemTurn", "cooldownDuration": 4.2 },
+                        { "weight": 0.3, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "cooldownId": "GolemTurn", "cooldownDuration": 4.2 }
                     ]
                 }
             ]
@@ -151,61 +199,32 @@
             "name": "20 Punish Windows",
             "priority": 935,
             "when": [
-                {
-                    "condition": "HasTarget"
-                }
+                { "condition": "HasTarget" }
             ],
             "rules": [
                 {
-                    "name": "PunishStaggerStomp",
+                    "name": "PunishStaggerCrush",
                     "priority": 935,
                     "when": [
-                        {
-                            "condition": "IsPlayerStaggered"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Heavy"
-                        }
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Signature" }
                     ],
                     "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Heavy"
-                        }
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Signature" }
                     ]
                 },
                 {
-                    "name": "PunishRecoveryStomp",
+                    "name": "PunishRecoveryKick",
                     "priority": 930,
                     "when": [
-                        {
-                            "condition": "IsPlayerRecovering"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Heavy"
-                        }
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "DistanceLessOrEqual", "value": "1.7" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Punish" }
                     ],
                     "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Heavy"
-                        }
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Punish" }
                     ]
                 }
             ]
@@ -214,88 +233,50 @@
             "name": "30 Player Read Reactions",
             "priority": 910,
             "when": [
-                {
-                    "condition": "HasTarget"
-                }
+                { "condition": "HasTarget" }
             ],
             "rules": [
                 {
-                    "name": "GuardCrushStomp",
+                    "name": "GuardCrush",
                     "priority": 910,
                     "when": [
-                        {
-                            "condition": "IsPlayerGuardingFrequently"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Heavy"
-                        }
+                        { "condition": "IsPlayerGuardingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "DistanceLessOrEqual", "value": "2.6" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Signature" },
+                        { "condition": "CooldownReady", "value": "GolemAntiGuard" }
                     ],
                     "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Heavy"
-                        }
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Signature", "cooldownId": "GolemAntiGuard", "cooldownDuration": 6.0 }
                     ]
                 },
                 {
-                    "name": "DodgeReaderQuickSwing",
+                    "name": "DodgeReaderLateSwing",
                     "priority": 905,
                     "when": [
-                        {
-                            "condition": "IsPlayerDodgingFrequently"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Basic"
-                        }
+                        { "condition": "IsPlayerDodgingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "DistanceLessOrEqual", "value": "2.6" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic" },
+                        { "condition": "CooldownReady", "value": "GolemAntiDodge" }
                     ],
                     "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Basic"
-                        }
+                        { "action": "DelayNextWindup", "duration": 0.45 },
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "GolemAntiDodge", "cooldownDuration": 4.5 }
                     ]
                 },
                 {
                     "name": "RevengeAfterHit",
                     "priority": 900,
                     "when": [
-                        {
-                            "condition": "CanRevengeAfterHit",
-                            "value": "2.5"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "GolemRevenge"
-                        }
+                        { "condition": "CanRevengeAfterHit", "value": "2.5" },
+                        { "condition": "DistanceLessOrEqual", "value": "2.6" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic" },
+                        { "condition": "CooldownReady", "value": "GolemRevenge" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Attack",
-                            "attackCategory": "Basic",
-                            "cooldownId": "GolemRevenge",
-                            "cooldownDuration": 3.0
-                        }
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "GolemRevenge", "cooldownDuration": 5.0 }
                     ]
                 }
             ]
@@ -304,256 +285,124 @@
             "name": "40 Execute Selected Intent",
             "priority": 880,
             "when": [
-                {
-                    "condition": "HasTarget"
-                }
+                { "condition": "HasTarget" }
             ],
             "rules": [
                 {
                     "name": "IntentPunish",
                     "priority": 880,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Punish"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Heavy"
-                        }
+                        { "condition": "SelectedIntent", "value": "Punish" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Heavy"
-                        }
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
                     ]
                 },
                 {
                     "name": "IntentAttack",
                     "priority": 875,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Attack"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Basic"
-                        }
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
                     ],
                     "select": "WeightedRandom",
                     "choices": [
-                        {
-                            "weight": 0.75,
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Basic"
-                        },
-                        {
-                            "weight": 0.25,
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Heavy"
-                        }
+                        { "weight": 0.7, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" },
+                        { "weight": 0.3, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
                     ]
                 },
                 {
                     "name": "IntentAttackApproach",
                     "priority": 872,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Attack"
-                        },
-                        {
-                            "condition": "DistanceGreater",
-                            "value": "optimalCombatDistance"
-                        }
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "HasAttackInRange", "invert": true }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Chase"
-                        }
+                        { "action": "RequestAction", "intent": "Chase" }
                     ]
                 },
                 {
-                    "name": "IntentCounterStomp",
+                    "name": "IntentCounter",
                     "priority": 870,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Counter"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Heavy"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "GolemIntentCounter"
-                        }
+                        { "condition": "SelectedIntent", "value": "Counter" },
+                        { "condition": "IsPlayerAttacking" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "GolemIntentCounter" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Attack",
-                            "attackCategory": "Heavy",
-                            "cooldownId": "GolemIntentCounter",
-                            "cooldownDuration": 3.5
-                        }
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "GolemIntentCounter", "cooldownDuration": 3.0 }
                     ]
                 },
                 {
-                    "name": "IntentPressureAdvance",
+                    "name": "IntentPressure",
                     "priority": 865,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Pressure"
-                        },
-                        {
-                            "condition": "DistanceGreater",
-                            "value": "minCombatDistance"
-                        }
+                        { "condition": "SelectedIntent", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "GolemIntentPressure" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Chase"
-                        }
+                        { "action": "RequestAction", "intent": "Chase" }
                     ]
                 },
                 {
-                    "name": "IntentKeepDistancePace",
+                    "name": "IntentKeepDistance",
                     "priority": 860,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "KeepDistance"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "GolemIntentPace"
-                        }
+                        { "condition": "SelectedIntent", "value": "KeepDistance" },
+                        { "condition": "CooldownReady", "value": "GolemIntentKeep" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "KeepDistance",
-                            "style": "Circle",
-                            "cooldownId": "GolemIntentPace",
-                            "cooldownDuration": 2.4
-                        }
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "GolemIntentKeep", "cooldownDuration": 3.0 }
                     ]
                 },
                 {
-                    "name": "IntentDefendHoldAndSwing",
+                    "name": "IntentDefend",
                     "priority": 855,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Defend"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Basic"
-                        }
+                        { "condition": "SelectedIntent", "value": "Defend" },
+                        { "condition": "CooldownReady", "value": "GolemIntentDefend" }
                     ],
                     "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Basic"
-                        }
+                        { "action": "RequestAction", "intent": "Recover", "style": "Idle", "cooldownId": "GolemIntentDefend", "cooldownDuration": 2.4 }
                     ]
                 },
                 {
-                    "name": "IntentRetreatWalkBack",
+                    "name": "IntentRetreat",
                     "priority": 850,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Retreat"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "GolemIntentRetreat"
-                        }
+                        { "condition": "SelectedIntent", "value": "Retreat" },
+                        { "condition": "CooldownReady", "value": "GolemIntentRetreat" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Retreat",
-                            "cooldownId": "GolemIntentRetreat",
-                            "cooldownDuration": 6.0
-                        }
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "GolemIntentRetreat", "cooldownDuration": 5.0 }
                     ]
                 },
                 {
                     "name": "IntentChase",
                     "priority": 845,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Chase"
-                        },
-                        {
-                            "condition": "DistanceGreater",
-                            "value": "optimalCombatDistance"
-                        }
+                        { "condition": "SelectedIntent", "value": "Chase" },
+                        { "condition": "HasAttackInRange", "invert": true }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Chase"
-                        }
+                        { "action": "RequestAction", "intent": "Chase" }
                     ]
                 },
                 {
-                    "name": "IntentRecoverPace",
+                    "name": "IntentRecover",
                     "priority": 840,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Recover"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "GolemIntentRecover"
-                        }
+                        { "condition": "SelectedIntent", "value": "Recover" },
+                        { "condition": "CooldownReady", "value": "GolemIntentRecover" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "KeepDistance",
-                            "style": "Circle",
-                            "cooldownId": "GolemIntentRecover",
-                            "cooldownDuration": 3.0
-                        }
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "GolemIntentRecover", "cooldownDuration": 3.0 }
                     ]
                 }
             ]
@@ -562,117 +411,50 @@
             "name": "50 Default Combat Rhythm",
             "priority": 820,
             "when": [
-                {
-                    "condition": "HasTarget"
-                }
+                { "condition": "HasTarget" }
             ],
             "rules": [
                 {
                     "name": "RhythmApproach",
                     "priority": 820,
                     "when": [
-                        {
-                            "condition": "DistanceGreater",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        }
+                        { "condition": "DistanceGreater", "value": "2.6" },
+                        { "condition": "ActionDelayElapsed" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Chase"
-                        }
+                        { "action": "RequestAction", "intent": "Chase" }
                     ]
                 },
                 {
-                    "name": "RhythmTwoHitCombo",
+                    "name": "RhythmSwing",
                     "priority": 816,
                     "when": [
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "ConsecutiveAttackCountLessThan",
-                            "value": "2"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Basic"
-                        }
+                        { "condition": "DistanceLessOrEqual", "value": "2.6" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
                     ],
                     "select": "WeightedRandom",
                     "choices": [
-                        {
-                            "weight": 0.8,
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Basic"
-                        },
-                        {
-                            "weight": 0.2,
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Heavy"
-                        }
+                        { "weight": 0.75, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" },
+                        { "weight": 0.25, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
                     ]
                 },
                 {
                     "name": "YieldAttackSlotPace",
                     "priority": 815,
                     "when": [
-                        {
-                            "condition": "HasAttackSlot",
-                            "invert": true
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "GolemYield"
-                        }
+                        { "condition": "HasAttackSlot", "invert": true },
+                        { "condition": "CooldownReady", "value": "GolemYield" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "KeepDistance",
-                            "style": "Circle",
-                            "cooldownId": "GolemYield",
-                            "cooldownDuration": 1.2
-                        }
-                    ]
-                },
-                {
-                    "name": "RhythmComboResetPace",
-                    "priority": 812,
-                    "when": [
-                        {
-                            "condition": "ConsecutiveAttackCountGreaterOrEqual",
-                            "value": "2"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "GolemComboReset"
-                        }
-                    ],
-                    "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "KeepDistance",
-                            "style": "Circle",
-                            "cooldownId": "GolemComboReset",
-                            "cooldownDuration": 2.2
-                        }
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "GolemYield", "cooldownDuration": 1.6 }
                     ]
                 },
                 {
                     "name": "RhythmIdle",
                     "priority": 800,
                     "do": [
-                        {
-                            "action": "KeepCurrentState"
-                        }
+                        { "action": "KeepCurrentState" }
                     ]
                 }
             ]

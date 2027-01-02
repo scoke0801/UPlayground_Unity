@@ -53,3 +53,5 @@ MonoBehaviour:
   landApproachSpeed: 2
   landMaxDescentTime: 5
   groundAttackMotionTimeout: 3
+  groundAttackDelayMin: 1
+  groundAttackDelayMax: 1.7

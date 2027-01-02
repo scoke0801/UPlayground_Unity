@@ -810,6 +810,24 @@ MonoBehaviour:
     _scope: 3
     _writePolicy: 0
     _required: 0
+  - _stableId: 85c6c38261b14a4159c32228563d3cd2
+    _keyName: Group.Role
+    _aliases: []
+    _displayName: "\uADF8\uB8F9 \uC804\uD22C \uC5ED\uD560"
+    _description: 
+    _valueType: 3
+    _scope: 3
+    _writePolicy: 0
+    _required: 0
+  - _stableId: 001333ccb77d564d1f1adaca6b1b11e9
+    _keyName: Group.Morale
+    _aliases: []
+    _displayName: "\uADF8\uB8F9 \uC0AC\uAE30"
+    _description: 
+    _valueType: 3
+    _scope: 3
+    _writePolicy: 0
+    _required: 0
   - _stableId: 097e3e2ff7abc39975aae5899ce3af2f
     _keyName: AirAttackCount
     _aliases: []

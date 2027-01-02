@@ -13,7 +13,14 @@ MonoBehaviour:
   m_Name: StumpTreant_Motions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
+  groundRetreat: 0
   walkStride:
     speed: 0.6875
     stance: {x: 0, y: 0}
@@ -48,6 +55,8 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
+  leftToePath: 
+  rightToePath: 
   maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: dbb1cdd03988a3943bceac2ec0a902b3, type: 2}
@@ -56,6 +65,12 @@ MonoBehaviour:
     - Key:
         value: StumpTreant.Basic.01
       Value: {fileID: 11400000, guid: 006532a2369fdb446a0a0df675d9ad71, type: 2}
+    - Key:
+        value: StumpTreant.Overhead.02
+      Value: {fileID: 11400000, guid: cfae40005b44d2b44bd7c035037b80e8, type: 2}
+    - Key:
+        value: StumpTreant.Flurry.03
+      Value: {fileID: 11400000, guid: bd9121d0cf536114987455967d0dda14, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

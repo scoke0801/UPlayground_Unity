@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: SpiderQueen_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
   groundRetreat: 0
   walkStride:
@@ -74,6 +80,12 @@ MonoBehaviour:
     - Key:
         value: Spider.Queen.Skill.2.06
       Value: {fileID: 11400000, guid: 67d468390c036d24d9e80f36442d6545, type: 2}
+    - Key:
+        value: Spider.Queen.Leap.07
+      Value: {fileID: 11400000, guid: 24f944bb5643a5d4f82de1be245f062d, type: 2}
+    - Key:
+        value: Spider.Queen.ClawStorm.08
+      Value: {fileID: 11400000, guid: 95be5cb27dcbe234bb5622f9c051e20a, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

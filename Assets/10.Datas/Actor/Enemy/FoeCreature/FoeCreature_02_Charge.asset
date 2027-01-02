@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: FoeCreature_02_Charge
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: FoeCreature_02_Charge
+    sections:
+    - id: section_9b3fe35508174e27a38bef37d10ec4f9
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 63d9470eed3b4f8aab265eaa9c99b5fc
+      motionName: FoeCreature_02_Charge_1
+      motionClip: {fileID: 7400000, guid: 73d46114397df2342bccbac2de05a72c, type: 2}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.6
+      playbackSpeed: 0.8
+      events: []
+    - id: 743b396fab6745dfb6fb9c9947733770
+      motionName: FoeCreature_02_Charge_2
+      motionClip: {fileID: 7400000, guid: 73d46114397df2342bccbac2de05a72c, type: 2}
+      markers: []
+      clipStartTime: 0.6
+      clipEndTime: 2.07
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807380988
+    - rid: 958012201807380989
+    - rid: 958012201807380990
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807380988
+      type: {class: LinearRushAimEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.15
+        endTime: 0.75
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        hitPhaseIndex: 0
+        lockLeadTime: 0.12
+        path:
+          maxDistance: 4.6
+          minDistance: 1.6
+          overshootDistance: 0
+          width: 1
+          alternateAngles: []
+          obstacleLayers:
+            serializedVersion: 2
+            m_Bits: 9
+          probeClearance: 0.6
+          maxDropHeight: 1.5
+          telegraphFXKey: 
+          telegraphBaseWidth: 2
+          telegraphBaseLength: 12
+    - rid: 958012201807380989
+      type: {class: LinearRushMoveEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.75
+        endTime: 1.06
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        hitPhaseIndex: 0
+    - rid: 958012201807380990
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.08
+        endTime: 1.25
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 0
+        hitboxGroupId: BodyStrike
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

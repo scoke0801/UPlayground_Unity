@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: BehaviorData_PlantRoot
   m_EditorClassIdentifier: 
   behaviorTree: {fileID: 11400000, guid: abacb288a5385774191cb7b4267b2e04, type: 2}
+  engagementMotion: {fileID: 0}
+  combatIdleMotion: {fileID: 0}
   aiRole: 0
-  intentWeights: {fileID: 11400000, guid: 6b6cdbaab99927440995d026c898dd89, type: 2}
-  combatStrategy: {fileID: 0}
+  carriesShield: 0
+  intentWeights: {fileID: 11400000, guid: 98fed89064e8b0a468de559d075f0916, type: 2}
+  combatStrategy: {fileID: 11400000, guid: 030fa9e01335a124790bec0c6b3a240c, type: 2}
   combatMovement:
     territoryRadius: 18
     boundaryMargin: 3
@@ -34,7 +37,7 @@ MonoBehaviour:
     movementObstacleMask:
       serializedVersion: 2
       m_Bits: 4294967295
-  rearAngle: 120
+  rearAngle: 270
   guardBrokenMemoryDuration: 2
   playerLowHealthThreshold: 0.3
   optimalCombatDistance: 2.5

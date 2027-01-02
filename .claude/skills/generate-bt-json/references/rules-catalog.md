@@ -123,6 +123,16 @@
 | `ExecuteAttack` | Ground | `attackCategory?`(None=아무거나), `abilityRole?` | 공격 실행. ⚠ `cooldownId`를 기록하지 않는다 |
 | `IssueAbilityTrigger` | Ground | `attackCategory`(None 불가), `abilityRole?` | 태그 트리거 경로로 Ability 발동 요청 |
 | `Wait` | Common | `duration`(초) | 대기 |
+| `DelayNextWindup` | Ground | `duration`(초) | 바로 다음 공격의 준비 자세를 그만큼 더 유지한다. 1초 안에 공격하지 않으면 사라진다. `do`에서 공격 액션 앞에 둔다. 회피를 남발하는 플레이어에게 늦게 내려치는 공격은 제자리에서 멈춰 서는 `Wait`보다 이 액션을 쓴다 |
+
+### 무리 상태 읽기 (Ground)
+
+`BlackboardCompare`로 읽는다. 값은 `MonsterGroupTacticsSO`(전투 전략의 `groupTactics`)가 정한 무리 전술에서 나온다.
+
+| key | 값 | 의미 |
+|---|---|---|
+| `Group.Role` | `None`·`Attacker`·`Pressure`·`Support` | 지금 맡은 몫. 소속이 없으면 `None`, 원거리는 `Support`. `Pressure`는 공격 순번을 기다리며 둘레를 막는다 |
+| `Group.Morale` | `Steady`·`Shaken`·`Broken`·`Enraged`·`Regroup`·`Alone` | 대장을 잃거나 인원이 크게 줄면 `Shaken`을 거쳐 계열별 반응으로 넘어간다. `Shaken`·`Broken` 동안에는 새 공격 순번을 받지 못하므로 물러서거나 버티는 규칙을 함께 둔다 |
 | `FlyingTransition` | Flying | `state`(FlyingEnemyTransitionStateType) | 비행 상태 전이 |
 | `FlyingPatrolOrIdle` | Flying | — | 비행 순찰/idle |
 | `ResetFlyingCounters` / `ResetFlyingAirCounters` | Flying | — | 비행 카운터 리셋 |

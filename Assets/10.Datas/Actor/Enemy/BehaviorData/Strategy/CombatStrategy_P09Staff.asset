@@ -18,6 +18,13 @@ MonoBehaviour:
   preferredTagScoreBonus: 2
   repeatedAbilityScoreMultiplier: 1
   maxConsecutiveSameAbility: 0
-  minimumCommitmentSeconds: 0.15
+  minimumCommitmentSeconds: 0.7
+  maximumCommitmentSeconds: 2
+  intentSharpness: 1.4
+  reactionDelayMin: 0.22
+  reactionDelayMax: 0.32
+  flankAngle: 0
+  flankRadius: 3
   groupPressureMultiplier: 0.7
   groupBreatherMultiplier: 1
+  groupTactics: {fileID: 11400000, guid: 8a41512a9f166e74a81f00ee84cd9b17, type: 2}

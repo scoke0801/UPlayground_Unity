@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3587254fe454ee6bc7dd12cc6bd100b, type: 3}
+  m_Name: CombatStrategy_FoeCreature
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Enemy.EnemyCombatStrategySO
+  intentWeights: {fileID: 11400000, guid: 10c905ad40be4eb4bbd98dd570ff989c, type: 2}
+  preferredAbilityTags: []
+  blockedAbilityTags: []
+  preferredTagScoreBonus: 2
+  repeatedAbilityScoreMultiplier: 0.45
+  maxConsecutiveSameAbility: 2
+  minimumCommitmentSeconds: 0.7
+  maximumCommitmentSeconds: 2
+  intentSharpness: 1.6
+  reactionDelayMin: 0.26
+  reactionDelayMax: 0.38
+  flankAngle: 45
+  flankRadius: 3.2
+  groupPressureMultiplier: 0.8
+  groupBreatherMultiplier: 1
+  groupTactics: {fileID: 11400000, guid: e9f0574f495071646aff44c3be51493e, type: 2}
+  leadership: 0

@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8546f50c0b6b6f41abb3f54dc0eda7c, type: 3}
   m_Name: BehaviorData_Skeleton_Cinder_Bow
   m_EditorClassIdentifier: 
-  behaviorTree: {fileID: 11400000, guid: 385b53f865ca24345bcfc732215a8c51, type: 2}
+  behaviorTree: {fileID: 11400000, guid: 5abb74a0430b54b4ea5e054cc0086be0, type: 2}
   engagementMotion: {fileID: 0}
   combatIdleMotion: {fileID: 0}
   aiRole: 2
-  intentWeights: {fileID: 11400000, guid: 6b6cdbaab99927440995d026c898dd89, type: 2}
-  combatStrategy: {fileID: 0}
+  carriesShield: 0
+  intentWeights: {fileID: 11400000, guid: 2bd61d3a2aac98345b300b61a43ba06e, type: 2}
+  combatStrategy: {fileID: 11400000, guid: d863f97aa188be642ab78a2039d2360d, type: 2}
   combatMovement:
     territoryRadius: 18
     boundaryMargin: 3
@@ -36,7 +37,7 @@ MonoBehaviour:
     movementObstacleMask:
       serializedVersion: 2
       m_Bits: 4294967295
-  rearAngle: 120
+  rearAngle: 270
   guardBrokenMemoryDuration: 2
   playerLowHealthThreshold: 0.3
   optimalCombatDistance: 8
@@ -47,8 +48,9 @@ MonoBehaviour:
   continueAttackChance: 0.3
   guardChance: 0.25
   retreatChance: 0.2
+  stationary: 0
   chaseSpeedMultiplier: 1.2360001
-  circleDuration: 2.5
+  circleDuration: 1.6
   guardDuration: 1.5
   retreatDistance: 8
   actionDelayMin: 0.5
@@ -59,7 +61,7 @@ MonoBehaviour:
   comboPressureDelayMax: 0.38
   levelTendency: {fileID: 0}
   breatherDurationOverride: -1
-  faceTargetWhileIdle: 0
+  faceTargetWhileIdle: 1
   idleFaceTargetSharpness: 6
   enablePatrol: 1
   patrolRadius: 5

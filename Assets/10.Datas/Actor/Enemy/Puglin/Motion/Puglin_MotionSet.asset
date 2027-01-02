@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Puglin_MotionSet
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 1
+  groundRetreat: 0
+  walkStride:
+    speed: 1.34
+    stance: {x: 0.03125, y: 0.44791666}
+    leftStance: {x: 0.53125, y: 0.44791666}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 2.715
+    stance: {x: 0.0625, y: 0.26041666}
+    leftStance: {x: 0.5625, y: 0.26041666}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: aab6d590e36859c2b63e0f7a7f44132f, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 4eeb574378a85591846fa75c996a40f0, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 374377752f9059fc9bad138cb0754ff6, type: 2}
+    stride:
+      speed: 4.08
+      stance: {x: 0.0625, y: 0.23958333}
+      leftStance: {x: 0.5625, y: 0.23958333}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 4.08
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.63
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Puglin.Attack.1.01
+      Value: {fileID: 11400000, guid: 2428740eac56539408c6593c8173555a, type: 2}
+    - Key:
+        value: Puglin.Attack.2.02
+      Value: {fileID: 11400000, guid: 235e8f05e9bc9d34abb2ea3d4b7a936e, type: 2}
+    - Key:
+        value: Puglin.Whirl.03
+      Value: {fileID: 11400000, guid: 78d8e77c27525a74ca5aa8981d530678, type: 2}
+    - Key:
+        value: Puglin.Frenzy.04
+      Value: {fileID: 11400000, guid: 766f4044c814ca4419444877c26baa1b, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 80a043a47d14b67438b769d7658af504, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 86bb81f9b2db5f97aa9717436dbd96c1, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 00e3ef3427e855daa7a09e1149edbb42, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 274be3acfe3b5c349c8367f5c3b3ee0a, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: aa088634328e46f448a08ad87feac6c2, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: 220f92db9c172284c90d1cd9f78b8e2f, type: 2}

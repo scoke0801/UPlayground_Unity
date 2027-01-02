@@ -19,6 +19,7 @@ namespace UPlayGround.State
         private bool _isRevealing;
         private bool _isDisguised = true;
         private CombatTurn _turn;
+        private bool _turnsWithoutSteps;
 
         public override bool BlocksBehaviorTree => _isRevealing
             || (_isDisguised && _context?.BehaviorData?.engagementMotion != null
@@ -68,12 +69,19 @@ namespace UPlayGround.State
                 bool turning = _turn.Active;
                 if (!_turn.Update(gameActor.Animator, gameActor.transform, facing, 0.15f) && turning)
                     PlayIdle();
+                // 뿌리내린 적은 디딜 걸음 모션이 없어 몸만 돌린다.
+                facing.y = 0f;
+                _turnsWithoutSteps = !_turn.Active
+                    && Vector3.Angle(gameActor.transform.forward, facing) > CombatTurn.ForwardCone;
             }
             else if (_turn.Active)
             {
                 _turn = default;
+                _turnsWithoutSteps = false;
                 PlayIdle();
             }
+            else
+                _turnsWithoutSteps = false;
             var reveal = _context?.BehaviorData?.engagementMotion;
             if (reveal == null || _detection == null || !_context.isActiveAndEnabled)
                 return;
@@ -124,7 +132,7 @@ namespace UPlayGround.State
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             // 정지형 액터는 이동하지 않는 대신 대기 중에도 타겟을 향해 몸을 돌린다.
-            if (_turn.Active && TryGetFacing(out Vector3 dir))
+            if ((_turn.Active || _turnsWithoutSteps) && TryGetFacing(out Vector3 dir))
             {
                 dir.y = 0f;
 

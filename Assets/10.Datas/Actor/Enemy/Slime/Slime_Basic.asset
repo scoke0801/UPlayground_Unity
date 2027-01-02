@@ -39,8 +39,16 @@ MonoBehaviour:
       motionName: Slime_Basic
       motionClip: {fileID: 26894083486873730, guid: 5b71f5fc67e37194c90e354c3f49b010, type: 3}
       markers: []
-      clipStartTime: -1
-      clipEndTime: -1
+      clipStartTime: 0
+      clipEndTime: 0.2
+      playbackSpeed: 0.6
+      events: []
+    - id: 75cfca0f6f7c469db2db4c0776ed2183
+      motionName: Slime_Basic_Strike
+      motionClip: {fileID: 26894083486873730, guid: 5b71f5fc67e37194c90e354c3f49b010, type: 3}
+      markers: []
+      clipStartTime: 0.2
+      clipEndTime: 0.8000001
       playbackSpeed: 1
       events: []
     internalBlendDuration: 0.1
@@ -54,8 +62,8 @@ MonoBehaviour:
     - rid: 8804563797384888469
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 0.34
-        endTime: 0.4
+        startTime: 0.47333333
+        endTime: 0.5333333
         timeLink:
           enabled: 0
           mode: 0

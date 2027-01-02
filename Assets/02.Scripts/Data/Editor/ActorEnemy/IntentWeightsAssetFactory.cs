@@ -12,7 +12,7 @@ namespace UPlayGround.Data.Enemy.EditorTools
     /// EnemyCombatDecisionEvaluator 레거시 매직 넘버와 동일한 결과를 내는 IW_Default_Melee를 기준으로,
     /// 성격이 다른 3개 프로파일을 함께 만든다.
     /// </summary>
-    public static class IntentWeightsAssetFactory
+    public static partial class IntentWeightsAssetFactory
     {
         private const string AssetFolder = "Assets/10.Datas/AI/IntentWeights";
 

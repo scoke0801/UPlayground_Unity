@@ -278,6 +278,8 @@ namespace UPlayGround.Components
         public Vector3? TrialCenter { get; set; }
         internal BossPatternRun ActivePattern { get; private set; }
         private BossFieldView _fieldView;
+        private BossFieldView _interceptView;
+        private BossPatternRun _intercept;
         private readonly HashSet<BossPatternSO> _spentPatterns = new();
 
         internal BossPatternRun StartPattern(BossPatternMotion motion, BossPatternSO pattern)
@@ -288,15 +290,22 @@ namespace UPlayGround.Components
             return ActivePattern;
         }
 
-        internal void EndPattern()
+        internal void EndPattern(bool allowField=true)
         {
-            ActivePattern?.Stop();
+            if(allowField && ActivePattern?.CanContinueIntercept==true && _intercept==null)
+            {
+                _intercept=ActivePattern;
+                _interceptView??=new BossFieldView(transform);
+                _intercept.DetachIntercept(_interceptView);
+            }
+            else ActivePattern?.Stop();
             ActivePattern = null;
         }
 
         private void OnDestroy()
         {
             _fieldView?.Dispose();
+            _interceptView?.Dispose();
             _returnBlade?.Dispose();
             _trail?.Dispose();
         }
@@ -680,6 +689,11 @@ namespace UPlayGround.Components
 
         private void LateUpdate()
         {
+            if(_intercept!=null && !_intercept.TickIntercept())
+            {
+                _intercept?.Stop();
+                _intercept=null;
+            }
             UpdateBlade();
             if(_swordCount>0 && ActivePattern==null && _fieldView!=null)
             {
@@ -900,7 +914,7 @@ namespace UPlayGround.Components
                 {
                     float hp = _ownerActor.GetHealthPercent();
                     if (_spentPatterns.Contains(pattern) || !CanCastTrial(pattern,hp,distanceToTarget)) continue;
-                    if(pattern.rule==CounterRule.Intercept && _ownerActor.ActorTime<_interceptionReady) continue;
+                    if(pattern.rule==CounterRule.Intercept && (_intercept!=null || _ownerActor.ActorTime<_interceptionReady)) continue;
                     if(pattern.rule==CounterRule.Recall && _swordCount<pattern.fields.Length) continue;
                 }
                 EnemyAbilityRejectReason rejectReason =
@@ -1178,8 +1192,18 @@ namespace UPlayGround.Components
 
         public float GetMaxAttackRange() => ResolveMaxAttackRange();
 
-        public float GetMaxMeleeAttackRange() =>
-            ResolveMaxAttackRange(AttackType.Melee, groundOnly: true);
+        /// <summary>대형에 서서 쓸 수 있는 근접 공격의 최대 사거리. 달려드는 공격뿐이면 그 사거리를 돌려준다.</summary>
+        public float GetMaxMeleeAttackRange()
+        {
+            float standing = _aiContext == null
+                ? 0f
+                : EnemyAttackRangePolicy.ResolveStandingMeleeRange(
+                    _abilitySet,
+                    Mathf.Max(_aiContext.ChaseStopDistance, _aiContext.MinCombatDistance),
+                    CurrentLevel,
+                    _aiContext.PersonalSpaceDistance);
+            return standing > 0f ? standing : ResolveMaxAttackRange(AttackType.Melee, groundOnly: true);
+        }
 
         public float GetPreferredMeleeApproachDistance(
             AbilityAttackCategory attackCategory = AbilityAttackCategory.None,
@@ -1499,11 +1523,19 @@ namespace UPlayGround.Components
                     triggerEvent))
                 return false;
 
+            // 지정 대련도 검을 실제로 소비한다. 자유 대련에서는 전투로 모은 수량만 쓴다.
+            if ((ability==FirstAttack || ability==TrainingAbility) && attackInfo.pattern is { need: > 0 } stock &&
+                stock.IsDuel && _swordCount<stock.need)
+                ChargeSwords(stock.need-_swordCount,stock.capacity);
             if (ability == FirstAttack) FirstAttack = null;
             if (attackInfo.pattern && attackInfo.pattern.once) _spentPatterns.Add(attackInfo.pattern);
             if (attackInfo.pattern && attackInfo.pattern.rule==CounterRule.Intercept)
                 _interceptionReady=_ownerActor.ActorTime+ability.cooldown.durationSeconds;
-            if (attackInfo.pattern) _previousTrial=attackInfo.pattern;
+            if (attackInfo.pattern)
+            {
+                _previousTrial=attackInfo.pattern;
+                if(_previousTrial.pressureHits>0) _frontHits=0;
+            }
             _currentAbility       = ability;
             _currentSkill         = attackInfo;
             _currentHitPhaseIndex = 0;
@@ -1764,13 +1796,17 @@ namespace UPlayGround.Components
 
         private void OnDisable()
         {
-            EndPattern();
+            EndPattern(false);
+            _intercept?.Stop();
+            _intercept=null;
             TrialCenter = null;
             FirstAttack = null;
             _spentPatterns.Clear();
             ClearBlade();
             _fieldView?.Clear();
             _swordCount=_missed=_heat=0;
+            _frontHits=0;
+            _pressureFrame=-1;
             _previousTrial=null;
             _charged=false;
             _interceptionReady=0;

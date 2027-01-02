@@ -28,6 +28,7 @@ namespace UPlayGround.State
         private float _chargeSpeed;
         private float _chargeTimer;
         private bool _hasReachedTarget;
+        private float _reachDistance;
 
         // 돌진 중 진행 방향 고정 (시작 시 스냅)
         private Vector3 _chargeDirection;
@@ -38,7 +39,7 @@ namespace UPlayGround.State
 
         private const float CHARGE_SPEED_RATIO  = 2.2f;   // MaxRunSpeed 대비 배율
         private const float MAX_CHARGE_DURATION = 1.2f;   // 최대 돌진 시간
-        private const float REACH_DISTANCE      = 1.8f;   // 타겟 도달로 판단할 거리
+        private const float REACH_DISTANCE      = 1.8f;   // 타겟 도달로 판단할 최대 거리
 
         public EnemyChargeState(
             ActorMovementController controller,
@@ -62,6 +63,10 @@ namespace UPlayGround.State
             _chargeTimer      = 0f;
             _hasReachedTarget = false;
             _chargeSpeed      = controller.MaxRunMoveSpeed * CHARGE_SPEED_RATIO;
+            // 팔이 짧은 적은 자기 교전 거리까지 더 파고들어야 도착 공격이 닿는다.
+            _reachDistance    = _context.OptimalCombatDistance > 0f
+                ? Mathf.Min(REACH_DISTANCE, _context.OptimalCombatDistance)
+                : REACH_DISTANCE;
 
             // 돌진 방향은 진입 시점에 고정 (중간에 꺾이지 않아야 위협적)
             _startPosition = motor.TransientPosition;
@@ -103,12 +108,13 @@ namespace UPlayGround.State
             float distance = _detection.HasTarget ? _detection.DistanceToTarget : float.MaxValue;
 
             // 타겟 도달 → 즉시 공격
-            if (distance <= REACH_DISTANCE && !_hasReachedTarget)
+            if (distance <= _reachDistance && !_hasReachedTarget)
             {
                 _hasReachedTarget = true;
-                // 캐릭터별 Ability 최소/최대 거리는 고정 REACH_DISTANCE와 다를 수 있다.
+                // 캐릭터별 Ability 최소/최대 거리는 도달 거리와 다를 수 있다.
                 // 실제 실행 가능한 공격이 없으면 빈 Attack 상태로 진입하지 않고 추격을 이어간다.
-                if (_combat != null && _combat.HasAvailableSkillAtDistance(distance))
+                // 무리가 함께 몰려와도 공격 순번은 지킨다.
+                if (_combat != null && _combat.HasAvailableSkillAtDistance(distance) && _context.TryRequestAttackSlot())
                 {
                     controller.TransitionToState(
                         new EnemyAttackState(controller, _combat, _context, _detection));

@@ -1,0 +1,175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: LavaBrute_03_Leap
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: LavaBrute_03_Leap
+    sections:
+    - id: section_44203800e142489bbe3b98250ee4babe
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 47b2bc6ab558493ea0680ba52cde89c1
+      motionName: LavaBrute_03_Leap_1
+      motionClip: {fileID: 7400022, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.22
+      playbackSpeed: 0.32
+      events: []
+    - id: a85fbf340acb465e9130a0f2419b5a0a
+      motionName: LavaBrute_03_Leap_2
+      motionClip: {fileID: 7400022, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0.22
+      clipEndTime: 0.5
+      playbackSpeed: 0.8
+      events: []
+    - id: 95dd0810085a43bfad505b09819629fd
+      motionName: LavaBrute_03_Leap_3
+      motionClip: {fileID: 7400024, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.25
+      playbackSpeed: 1
+      events: []
+    - id: 7b348335cc974a49ba2bbc98e55d1795
+      motionName: LavaBrute_03_Leap_4
+      motionClip: {fileID: 7400026, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.4
+      playbackSpeed: 0.9
+      events: []
+    - id: 8a069f7edb9b44d8a6118c773071f712
+      motionName: LavaBrute_03_Leap_5
+      motionClip: {fileID: 7400026, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0.4
+      clipEndTime: 0.5
+      playbackSpeed: 0.15
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807380997
+    - rid: 958012201807380998
+    - rid: 958012201807380999
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807380997
+      type: {class: LinearRushAimEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.2
+        endTime: 0.85
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        hitPhaseIndex: 0
+        lockLeadTime: 0.12
+        path:
+          maxDistance: 8
+          minDistance: 2.6
+          overshootDistance: 0
+          width: 1
+          alternateAngles: []
+          obstacleLayers:
+            serializedVersion: 2
+            m_Bits: 9
+          probeClearance: 0.6
+          maxDropHeight: 1.5
+          telegraphFXKey: 
+          telegraphBaseWidth: 2
+          telegraphBaseLength: 12
+    - rid: 958012201807380998
+      type: {class: LinearRushMoveEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.85
+        endTime: 1.62
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        hitPhaseIndex: 0
+    - rid: 958012201807380999
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.621
+        endTime: 1.721
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0.8, z: 0.6}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 2.8
+          boxSize: {x: 1, y: 1, z: 1}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

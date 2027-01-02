@@ -1,0 +1,493 @@
+{
+    "schemaVersion": 1,
+    "id": "EnemyBehavior_FoeCreature_Hesitator",
+    "displayName": "이형 괴수 — 치켜든 팔의 박자를 바꾸는 사냥꾼",
+    "actorKind": "Ground",
+    "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/FoeCreature/BehaviorData_FoeCreature.asset",
+    "blackboard": {
+        "tickInterval": 0.08,
+        "enablePatrol": true,
+        "optimalCombatDistance": 2.1,
+        "minCombatDistance": 1.0,
+        "personalSpaceDistance": 0.8,
+        "preferredRange": 3.0,
+        "aggression": 0.62,
+        "reactionChance": 0.35,
+        "counterChance": 0.1,
+        "guardChance": 0.0,
+        "dodgeChance": 0.0,
+        "retreatChance": 0.06,
+        "punishRecoveryChance": 0.65,
+        "antiGuardChance": 0.4,
+        "revengeChance": 0.3,
+        "circleWeight": 0.3,
+        "maxComboPressureCount": 2,
+        "minRetreatCooldown": 5.0
+    },
+    "groups": [
+        {
+            "name": "00 Survival And Interrupt",
+            "priority": 1000,
+            "rules": [
+                {
+                    "name": "DefyLightCombo",
+                    "priority": 1100,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "BlockedStateKeep",
+                    "priority": 1000,
+                    "when": [
+                        { "condition": "IsBlockedEnemyState" }
+                    ],
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                },
+                {
+                    "name": "DefyLightComboAfterState",
+                    "priority": 995,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "NoTargetPatrol",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "HasTarget", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "PatrolOrIdle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "05 Kin Morale",
+            "priority": 975,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "ShakenFreeze",
+                    "priority": 985,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Shaken" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle" }
+                    ]
+                },
+                {
+                    "name": "EnragedSwing",
+                    "priority": 965,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Enraged" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "EnragedClose",
+                    "priority": 960,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Enraged" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Face Before Attack",
+            "priority": 958,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 958,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Below Half Health",
+            "priority": 957,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "WoundedDoubleSwing",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "FoeDouble" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher", "cooldownId": "FoeDouble", "cooldownDuration": 8.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "15 Attack Turn",
+            "priority": 955,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "LungeIn",
+                    "priority": 956,
+                    "when": [
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "GapCloser" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "FoeLunge" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "GapCloser", "cooldownId": "FoeLunge", "cooldownDuration": 9.0 }
+                    ]
+                },
+                {
+                    "name": "StrideIntoLungeRange",
+                    "priority": 952,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "5.8" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "FoeLunge" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "TurnSwing",
+                    "priority": 950,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "FoeTurn" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "FoeTurn", "cooldownDuration": 3.4 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "20 Punish Windows",
+            "priority": 920,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "SwingStagger",
+                    "priority": 920,
+                    "when": [
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "QuickSwipeRecovery",
+                    "priority": 915,
+                    "when": [
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic", "abilityRole": "Opener" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "abilityRole": "Opener" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "25 Kin Role",
+            "priority": 905,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PressureCloseIn",
+                    "priority": 905,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "DistanceGreater", "value": "4" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "PressureWatch",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "FoeWatch" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.7, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "FoeWatch", "cooldownDuration": 2.0 },
+                        { "weight": 0.3, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "FoeWatch", "cooldownDuration": 2.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "30 Player Read Reactions",
+            "priority": 895,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "HeldSwingAgainstDodge",
+                    "priority": 896,
+                    "when": [
+                        { "condition": "IsPlayerDodgingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Punish" },
+                        { "condition": "CooldownReady", "value": "FoeAntiDodge" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Punish", "cooldownId": "FoeAntiDodge", "cooldownDuration": 4.5 }
+                    ]
+                },
+                {
+                    "name": "HeldSwingAgainstGuard",
+                    "priority": 894,
+                    "when": [
+                        { "condition": "IsPlayerGuardingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Punish" },
+                        { "condition": "CooldownReady", "value": "FoeAntiGuard" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Punish", "cooldownId": "FoeAntiGuard", "cooldownDuration": 5.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "40 Execute Selected Intent",
+            "priority": 880,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "IntentPunish",
+                    "priority": 880,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Punish" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "IntentAttack",
+                    "priority": 875,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
+                    ]
+                },
+                {
+                    "name": "IntentAttackApproach",
+                    "priority": 872,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentCounter",
+                    "priority": 870,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Counter" },
+                        { "condition": "IsPlayerAttacking" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "FoeIntentCounter" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "FoeIntentCounter", "cooldownDuration": 3.0 }
+                    ]
+                },
+                {
+                    "name": "IntentPressure",
+                    "priority": 865,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "FoeIntentPressure" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.5, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "FoeIntentPressure", "cooldownDuration": 1.8 },
+                        { "weight": 0.5, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "FoeIntentPressure", "cooldownDuration": 1.8 }
+                    ]
+                },
+                {
+                    "name": "IntentKeepDistance",
+                    "priority": 860,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "KeepDistance" },
+                        { "condition": "CooldownReady", "value": "FoeIntentKeep" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "FoeIntentKeep", "cooldownDuration": 2.4 }
+                    ]
+                },
+                {
+                    "name": "IntentDefend",
+                    "priority": 855,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Defend" },
+                        { "condition": "CooldownReady", "value": "FoeIntentDefend" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "FoeIntentDefend", "cooldownDuration": 3.0 }
+                    ]
+                },
+                {
+                    "name": "IntentRetreat",
+                    "priority": 850,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Retreat" },
+                        { "condition": "CooldownReady", "value": "FoeIntentRetreat" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "FoeIntentRetreat", "cooldownDuration": 6.0 }
+                    ]
+                },
+                {
+                    "name": "IntentChase",
+                    "priority": 845,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Chase" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentRecover",
+                    "priority": 840,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Recover" },
+                        { "condition": "CooldownReady", "value": "FoeIntentRecover" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "FoeIntentRecover", "cooldownDuration": 3.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "50 Default Combat Rhythm",
+            "priority": 820,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "RhythmSwing",
+                    "priority": 820,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "RhythmApproach",
+                    "priority": 815,
+                    "when": [
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "RhythmSway",
+                    "priority": 810,
+                    "when": [
+                        { "condition": "CooldownReady", "value": "FoeSway" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "FoeSway", "cooldownDuration": 2.0 },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Recover", "style": "Idle", "cooldownId": "FoeSway", "cooldownDuration": 1.4 }
+                    ]
+                },
+                {
+                    "name": "RhythmIdle",
+                    "priority": 800,
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                }
+            ]
+        }
+    ]
+}

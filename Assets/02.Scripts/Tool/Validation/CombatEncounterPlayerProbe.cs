@@ -128,7 +128,7 @@ namespace UPlayGround.CombatValidation
             if (elite != null)
             {
                 elite.BreakGauge?.ForceExpose();
-                elite.OnTakeSpecialBreakAttack(_player, 0f, 1f, 1f);
+                elite.OnTakeSpecialBreakAttack(_player, 1f);
             }
             yield return new WaitForSecondsRealtime(.15f);
             Check("elite-shockwave", inside != null && inside.ActorController.CurrentState.StateId == ActorStateId.Knockdown,

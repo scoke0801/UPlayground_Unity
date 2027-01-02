@@ -710,3 +710,6 @@ MonoBehaviour:
     - Key:
         _tagName: Motion.Reaction.Guard.Walk.B.R45
       Value: {fileID: 11400000, guid: 76dbe708a40a3d0478f818cdd7184fba, type: 2}
+    - Key:
+        _tagName: Motion.Action.BreakAttack
+      Value: {fileID: 11400000, guid: 59477cbc9a07e0a448d4c1f743c93c6a, type: 2}

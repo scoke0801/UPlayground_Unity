@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: LavaBrute_04_Rage
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: LavaBrute_04_Rage
+    sections:
+    - id: section_354fe92030be43ac8ed43148dd1f60a6
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 25ff27ec233a4a18891380c53690a5b6
+      motionName: LavaBrute_04_Rage_1
+      motionClip: {fileID: 7400020, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.95
+      playbackSpeed: 0.9
+      events: []
+    - id: 149b9b2dbbaf4f338774cd6d06c2ae69
+      motionName: LavaBrute_04_Rage_2
+      motionClip: {fileID: 7400020, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0.95
+      clipEndTime: 1.19
+      playbackSpeed: 1
+      events: []
+    - id: f5535601d02b47109dcceddd30ee9cdb
+      motionName: LavaBrute_04_Rage_3
+      motionClip: {fileID: 7400020, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0.3
+      clipEndTime: 1.19
+      playbackSpeed: 0.95
+      events: []
+    - id: 72e6cc1b6a91440b9ff39be427bf6b45
+      motionName: LavaBrute_04_Rage_4
+      motionClip: {fileID: 7400026, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0.4
+      clipEndTime: 0.5
+      playbackSpeed: 0.15
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807381000
+    - rid: 958012201807381001
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807381000
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.206
+        endTime: 1.286
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0.8, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 4.2
+          boxSize: {x: 1, y: 1, z: 1}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 958012201807381001
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2.138
+        endTime: 2.222
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 1
+        collisionSource: 1
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0.8, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 4.2
+          boxSize: {x: 1, y: 1, z: 1}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

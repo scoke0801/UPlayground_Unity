@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "id": "EnemyBehavior_ChildPlant_Swarm",
-    "displayName": "새끼 식물 무리 돌격형",
+    "displayName": "새끼 식물 — 에워싸다 번갈아 뛰어드는 떼",
     "actorKind": "Ground",
     "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_ChildPlant.asset",
     "blackboard": {
@@ -10,19 +10,19 @@
         "optimalCombatDistance": 1.6,
         "minCombatDistance": 0.8,
         "personalSpaceDistance": 0.6,
-        "preferredRange": 1.6,
-        "aggression": 0.85,
-        "reactionChance": 0.15,
-        "counterChance": 0.0,
+        "preferredRange": 2.0,
+        "aggression": 0.75,
+        "reactionChance": 0.25,
+        "counterChance": 0.1,
         "guardChance": 0.0,
         "dodgeChance": 0.0,
-        "retreatChance": 0.1,
+        "retreatChance": 0.08,
         "punishRecoveryChance": 0.5,
-        "antiGuardChance": 0.2,
-        "revengeChance": 0.1,
-        "circleWeight": 0.2,
+        "antiGuardChance": 0.4,
+        "revengeChance": 0.3,
+        "circleWeight": 0.35,
         "maxComboPressureCount": 2,
-        "minRetreatCooldown": 3.0
+        "minRetreatCooldown": 4.0
     },
     "groups": [
         {
@@ -45,14 +45,10 @@
                     "name": "BlockedStateKeep",
                     "priority": 1000,
                     "when": [
-                        {
-                            "condition": "IsBlockedEnemyState"
-                        }
+                        { "condition": "IsBlockedEnemyState" }
                     ],
                     "do": [
-                        {
-                            "action": "KeepCurrentState"
-                        }
+                        { "action": "KeepCurrentState" }
                     ]
                 },
                 {
@@ -71,84 +67,219 @@
                     "name": "NoTargetPatrol",
                     "priority": 900,
                     "when": [
-                        {
-                            "condition": "HasTarget",
-                            "invert": true
-                        }
+                        { "condition": "HasTarget", "invert": true }
                     ],
                     "do": [
-                        {
-                            "action": "PatrolOrIdle"
-                        }
+                        { "action": "PatrolOrIdle" }
                     ]
                 }
             ]
         },
         {
-            "name": "10 Emergency Reactions",
-            "priority": 960,
+            "name": "05 Sprout Morale",
+            "priority": 975,
             "when": [
-                {
-                    "condition": "HasTarget"
-                }
+                { "condition": "HasTarget" }
             ],
             "rules": [
                 {
-                    "name": "PoiseBreakScatter",
-                    "priority": 960,
+                    "name": "ShakenScatter",
+                    "priority": 985,
                     "when": [
-                        {
-                            "condition": "IsPoiseBroken"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "ChildPlantScatter"
-                        }
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Shaken" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Retreat",
-                            "cooldownId": "ChildPlantScatter",
-                            "cooldownDuration": 2.5
-                        }
+                        { "action": "RequestAction", "intent": "Retreat" }
+                    ]
+                },
+                {
+                    "name": "BrokenRun",
+                    "priority": 980,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Broken" },
+                        { "condition": "DistanceLessOrEqual", "value": "7" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat" }
+                    ]
+                },
+                {
+                    "name": "BrokenWatch",
+                    "priority": 975,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Broken" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Face Before Attack",
+            "priority": 958,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 958,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Below Half Health",
+            "priority": 957,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "WitheredDoubleBite",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "ChildPlantDouble" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher", "cooldownId": "ChildPlantDouble", "cooldownDuration": 8.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "15 Attack Turn",
+            "priority": 955,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "HopBite",
+                    "priority": 956,
+                    "when": [
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "GapCloser" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "ChildPlantHop" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "GapCloser", "cooldownId": "ChildPlantHop", "cooldownDuration": 7.0 }
+                    ]
+                },
+                {
+                    "name": "TurnBite",
+                    "priority": 950,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "ChildPlantTurn" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "ChildPlantTurn", "cooldownDuration": 2.8 }
                     ]
                 }
             ]
         },
         {
             "name": "20 Punish Windows",
-            "priority": 935,
+            "priority": 920,
             "when": [
-                {
-                    "condition": "HasTarget"
-                }
+                { "condition": "HasTarget" }
             ],
             "rules": [
                 {
-                    "name": "SwarmOnRecovery",
-                    "priority": 935,
+                    "name": "SwarmStagger",
+                    "priority": 920,
                     "when": [
-                        {
-                            "condition": "IsPlayerRecovering"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Basic"
-                        }
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Basic"
-                        }
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "SwarmRecovery",
+                    "priority": 915,
+                    "when": [
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "25 Swarm Role",
+            "priority": 905,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PressureCloseIn",
+                    "priority": 905,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "DistanceGreater", "value": "3.4" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "PressureSurround",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "ChildPlantRing" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.7, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "ChildPlantRing", "cooldownDuration": 1.6 },
+                        { "weight": 0.3, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "ChildPlantRing", "cooldownDuration": 1.6 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "30 Player Read Reactions",
+            "priority": 895,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "SkitterAfterBite",
+                    "priority": 896,
+                    "when": [
+                        { "condition": "ConsecutiveAttackCountGreaterOrEqual", "value": "2" },
+                        { "condition": "CooldownReady", "value": "ChildPlantSkitter" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.5, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "ChildPlantSkitter", "cooldownDuration": 3.0 },
+                        { "weight": 0.5, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "ChildPlantSkitter", "cooldownDuration": 3.0 }
                     ]
                 }
             ]
@@ -157,244 +288,124 @@
             "name": "40 Execute Selected Intent",
             "priority": 880,
             "when": [
-                {
-                    "condition": "HasTarget"
-                }
+                { "condition": "HasTarget" }
             ],
             "rules": [
                 {
                     "name": "IntentPunish",
                     "priority": 880,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Punish"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Basic"
-                        }
+                        { "condition": "SelectedIntent", "value": "Punish" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Basic"
-                        }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
                     "name": "IntentAttack",
                     "priority": 875,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Attack"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Basic"
-                        }
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Basic"
-                        }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
                     "name": "IntentAttackApproach",
                     "priority": 872,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Attack"
-                        },
-                        {
-                            "condition": "DistanceGreater",
-                            "value": "optimalCombatDistance"
-                        }
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "HasAttackInRange", "invert": true }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Chase"
-                        }
+                        { "action": "RequestAction", "intent": "Chase" }
                     ]
                 },
                 {
-                    "name": "IntentCounterBite",
+                    "name": "IntentCounter",
                     "priority": 870,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Counter"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Basic"
-                        }
+                        { "condition": "SelectedIntent", "value": "Counter" },
+                        { "condition": "IsPlayerAttacking" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "ChildPlantIntentCounter" }
                     ],
                     "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Basic"
-                        }
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "ChildPlantIntentCounter", "cooldownDuration": 3.0 }
                     ]
                 },
                 {
-                    "name": "IntentPressureSurround",
+                    "name": "IntentPressure",
                     "priority": 865,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Pressure"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "ChildPlantPressure"
-                        }
+                        { "condition": "SelectedIntent", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "ChildPlantIntentPressure" }
                     ],
-                    "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Pressure",
-                            "style": "Flank",
-                            "cooldownId": "ChildPlantPressure",
-                            "cooldownDuration": 1.4
-                        }
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.5, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "ChildPlantIntentPressure", "cooldownDuration": 1.8 },
+                        { "weight": 0.5, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "ChildPlantIntentPressure", "cooldownDuration": 1.8 }
                     ]
                 },
                 {
                     "name": "IntentKeepDistance",
                     "priority": 860,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "KeepDistance"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "ChildPlantKeepDistance"
-                        }
+                        { "condition": "SelectedIntent", "value": "KeepDistance" },
+                        { "condition": "CooldownReady", "value": "ChildPlantIntentKeep" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "KeepDistance",
-                            "style": "Circle",
-                            "cooldownId": "ChildPlantKeepDistance",
-                            "cooldownDuration": 1.4
-                        }
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "ChildPlantIntentKeep", "cooldownDuration": 1.8 }
                     ]
                 },
                 {
-                    "name": "IntentDefendBackOff",
+                    "name": "IntentDefend",
                     "priority": 855,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Defend"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "ChildPlantDefend"
-                        }
+                        { "condition": "SelectedIntent", "value": "Defend" },
+                        { "condition": "CooldownReady", "value": "ChildPlantIntentDefend" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "KeepDistance",
-                            "style": "Circle",
-                            "cooldownId": "ChildPlantDefend",
-                            "cooldownDuration": 1.6
-                        }
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "ChildPlantIntentDefend", "cooldownDuration": 2.4 }
                     ]
                 },
                 {
                     "name": "IntentRetreat",
                     "priority": 850,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Retreat"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "ChildPlantRetreat"
-                        }
+                        { "condition": "SelectedIntent", "value": "Retreat" },
+                        { "condition": "CooldownReady", "value": "ChildPlantIntentRetreat" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Retreat",
-                            "cooldownId": "ChildPlantRetreat",
-                            "cooldownDuration": 3.0
-                        }
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "ChildPlantIntentRetreat", "cooldownDuration": 6.0 }
                     ]
                 },
                 {
                     "name": "IntentChase",
                     "priority": 845,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Chase"
-                        },
-                        {
-                            "condition": "DistanceGreater",
-                            "value": "optimalCombatDistance"
-                        }
+                        { "condition": "SelectedIntent", "value": "Chase" },
+                        { "condition": "HasAttackInRange", "invert": true }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Chase"
-                        }
+                        { "action": "RequestAction", "intent": "Chase" }
                     ]
                 },
                 {
                     "name": "IntentRecover",
                     "priority": 840,
                     "when": [
-                        {
-                            "condition": "SelectedIntent",
-                            "value": "Recover"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "ChildPlantRecover"
-                        }
+                        { "condition": "SelectedIntent", "value": "Recover" },
+                        { "condition": "CooldownReady", "value": "ChildPlantIntentRecover" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "KeepDistance",
-                            "style": "Circle",
-                            "cooldownId": "ChildPlantRecover",
-                            "cooldownDuration": 1.8
-                        }
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "ChildPlantIntentRecover", "cooldownDuration": 3.0 }
                     ]
                 }
             ]
@@ -403,107 +414,45 @@
             "name": "50 Default Combat Rhythm",
             "priority": 820,
             "when": [
-                {
-                    "condition": "HasTarget"
-                }
+                { "condition": "HasTarget" }
             ],
             "rules": [
                 {
-                    "name": "RhythmRush",
+                    "name": "RhythmBite",
                     "priority": 820,
                     "when": [
-                        {
-                            "condition": "DistanceGreater",
-                            "value": "optimalCombatDistance"
-                        }
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "Chase"
-                        }
+                        { "action": "RequestAction", "intent": "Attack" }
                     ]
                 },
                 {
-                    "name": "RhythmBite",
-                    "priority": 816,
-                    "when": [
-                        {
-                            "condition": "DistanceLessOrEqual",
-                            "value": "optimalCombatDistance"
-                        },
-                        {
-                            "condition": "ActionDelayElapsed"
-                        },
-                        {
-                            "condition": "ConsecutiveAttackCountLessThan",
-                            "value": "2"
-                        },
-                        {
-                            "condition": "CanActivateAbility",
-                            "attackCategory": "Basic"
-                        }
-                    ],
-                    "do": [
-                        {
-                            "action": "ExecuteAttack",
-                            "attackCategory": "Basic"
-                        }
-                    ]
-                },
-                {
-                    "name": "YieldAttackSlotSurround",
+                    "name": "RhythmRush",
                     "priority": 815,
                     "when": [
-                        {
-                            "condition": "HasAttackSlot",
-                            "invert": true
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "ChildPlantYield"
-                        }
+                        { "condition": "HasAttackInRange", "invert": true }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "KeepDistance",
-                            "style": "Circle",
-                            "cooldownId": "ChildPlantYield",
-                            "cooldownDuration": 0.7
-                        }
+                        { "action": "RequestAction", "intent": "Chase" }
                     ]
                 },
                 {
                     "name": "RhythmSkitter",
-                    "priority": 812,
+                    "priority": 810,
                     "when": [
-                        {
-                            "condition": "ConsecutiveAttackCountGreaterOrEqual",
-                            "value": "2"
-                        },
-                        {
-                            "condition": "CooldownReady",
-                            "value": "ChildPlantSkitter"
-                        }
+                        { "condition": "CooldownReady", "value": "ChildPlantWander" }
                     ],
                     "do": [
-                        {
-                            "action": "RequestAction",
-                            "intent": "KeepDistance",
-                            "style": "Circle",
-                            "cooldownId": "ChildPlantSkitter",
-                            "cooldownDuration": 1.2
-                        }
+                        { "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "ChildPlantWander", "cooldownDuration": 1.8 }
                     ]
                 },
                 {
                     "name": "RhythmIdle",
                     "priority": 800,
                     "do": [
-                        {
-                            "action": "KeepCurrentState"
-                        }
+                        { "action": "KeepCurrentState" }
                     ]
                 }
             ]

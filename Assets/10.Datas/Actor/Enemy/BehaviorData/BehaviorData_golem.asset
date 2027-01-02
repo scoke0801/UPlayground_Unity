@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: BehaviorData_golem
   m_EditorClassIdentifier: 
   behaviorTree: {fileID: 11400000, guid: 073a9278bca9f654d9ee5c80595a7a6a, type: 2}
+  engagementMotion: {fileID: 0}
+  combatIdleMotion: {fileID: 0}
   aiRole: 0
-  intentWeights: {fileID: 11400000, guid: 6b6cdbaab99927440995d026c898dd89, type: 2}
-  combatStrategy: {fileID: 0}
+  carriesShield: 0
+  intentWeights: {fileID: 11400000, guid: 3b1ed8ce9c4e5f945bc2209d7f03f163, type: 2}
+  combatStrategy: {fileID: 11400000, guid: 2f5a9a6b445361b44b828d256e14cef8, type: 2}
   combatMovement:
     territoryRadius: 18
     boundaryMargin: 3
@@ -34,7 +37,7 @@ MonoBehaviour:
     movementObstacleMask:
       serializedVersion: 2
       m_Bits: 4294967295
-  rearAngle: 120
+  rearAngle: 270
   guardBrokenMemoryDuration: 2
   playerLowHealthThreshold: 0.3
   optimalCombatDistance: 2.6
@@ -45,6 +48,7 @@ MonoBehaviour:
   continueAttackChance: 0.3
   guardChance: 0
   retreatChance: 0.05
+  stationary: 0
   chaseSpeedMultiplier: 1
   circleDuration: 2.5
   guardDuration: 1.5
@@ -57,7 +61,7 @@ MonoBehaviour:
   comboPressureDelayMax: 0.6
   levelTendency: {fileID: 11400000, guid: 31a2aac81009df242838b85879efe821, type: 2}
   breatherDurationOverride: -1
-  faceTargetWhileIdle: 0
+  faceTargetWhileIdle: 1
   idleFaceTargetSharpness: 6
   enablePatrol: 1
   patrolRadius: 5

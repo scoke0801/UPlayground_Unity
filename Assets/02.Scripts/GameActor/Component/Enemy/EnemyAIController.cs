@@ -82,7 +82,8 @@ namespace UPlayGround.Components
         public override bool FaceTargetWhileIdle       => data?.faceTargetWhileIdle       ?? false;
         public override float IdleFaceTargetSharpness  => data?.idleFaceTargetSharpness   ?? 6f;
         public override float GuardDuration   => data?.guardDuration   ?? 1.5f;
-        public override float RetreatDistance => data?.retreatDistance  ?? 3f;
+        public override float RetreatDistance => Mathf.Max(data?.retreatDistance ?? 3f,
+            _groupController != null ? _groupController.GetFleeDistance(_monster) : 0f);
         public override float CircleDuration  => data?.circleDuration  ?? 2.5f;
         public override bool HasGuardMotion   => _hasGuardMotion;
         public MonsterGroupController Group => _groupController;
@@ -104,6 +105,9 @@ namespace UPlayGround.Components
             => _groupController != null && _monster != null
                 ? _groupController.GetIntentBias(_monster, _myAttackType)
                 : GroupIntentBias.Neutral;
+        public override GroupCombatRole GroupRole => _groupController != null ? _groupController.GetRole(_monster) : GroupCombatRole.None;
+        public override GroupMorale GroupMorale => _groupController != null ? _groupController.GetMorale(_monster) : GroupMorale.Steady;
+        public override bool IsActionDelayElapsed => _actionCooldownTimer >= _nextActionDelay;
         public override MonsterGroupMemory CurrentGroupMemory => _groupController != null ? _groupController.Memory : null;
 
         #region Mono & Init
@@ -169,11 +173,10 @@ namespace UPlayGround.Components
                 _maxAttackRange = 2.5f;
             }
 
-            // 공격 타입 캐싱 — 모든 Ability가 Ranged면 원거리, 하나라도 Melee면 근접
-            _myAttackType = (_combat?.HasAttackType(AttackType.Ranged) == true
-                             && !_combat.HasAttackType(AttackType.Melee))
-                ? AttackType.Ranged
-                : AttackType.Melee;
+            _myAttackType = MonsterGroupSlotPolicy.ResolveAttackType(
+                _combat != null && _combat.HasAttackType(AttackType.Ranged),
+                _combat == null || _combat.HasAttackType(AttackType.Melee),
+                data != null ? data.aiRole : EnemyAIRole.Melee);
 
             var actor = GetComponent<GameActor>();
             _hasGuardMotion = actor?.Animator?.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Guard) ?? false;
@@ -303,6 +306,15 @@ namespace UPlayGround.Components
 
         public override void DecidePostAttack(bool attackHit)
         {
+            // 수비 자세나 검 충전에는 명중·헛침 기록을 남기지 않는다.
+            if (_combat != null && _combat.ActivePattern?.IsPreparation == true)
+            {
+                RollNextActionDelay();
+                _behaviorTreeRunner?.Context?.Blackboard?.SetFloat(EnemyBlackboardKeys.NextActionAllowedTime,
+                    Time.time + _nextActionDelay);
+                _movementController.TransitionToState(ActorStateId.Idle);
+                return;
+            }
             if (attackHit) _memory?.NotifyAttackLanded();
             else           _memory?.NotifyAttackMissed();
             if (attackHit) _groupController?.Memory?.NotifyAttackLanded();
@@ -413,7 +425,7 @@ namespace UPlayGround.Components
 
             // 공격 모션이 끝날 때까지 슬롯 소유권을 유지해야 그룹 동시 공격 제한이 깨지지 않는다.
             // Chase 등에서 미리 확보한 예약만 타겟 상실 시 즉시 정리한다.
-            if (_movementController?.CurrentState?.StateId != ActorStateId.Attack)
+            if (_movementController?.CurrentState?.StateId is not (ActorStateId.Attack or ActorStateId.Counter))
             {
                 _groupController?.ReleaseAttackSlot(_monster);
                 _behaviorTreeRunner?.Context?.Blackboard?.SetBool(
@@ -444,13 +456,14 @@ namespace UPlayGround.Components
             _actionCooldownTimer = 0f;
         }
 
-        /// <summary>레벨 성향 프로필의 템포 배율. 프로필이나 해당 구간이 없으면 1.</summary>
+        /// <summary>레벨 성향과 무리의 분노가 만드는 템포 배율. 둘 다 없으면 1.</summary>
         private float ResolveLevelActionDelayScale()
         {
             var band = data?.levelTendency != null && _monster != null
                 ? data.levelTendency.ResolveBand(_monster.Level)
                 : null;
-            return band?.actionDelayScale ?? 1f;
+            return (band?.actionDelayScale ?? 1f)
+                * (_groupController != null ? _groupController.GetActionDelayMultiplier(_monster) : 1f);
         }
 
         /// <summary>저작 실수로 min &gt; max가 되어도 Random.Range가 뒤집히지 않도록 정렬해서 뽑는다.</summary>

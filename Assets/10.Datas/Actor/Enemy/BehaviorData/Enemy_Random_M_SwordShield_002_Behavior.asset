@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Enemy_Random_M_SwordShield_002_Behavior
   m_EditorClassIdentifier: 
   behaviorTree: {fileID: 11400000, guid: 84e1929de4576724f866983da2dce15e, type: 2}
+  engagementMotion: {fileID: 0}
+  combatIdleMotion: {fileID: 0}
   aiRole: 0
   carriesShield: 1
-  intentWeights: {fileID: 11400000, guid: f163c4f5d5490fa45b88dddd9574fb78, type: 2}
+  intentWeights: {fileID: 11400000, guid: ad577b24dcbb0af4ca1914405875bc6c, type: 2}
   combatStrategy: {fileID: 11400000, guid: 6d41d45dc95386544b28779b47508ee9, type: 2}
   combatMovement:
     territoryRadius: 18
@@ -35,7 +37,7 @@ MonoBehaviour:
     movementObstacleMask:
       serializedVersion: 2
       m_Bits: 4294967295
-  rearAngle: 120
+  rearAngle: 270
   guardBrokenMemoryDuration: 2
   playerLowHealthThreshold: 0.3
   optimalCombatDistance: 2.4
@@ -46,8 +48,9 @@ MonoBehaviour:
   continueAttackChance: 0.28
   guardChance: 0.6
   retreatChance: 0.15
+  stationary: 0
   chaseSpeedMultiplier: 1.2
-  circleDuration: 2.5
+  circleDuration: 1.8
   guardDuration: 1.5
   retreatDistance: 3
   actionDelayMin: 0.5
@@ -58,7 +61,7 @@ MonoBehaviour:
   comboPressureDelayMax: 0.38
   levelTendency: {fileID: 11400000, guid: 31a2aac81009df242838b85879efe821, type: 2}
   breatherDurationOverride: -1
-  faceTargetWhileIdle: 0
+  faceTargetWhileIdle: 1
   idleFaceTargetSharpness: 6
   enablePatrol: 1
   patrolRadius: 5

@@ -12,12 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3587254fe454ee6bc7dd12cc6bd100b, type: 3}
   m_Name: CombatStrategy_Humanoid_Bow
   m_EditorClassIdentifier: UPlayGround.Data:UPlayGround.Data.Enemy:EnemyCombatStrategySO
-  intentWeights: {fileID: 11400000, guid: 5640bb3e39693e847a591a57f9210cde, type: 2}
+  intentWeights: {fileID: 11400000, guid: 92e15155efb4d5545bd5f808041ead67, type: 2}
   preferredAbilityTags: []
   blockedAbilityTags: []
   preferredTagScoreBonus: 2
   repeatedAbilityScoreMultiplier: 0.45
   maxConsecutiveSameAbility: 2
-  minimumCommitmentSeconds: 0.15
+  minimumCommitmentSeconds: 0.6
+  maximumCommitmentSeconds: 1.8
+  intentSharpness: 1.4
+  reactionDelayMin: 0.22
+  reactionDelayMax: 0.32
+  flankAngle: 0
+  flankRadius: 3
   groupPressureMultiplier: 0.7
   groupBreatherMultiplier: 1
+  groupTactics: {fileID: 11400000, guid: 8a41512a9f166e74a81f00ee84cd9b17, type: 2}

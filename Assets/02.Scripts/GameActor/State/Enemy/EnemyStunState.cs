@@ -1,4 +1,5 @@
 using UnityEngine;
+using UPlayGround.Animation;
 using UPlayGround.Combat;
 using UPlayGround.Data;
 using UPlayGround.Data.EnumType;
@@ -22,11 +23,19 @@ namespace UPlayGround.State
         private readonly float _durationOverride;
 
         private readonly bool _preferGuardBreakMotion;
-        private readonly BossPatternMotion _reaction;
+        private readonly MotionSetAsset _reaction;
+        private readonly bool _collapse;
         private OpeningPose _pose;
 
-        internal EnemyStunState(ActorMovementController controller, float duration, BossPatternMotion reaction)
-            : this(controller, duration) => _reaction = reaction;
+        /// <summary>자세를 유지한 채 쓰러진다. collapse면 정해진 시간이 다른 경직으로 끊기지 않는다.</summary>
+        internal EnemyStunState(ActorMovementController controller, float duration, MotionSetAsset reaction, bool collapse = false)
+            : this(controller, duration)
+        {
+            _reaction = reaction;
+            _collapse = collapse;
+        }
+
+        public override bool IgnoresPoiseDamage => _collapse;
 
         public override bool CanPlayHitReaction(in HitContext hit) =>
             _pose == null && base.CanPlayHitReaction(hit);
@@ -57,7 +66,7 @@ namespace UPlayGround.State
 
         public override void OnExit(GameActorState toState)
         {
-            if (_reaction && gameActor is MonsterActor monster) monster.BreakGauge?.EndStun();
+            if ((_reaction || _collapse) && gameActor is MonsterActor monster) monster.BreakGauge?.EndStun();
             _pose=null;
             base.OnExit(toState);
         }

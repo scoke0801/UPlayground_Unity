@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: GiantSnail_Motions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 0
+  groundRetreat: 0
+  walkStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 0}
+  slotStrides: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 0
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: b1db415b2d1e1db40a19c1e292853e65, type: 2}
   abilityMotions:
@@ -20,6 +56,12 @@ MonoBehaviour:
     - Key:
         value: GiantSnail.Basic.01
       Value: {fileID: 11400000, guid: 1a1aac86b29213c49b19463132b2dae9, type: 2}
+    - Key:
+        value: GiantSnail.ShellQuake.02
+      Value: {fileID: 11400000, guid: f302c8ffbd3a2b74ea3aeb20cf6d2af7, type: 2}
+    - Key:
+        value: GiantSnail.LongLunge.03
+      Value: {fileID: 11400000, guid: 06f3a8c7d482f024fb907a747787df83, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

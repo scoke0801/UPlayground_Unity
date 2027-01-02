@@ -1,100 +1,499 @@
 {
-  "schemaVersion": 1,
-  "id": "Dryad",
-  "displayName": "Dryad",
-  "actorKind": "Ground",
-  "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_dryad.asset",
-  "blackboard": {
-    "tickInterval": 0.05,
-    "enablePatrol": true
-  },
-  "rules": [
-    {
-        "name": "DefyLightCombo",
-        "priority": 1100,
-        "when": [
-            { "condition": "HasTarget" },
-            { "condition": "CanDefyLightHits" }
-        ],
-        "do": [
-            { "action": "BeginDefiance" },
-            { "action": "ExecuteAttack" }
-        ]
+    "schemaVersion": 1,
+    "id": "Dryad",
+    "displayName": "드라이어드 — 휘감아 치고 물러나 꽃을 피우는 숲의 무희",
+    "actorKind": "Ground",
+    "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_dryad.asset",
+    "blackboard": {
+        "tickInterval": 0.06,
+        "enablePatrol": true,
+        "optimalCombatDistance": 1.8,
+        "minCombatDistance": 0.9,
+        "personalSpaceDistance": 0.8,
+        "preferredRange": 4.0,
+        "aggression": 0.55,
+        "reactionChance": 0.5,
+        "counterChance": 0.2,
+        "guardChance": 0.0,
+        "dodgeChance": 0.0,
+        "retreatChance": 0.15,
+        "punishRecoveryChance": 0.6,
+        "antiGuardChance": 0.4,
+        "revengeChance": 0.3,
+        "circleWeight": 0.5,
+        "maxComboPressureCount": 2,
+        "minRetreatCooldown": 5.0
     },
-    {
-      "name": "KeepCommittedAction",
-      "priority": 1000,
-      "when": [{ "condition": "IsBlockedEnemyState" }],
-      "do": [{ "action": "KeepCurrentState" }]
-    },
-    {
-        "name": "DefyLightComboAfterState",
-        "priority": 995,
-        "when": [
-            { "condition": "HasTarget" },
-            { "condition": "CanDefyLightHits" }
-        ],
-        "do": [
-            { "action": "BeginDefiance" },
-            { "action": "ExecuteAttack" }
-        ]
-    },
-    {
-      "name": "PatrolWithoutTarget",
-      "priority": 900,
-      "when": [{ "condition": "HasTarget", "invert": true }],
-      "do": [{ "action": "PatrolOrIdle" }]
-    },
-    {
-      "name": "SpinAwayFromClosePressure",
-      "priority": 800,
-      "when": [
-        { "condition": "IsPlayerAttacking" },
-        { "condition": "DistanceLessOrEqual", "value": "1.25" },
-        { "condition": "CooldownReady", "value": "DryadSpinRetreat" }
-      ],
-      "do": [{ "action": "Transition", "state": "Retreat", "cooldownId": "DryadSpinRetreat", "cooldownDuration": 5.0 }]
-    },
-    {
-      "name": "PlaceTargetAOE",
-      "priority": 700,
-      "when": [
-        { "condition": "DistanceGreater", "value": "2.65" },
-        { "condition": "DistanceLessOrEqual", "value": "6" },
-        { "condition": "ActionDelayElapsed" },
-        { "condition": "HasLineOfSight" }
-      ],
-      "do": [{ "action": "ExecuteAttack", "attackCategory": "Skill", "abilityRole": "Signature" }]
-    },
-    {
-      "name": "FireBeam",
-      "priority": 690,
-      "when": [
-        { "condition": "DistanceGreater", "value": "2.65" },
-        { "condition": "DistanceLessOrEqual", "value": "6.5" },
-        { "condition": "ActionDelayElapsed" },
-        { "condition": "HasLineOfSight" }
-      ],
-      "do": [{ "action": "ExecuteAttack", "attackCategory": "Skill", "abilityRole": "Finisher" }]
-    },
-    {
-      "name": "ChooseCloseAttack",
-      "priority": 600,
-      "when": [
-        { "condition": "DistanceLessOrEqual", "value": "3" },
-        { "condition": "ActionDelayElapsed" },
-        { "condition": "HasLineOfSight" }
-      ],
-      "select": "WeightedRandom",
-      "choices": [
-        { "weight": 0.62, "action": "ExecuteAttack", "attackCategory": "Basic" },
-        { "weight": 0.38, "action": "ExecuteAttack", "attackCategory": "Heavy" }
-      ]
-    },
-    {
-      "name": "ApproachTarget",
-      "priority": 0,
-      "do": [{ "action": "Transition", "state": "Chase" }]
-    }
-  ]
+    "groups": [
+        {
+            "name": "00 Survival And Interrupt",
+            "priority": 1000,
+            "rules": [
+                {
+                    "name": "DefyLightCombo",
+                    "priority": 1100,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "BlockedStateKeep",
+                    "priority": 1000,
+                    "when": [
+                        { "condition": "IsBlockedEnemyState" }
+                    ],
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                },
+                {
+                    "name": "DefyLightComboAfterState",
+                    "priority": 995,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "NoTargetPatrol",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "HasTarget", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "PatrolOrIdle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "05 Grove Morale",
+            "priority": 975,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "ShakenStepBack",
+                    "priority": 985,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Shaken" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat" }
+                    ]
+                },
+                {
+                    "name": "EnragedLash",
+                    "priority": 965,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Enraged" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Face Before Attack",
+            "priority": 958,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 958,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Below Half Health",
+            "priority": 957,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "WitheringSpin",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "DistanceLessOrEqual", "value": "2.6" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Counter" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "DryadSpin" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Counter", "cooldownId": "DryadSpin", "cooldownDuration": 8.0 }
+                    ]
+                },
+                {
+                    "name": "WitheringStepAway",
+                    "priority": 944,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "IsPlayerAttacking" },
+                        { "condition": "DistanceLessOrEqual", "value": "2" },
+                        { "condition": "CooldownReady", "value": "DryadStepAway" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "DryadStepAway", "cooldownDuration": 7.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "15 Attack Turn",
+            "priority": 955,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "BloomUnderPlayer",
+                    "priority": 957,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "2.65" },
+                        { "condition": "DistanceLessOrEqual", "value": "6" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Signature" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "DryadBloom" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Signature", "cooldownId": "DryadBloom", "cooldownDuration": 9.0 }
+                    ]
+                },
+                {
+                    "name": "BeamDownLane",
+                    "priority": 956,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "2.65" },
+                        { "condition": "DistanceLessOrEqual", "value": "6.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "DryadBeam" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher", "cooldownId": "DryadBeam", "cooldownDuration": 7.5 }
+                    ]
+                },
+                {
+                    "name": "TurnLash",
+                    "priority": 950,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "3" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "DryadTurn" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "DryadTurn", "cooldownDuration": 3.6 },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "cooldownId": "DryadTurn", "cooldownDuration": 3.6 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "20 Punish Windows",
+            "priority": 920,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "LashStagger",
+                    "priority": 920,
+                    "when": [
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "DistanceLessOrEqual", "value": "3" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
+                    ]
+                },
+                {
+                    "name": "LashRecovery",
+                    "priority": 915,
+                    "when": [
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "DistanceLessOrEqual", "value": "3" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" }
+                    ]
+                },
+                {
+                    "name": "SpinAwayFromPressure",
+                    "priority": 912,
+                    "when": [
+                        { "condition": "IsPlayerAttacking" },
+                        { "condition": "DistanceLessOrEqual", "value": "1.6" },
+                        { "condition": "CooldownReady", "value": "DryadSpinAway" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "DryadSpinAway", "cooldownDuration": 6.5 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "25 Grove Role",
+            "priority": 905,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PressureDance",
+                    "priority": 905,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "DryadDance" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.7, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "DryadDance", "cooldownDuration": 2.0 },
+                        { "weight": 0.3, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "DryadDance", "cooldownDuration": 2.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "30 Player Read Reactions",
+            "priority": 895,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "LateLashAgainstDodge",
+                    "priority": 896,
+                    "when": [
+                        { "condition": "IsPlayerDodgingFrequently" },
+                        { "condition": "DistanceLessOrEqual", "value": "3" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "DryadAntiDodge" }
+                    ],
+                    "do": [
+                        { "action": "DelayNextWindup", "duration": 0.35 },
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "DryadAntiDodge", "cooldownDuration": 4.5 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "40 Execute Selected Intent",
+            "priority": 880,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "IntentPunish",
+                    "priority": 880,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Punish" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "IntentAttack",
+                    "priority": 875,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "Attack" },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
+                    ]
+                },
+                {
+                    "name": "IntentAttackApproach",
+                    "priority": 872,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentCounter",
+                    "priority": 870,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Counter" },
+                        { "condition": "IsPlayerAttacking" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "DryadIntentCounter" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "DryadIntentCounter", "cooldownDuration": 3.0 }
+                    ]
+                },
+                {
+                    "name": "IntentPressure",
+                    "priority": 865,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "DryadIntentPressure" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.5, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "DryadIntentPressure", "cooldownDuration": 1.8 },
+                        { "weight": 0.5, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "DryadIntentPressure", "cooldownDuration": 1.8 }
+                    ]
+                },
+                {
+                    "name": "IntentKeepDistance",
+                    "priority": 860,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "KeepDistance" },
+                        { "condition": "CooldownReady", "value": "DryadIntentKeep" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.7, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "DryadIntentKeep", "cooldownDuration": 2.2 },
+                        { "weight": 0.3, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "DryadIntentKeep", "cooldownDuration": 2.2 }
+                    ]
+                },
+                {
+                    "name": "IntentDefend",
+                    "priority": 855,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Defend" },
+                        { "condition": "CooldownReady", "value": "DryadIntentDefend" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "DryadIntentDefend", "cooldownDuration": 3.0 }
+                    ]
+                },
+                {
+                    "name": "IntentRetreat",
+                    "priority": 850,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Retreat" },
+                        { "condition": "CooldownReady", "value": "DryadIntentRetreat" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "DryadIntentRetreat", "cooldownDuration": 6.0 }
+                    ]
+                },
+                {
+                    "name": "IntentChase",
+                    "priority": 845,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Chase" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentRecover",
+                    "priority": 840,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Recover" },
+                        { "condition": "CooldownReady", "value": "DryadIntentRecover" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "DryadIntentRecover", "cooldownDuration": 3.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "50 Default Combat Rhythm",
+            "priority": 820,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "RhythmLash",
+                    "priority": 820,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "3" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.6, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic" },
+                        { "weight": 0.4, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
+                    ]
+                },
+                {
+                    "name": "RhythmApproach",
+                    "priority": 815,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "3" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "RhythmSway",
+                    "priority": 810,
+                    "when": [
+                        { "condition": "CooldownReady", "value": "DryadSway" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "DryadSway", "cooldownDuration": 2.0 }
+                    ]
+                },
+                {
+                    "name": "RhythmIdle",
+                    "priority": 800,
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                }
+            ]
+        }
+    ]
 }

@@ -296,4 +296,4 @@ MonoBehaviour:
     sound: Combat_Hit_Break
   perfectSound: Combat_PerfectGuard
   perfectFlashSeconds: 0.15
-  perfectFlashLevels: 3
+  perfectFlashLevels: 1

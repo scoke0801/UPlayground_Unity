@@ -70,16 +70,28 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 9006cad6ec3dec348a2a4e37d8f1e634, type: 2}
     - Key:
         value: Golem.Attack.1.01
-      Value: {fileID: 11400000, guid: f640fd662e68b444a848f4e1eff32032, type: 2}
+      Value: {fileID: 11400000, guid: 7981647550ce4bd5946b1e16a2a5b167, type: 2}
     - Key:
         value: Golem.Attack.2.02
-      Value: {fileID: 11400000, guid: 2283b20ef89083442ac31b26d600c892, type: 2}
+      Value: {fileID: 11400000, guid: 8997a19211194a169b237ced9e8272c5, type: 2}
     - Key:
         value: Golem.Attack.3.03
       Value: {fileID: 11400000, guid: 6adffb6946f5f7e43be76f3795ce78cf, type: 2}
     - Key:
         value: Golem.Attack.4.04
       Value: {fileID: 11400000, guid: 9006cad6ec3dec348a2a4e37d8f1e634, type: 2}
+    - Key:
+        value: Golem.Attack.5.05
+      Value: {fileID: 11400000, guid: 83410e3501b6459e8cb2f8a7a2f938ee, type: 2}
+    - Key:
+        value: Golem.Attack.6.06
+      Value: {fileID: 11400000, guid: e5dd54bef8bd480b87d9a67e39b229c6, type: 2}
+    - Key:
+        value: Golem.Attack.7.07
+      Value: {fileID: 11400000, guid: a8b9a1b6928c4384bd168d38771ba201, type: 2}
+    - Key:
+        value: Golem.Attack.8.08
+      Value: {fileID: 11400000, guid: 2b28928718604655bc5193c851a0c822, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

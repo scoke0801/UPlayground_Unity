@@ -54,6 +54,8 @@ namespace UPlayGround.MovementController
         private PendingVerticalLaunch _pendingVerticalLaunch;
         private readonly List<DirectionalVelocityDamper> _impulseDampers = new();
         private bool _pendingPlanarVelocityStop;
+        private Vector3 _gatherPoint;
+        private float _gatherStop, _gatherRate, _gatherLeft;
 
         /// <summary>
         /// 다음 KCC 합성 마지막 단계에 1회성 속도 변화를 더한다.
@@ -62,6 +64,28 @@ namespace UPlayGround.MovementController
         public void QueueVelocityChange(Vector3 deltaVelocity)
         {
             _internalVelocityAdd += deltaVelocity;
+        }
+
+        /// <summary>정해진 시간에 걸쳐 한 지점 가까이로 미끄러지게 한다. 남은 거리의 95%를 그 시간에 좁힌다.</summary>
+        // 넉백은 상태가 다음 스텝에 속도를 새로 정하면 사라지므로, 서 있거나 걷는 적에게도 듣도록 스텝마다 다시 정한다.
+        public void GatherTo(Vector3 point, float stopDistance, float seconds)
+        {
+            if (seconds <= 0f) return;
+            _gatherPoint = point;
+            _gatherStop = stopDistance;
+            _gatherRate = 3f / seconds;
+            _gatherLeft = seconds;
+        }
+
+        private void ApplyGather(ref Vector3 velocity, float deltaTime)
+        {
+            _gatherLeft -= deltaTime;
+            Vector3 up = Motor.CharacterUp;
+            Vector3 pull = Vector3.ProjectOnPlane(_gatherPoint - Motor.TransientPosition, up);
+            float distance = pull.magnitude;
+            velocity = up * Vector3.Dot(velocity, up);
+            if (distance > _gatherStop) velocity += pull * ((distance - _gatherStop) / distance * _gatherRate);
+            else _gatherLeft = 0f;
         }
 
         /// <summary>
@@ -155,6 +179,7 @@ namespace UPlayGround.MovementController
             _pendingPlanarKnockbackVelocity = Vector3.zero;
             _pendingVerticalLaunch.Clear();
             _impulseDampers.Clear();
+            _gatherLeft = 0f;
         }
 
         /// <summary>레거시 호출 호환. 신규 코드는 ClearExternalVelocityChanges를 사용한다.</summary>
@@ -621,6 +646,8 @@ namespace UPlayGround.MovementController
                 currentVelocity += _pendingPlanarKnockbackVelocity;
                 _pendingPlanarKnockbackVelocity = Vector3.zero;
             }
+
+            if (_gatherLeft > 0f) ApplyGather(ref currentVelocity, deltaTime);
 
             if (_pendingVerticalLaunch.HasValue)
             {

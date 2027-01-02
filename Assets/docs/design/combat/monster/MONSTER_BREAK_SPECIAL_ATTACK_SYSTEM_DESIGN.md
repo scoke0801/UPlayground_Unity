@@ -58,8 +58,8 @@
 | ActorDefinition 연결 | `ActorDefinitionSO.breakGaugeData` 추가. 데이터가 있으면 런타임에 `MonsterBreakGauge`를 자동 부착 | `ActorDefinitionSO.cs`, `MonsterActor.cs` |
 | 노출 동작(개정) | 무방비 경직 폐기. 노출은 `MonsterBreakGauge.IsExposed` 윈도우로만 표현하고 몬스터는 정상 행동 유지 | `MonsterActor.cs`, `MonsterBreakGauge.cs` |
 | F키 프롬프트 | `UI_BreakPrompt` 월드 UI 구현. 노출 적 레지스트리 기반으로 `PlayerCombat`가 실제 브레이크 타겟 1개에만 표시 | `UI_BreakPrompt.cs`, `UIWorldSpaceHudLayer.cs`, `UIManager.cs`, `PlayerCombat.cs`, `MonsterActor.cs` |
-| 브레이크 후 다운 | 특수공격 적중 후 생존 시 `EnemyKnockdownState`(모션 없으면 `EnemyStunState`) 전환 | `MonsterActor.OnTakeSpecialBreakAttack` |
-| 특수공격 1차 실행 | `PlayerSpecialBreakAttackState`, `EnemySpecialBreakVictimState` 추가. 강공격 입력으로 노출 타겟에게 최대 HP 비례 피해 적용 | `PlayerSpecialBreakAttackState.cs`, `EnemySpecialBreakVictimState.cs` |
+| 브레이크 후 다운 | 특수공격 적중 후 생존 시 `EnemyKnockdownState`(모션 없으면 `EnemyStunState`) 전환. `MonsterBreakGaugeSO.collapseSeconds`가 0보다 크면 그 시간만큼 무너진 자세를 유지한다([보스 브레이크 개선](BOSS_BREAK_REWORK_DESIGN.html)) | `MonsterActor.OnTakeSpecialBreakAttack` |
+| 특수공격 1차 실행 | `PlayerSpecialBreakAttackState`, `EnemySpecialBreakVictimState` 추가. 강공격 입력으로 노출 타겟에게 캐릭터 능력치 기반 피해 적용 | `PlayerSpecialBreakAttackState.cs`, `EnemySpecialBreakVictimState.cs` |
 | 입력 우선순위 | 강공격 입력 기준 `FinishAttack > SpecialBreakAttack > 일반 강공격` 순으로 라우팅 | `PlayerAttackState.cs` |
 | HP바 확장 | `UIActorHpBar`에 선택형 브레이크 게이지 이미지 필드와 업데이트 API 추가 | `UIActorHpBar.cs` |
 | 에디터 표시 | HitPhase 카드에 브레이크 데미지, 반응 지속시간, 반응 강제, 브레이크 노출 강제 필드 표시 | `PlayerAttackDataSODrawer.cs` |
@@ -70,7 +70,7 @@
 |------|----------|----------|
 | 브레이크 게이지 UI | 코드 필드는 추가됨 | HP바 프리팹에 `_fillBreakImage`, `_fillBreakDelayImage` 연결 필요 |
 | 특수공격 연출 | `SpecialBreakAttackAsset` 기반 모션/위치 보정/카메라/히트스톱/피해 데이터화 연결됨. 미연결 시 기존 `FinishAttack` 또는 `Attack_1` 모션 폴백 | 전용 에셋 생성 및 `PlayerCombat` 연결, 전용 MotionSet/CameraSnapshotProfile/VFX/SFX 에셋 제작 필요 |
-| 브레이크 특수공격 피해 | `SpecialBreakAttackAsset.damageByMaxHpRate`, `fixedDamage`로 데이터화됨. 미연결 시 최대 HP 20% 폴백 | 캐릭터/몬스터/등급별 에셋 값 튜닝 필요 |
+| 브레이크 특수공격 피해 | `SpecialBreakAttackAsset.damage`에 일반 공격과 같은 공식을 적용하고 항상 치명타로 처리. 미연결 시 기본 피해 400 폴백 | 캐릭터/몬스터/등급별 에셋 값 튜닝 필요 |
 | 몬스터 등급 정책 | 게이지 최대치 등급 배율은 구현 | 보스 페이즈당 제한, 스턴/다운 변환 정책은 추가 필요 |
 
 ### 에디터에서 할 일
@@ -139,8 +139,7 @@
      - `searchRange = 4`
      - `searchAngle = 110`
      - `startDistance = 1.5`
-     - `damageByMaxHpRate = 0.2`
-     - `fixedDamage = 0`
+     - `damage = 400`
      - `hitStopDuration = 0.08`
    - 생성한 에셋을 플레이어 프리팹 또는 런타임 플레이어의 `PlayerCombat._specialBreakAttackData`에 연결한다.
    - 연결하지 않아도 기본값으로 동작하지만, 캐릭터/무기별 피해와 연출 튜닝은 불가능하다.
@@ -163,7 +162,7 @@
 
 12. 보스/대형 몬스터 튜닝
    - 대형 몬스터는 `startDistance`를 2.0 이상으로 높여 플레이어가 콜라이더 안쪽으로 들어가지 않게 조정한다.
-   - 보스는 `damageByMaxHpRate`를 0.08~0.12 범위에서 시작하고, `MonsterBreakGaugeSO.repeatBreakCooldown` 또는 `allowRepeatBreak`로 반복 브레이크를 제한한다.
+   - 특수공격 피해는 적의 체력과 무관하다. 보스의 반복 브레이크는 `MonsterBreakGaugeSO.repeatBreakCooldown`과 `gaugeGrowthPerBreak`·`gaugeGrowthCap`으로 조절한다.
    - 보스 전용 컷신형 특수공격이 필요하면 별도 `SpecialBreakAttackAsset`과 `CameraSnapshotProfile`을 만든다.
 
 ### 추가 개발 예정
@@ -866,8 +865,7 @@ namespace UPlayGround.Data.Combat
         public float startDistance = 1.5f;
         public float maxSlideSpeed = 18f;
         public float slideDuration = 0.25f;
-        public float damageByMaxHpRate = 0.2f;
-        public float fixedDamage = 0f;
+        public float damage = 400f;
         public float hitStopDuration = 0.08f;
         public string startVfxKey;
         public string hitVfxKey;
@@ -949,8 +947,8 @@ namespace UPlayGround.Data.Combat
 - `PlayerSpecialBreakAttackState`를 추가했다.
 - `EnemySpecialBreakVictimState`를 추가했다.
 - `SpecialBreakAttackAsset`을 추가하고 `PlayerCombat`에서 연결할 수 있게 했다.
-- 특수공격 입력 시 에셋의 `damageByMaxHpRate`, `fixedDamage` 기준 피해를 적용한다.
-- 에셋이 없으면 몬스터 최대 HP 20% 피해를 폴백으로 적용한다.
+- 특수공격 입력 시 에셋의 `damage`에 공격력·치명타 배율·속성과 적의 방어·취약 배율을 곱한 피해를 적용한다.
+- 에셋이 없으면 기본 피해 400을 폴백으로 사용한다.
 - 특수공격 후 `MonsterBreakGauge.ConsumeBySpecialAttack()`으로 게이지를 리셋한다.
 - 1차 모션은 에셋의 `animKey`를 우선 사용하고, 없으면 `FinishAttack`, `Attack_1` 순으로 폴백한다.
 - `SpecialBreakAttackEvent`가 있으면 MotionSet 이벤트 타이밍에 피해를 적용한다.
@@ -1002,7 +1000,7 @@ namespace UPlayGround.Data.Combat
 
 - `PlayerKnockdownState`는 1차부터 별도 State로 구현했다.
 - `PlayerStunState`도 별도 State로 구현했다.
-- 특수공격은 즉사가 아니라 큰 피해로 시작한다. 현재 1차 구현은 최대 HP 20% 피해다.
+- 특수공격은 즉사가 아니라 큰 피해로 시작한다. 피해는 캐릭터 능력치로 계산한다.
 - 특수공격 입력은 기존 강공격 입력을 사용한다.
 - 입력 우선순위는 `FinishAttack > SpecialBreakAttack > 일반 강공격`이다.
 - `Poise` 게이지는 유지하고, `Break Gauge`는 별도 게이지로 추가한다.

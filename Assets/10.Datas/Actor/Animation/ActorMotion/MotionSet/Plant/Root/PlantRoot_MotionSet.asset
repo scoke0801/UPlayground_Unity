@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: PlantRoot_MotionSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 0
+  groundRetreat: 0
+  walkStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 0}
+  slotStrides: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 0
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:
@@ -23,6 +59,13 @@ MonoBehaviour:
     - Key:
         value: PlantRoot.Attack.2.02
       Value: {fileID: 11400000, guid: 942f18d428ad5e1468e6568076548e85, type: 2}
+    - Key:
+        value: PlantRoot.Uprise.03
+      Value: {fileID: 11400000, guid: 2af8fed34b1a2694b990995bb38e7800, type: 2}
+    - Key:
+        value: PlantRoot.DoubleSweep.04
+      Value: {fileID: 11400000, guid: 2ce12a03c95680d4eaffb4b26eacf4f7, type: 2}
+  motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:
     - Key:

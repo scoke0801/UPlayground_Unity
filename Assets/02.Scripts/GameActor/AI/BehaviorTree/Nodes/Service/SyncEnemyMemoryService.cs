@@ -1,4 +1,5 @@
 using UPlayGround.Components;
+using UPlayGround.Group;
 
 namespace UPlayGround.AI.BehaviorTree
 {
@@ -18,6 +19,12 @@ namespace UPlayGround.AI.BehaviorTree
             var poise = Context.GetComponentCached<PoiseStat>();
             var snapshot = EnemyMemoryBlackboardSnapshot.From(memory, poise);
             snapshot.WriteTo(Context.Blackboard);
+            var ai = Context.GetComponentCached<EnemyAIContext>();
+            if (ai != null)
+            {
+                Context.Blackboard.SetString(EnemyBlackboardKeys.GroupRole, MonsterGroupMoralePolicy.NameOf(ai.GroupRole));
+                Context.Blackboard.SetString(EnemyBlackboardKeys.GroupMorale, MonsterGroupMoralePolicy.NameOf(ai.GroupMorale));
+            }
 
             Context.DebugTrace?.Record(
                 this,

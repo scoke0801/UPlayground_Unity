@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: SakuraDragon_Motions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 0
+  groundRetreat: 0
+  walkStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 0}
+  slotStrides: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 0
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: eacef120faf45174ca45ce9090e35196, type: 2}
   abilityMotions:
@@ -20,6 +56,18 @@ MonoBehaviour:
     - Key:
         value: SakuraDragon.Basic.01
       Value: {fileID: 11400000, guid: 495a8bc1c296f2e4f8d76782d19a54d9, type: 2}
+    - Key:
+        value: SakuraDragon.Bite.02
+      Value: {fileID: 11400000, guid: 25289ed763df3f4479195c0e5ad60bdc, type: 2}
+    - Key:
+        value: SakuraDragon.Breath.03
+      Value: {fileID: 11400000, guid: e6b935db275a58b4e950ba8de0c59dda, type: 2}
+    - Key:
+        value: SakuraDragon.Pounce.04
+      Value: {fileID: 11400000, guid: 0c1ef372760001d448d86136b1c6c736, type: 2}
+    - Key:
+        value: SakuraDragon.RoarBite.05
+      Value: {fileID: 11400000, guid: 65bfaef206e6b5848998e11b831b1ff1, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

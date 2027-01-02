@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8546f50c0b6b6f41abb3f54dc0eda7c, type: 3}
   m_Name: BehaviorData_LavaBrute
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Enemy.EnemyBehaviorSO
-  behaviorTree: {fileID: 11400000, guid: 3f1a5194dacde2445b80b21e35c6e063, type: 2}
+  behaviorTree: {fileID: 11400000, guid: 22a2be49a3e789d4bac015caccd7535a, type: 2}
   engagementMotion: {fileID: 11400000, guid: 3ea2c35e38c4ecb4396798e7d034484e, type: 2}
   combatIdleMotion: {fileID: 0}
   aiRole: 0
-  intentWeights: {fileID: 0}
-  combatStrategy: {fileID: 0}
+  carriesShield: 0
+  intentWeights: {fileID: 11400000, guid: 97bb54836a2189c43828df52881043cb, type: 2}
+  combatStrategy: {fileID: 11400000, guid: 5239d9c814a22d14a917e316f65968fa, type: 2}
   combatMovement:
     territoryRadius: 24
     boundaryMargin: 3
@@ -36,23 +37,24 @@ MonoBehaviour:
     movementObstacleMask:
       serializedVersion: 2
       m_Bits: 4294967295
-  rearAngle: 120
+  rearAngle: 270
   guardBrokenMemoryDuration: 2
   playerLowHealthThreshold: 0.3
   optimalCombatDistance: 3.8
   minCombatDistance: 2.4
   maintainDistance: 1
   chaseStopDistance: 3.6
-  personalSpaceDistance: 2.4
+  personalSpaceDistance: 2.2
   continueAttackChance: 0
   guardChance: 0
   retreatChance: 0
+  stationary: 0
   chaseSpeedMultiplier: 1.1
   circleDuration: 2.5
   guardDuration: 1.5
   retreatDistance: 3
-  actionDelayMin: 1.6
-  actionDelayMax: 2.6
+  actionDelayMin: 1
+  actionDelayMax: 1.9
   missActionDelayPenaltyMin: 0.6
   missActionDelayPenaltyMax: 1.2
   comboPressureDelayMin: 0.12

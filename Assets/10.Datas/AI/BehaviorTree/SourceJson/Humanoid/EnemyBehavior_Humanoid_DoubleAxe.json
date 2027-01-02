@@ -85,6 +85,65 @@
       ]
     },
     {
+      "name": "05 Squad Morale",
+      "priority": 975,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "ShakenLowerGuard",
+          "priority": 985,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Morale",
+              "op": "Equal",
+              "value": "Shaken"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Circle"
+            }
+          ]
+        },
+        {
+          "name": "RegroupFallBack",
+          "priority": 980,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Morale",
+              "op": "Equal",
+              "value": "Regroup"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "3.0"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "DoubleAxeRegroup"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Circle",
+              "cooldownId": "DoubleAxeRegroup",
+              "cooldownDuration": 2.4
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "10 Signature Window",
       "priority": 960,
       "when": [
@@ -132,6 +191,151 @@
       ]
     },
     {
+      "name": "14 Face Before Attack",
+      "priority": 958,
+      "when": [
+        { "condition": "HasTarget" }
+      ],
+      "rules": [
+        {
+          "name": "TurnBeforeStrike",
+          "priority": 958,
+          "when": [
+            { "condition": "IsTargetBehind" },
+            { "condition": "ActionDelayElapsed" },
+            { "condition": "CanUseSkill" },
+            { "condition": "HasAttackSlot" }
+          ],
+          "do": [
+            { "action": "Transition", "state": "Idle" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "15 Below Half Health",
+      "priority": 957,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "WoundedWhirl",
+          "priority": 950,
+          "when": [
+            {
+              "condition": "IsSelfLowHealth",
+              "value": "0.5"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "GapCloser"
+            },
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "HasAttackSlot"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "DoubleAxeWhirl"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Skill",
+              "abilityRole": "GapCloser",
+              "cooldownId": "DoubleAxeWhirl",
+              "cooldownDuration": 9.0
+            }
+          ]
+        },
+        {
+          "name": "WoundedNoRetreat",
+          "priority": 948,
+          "when": [
+            {
+              "condition": "IsSelfLowHealth",
+              "value": "0.5"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Basic",
+              "abilityRole": "Finisher"
+            },
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "HasAttackSlot"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "DoubleAxePress"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Basic",
+              "abilityRole": "Finisher",
+              "cooldownId": "DoubleAxePress",
+              "cooldownDuration": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "17 Attack Turn",
+      "priority": 955,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "TurnStrike",
+          "priority": 955,
+          "when": [
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "CanUseSkill"
+            },
+            {
+              "condition": "HasAttackSlot"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "DoubleAxeTurn"
+            }
+          ],
+          "do": [
+            {
+              "action": "DelayNextWindup",
+              "duration": 0.25
+            },
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "cooldownId": "DoubleAxeTurn",
+              "cooldownDuration": 2.8
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "20 Immediate Reactions",
       "priority": 930,
       "when": [
@@ -160,7 +364,7 @@
               "intent": "Evade",
               "style": "Dodge",
               "cooldownId": "DoubleAxePoise",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.0
             },
             {
               "weight": 0.4,
@@ -168,7 +372,7 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "DoubleAxePoise",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.0
             }
           ]
         },
@@ -193,7 +397,7 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "DoubleAxeRepeated",
-              "cooldownDuration": 3.0
+              "cooldownDuration": 5.0
             },
             {
               "weight": 0.5,
@@ -201,7 +405,7 @@
               "intent": "Defend",
               "style": "Guard",
               "cooldownId": "DoubleAxeRepeated",
-              "cooldownDuration": 3.0
+              "cooldownDuration": 5.0
             }
           ]
         }
@@ -326,6 +530,56 @@
       ]
     },
     {
+      "name": "35 Squad Role",
+      "priority": 895,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "PressureSupportAttacker",
+          "priority": 895,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Role",
+              "op": "Equal",
+              "value": "Pressure"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "5.5"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "DoubleAxeSquad"
+            }
+          ],
+          "select": "WeightedRandom",
+          "choices": [
+            {
+              "weight": 0.6,
+              "action": "RequestAction",
+              "intent": "Pressure",
+              "style": "Flank",
+              "cooldownId": "DoubleAxeSquad",
+              "cooldownDuration": 1.5
+            },
+            {
+              "weight": 0.4,
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Circle",
+              "cooldownId": "DoubleAxeSquad",
+              "cooldownDuration": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "40 Execute Selected Intent",
       "priority": 880,
       "when": [
@@ -431,6 +685,9 @@
             {
               "condition": "SelectedIntent",
               "value": "Counter"
+            },
+            {
+              "condition": "IsPlayerAttacking"
             },
             {
               "condition": "DistanceLessOrEqual",
@@ -581,14 +838,14 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "DoubleAxeIntentRetreat",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             },
             {
               "weight": 0.45,
               "action": "RequestAction",
               "intent": "Retreat",
               "cooldownId": "DoubleAxeIntentRetreat",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             }
           ]
         },
@@ -731,6 +988,10 @@
           ],
           "do": [
             {
+              "action": "DelayNextWindup",
+              "duration": 0.25
+            },
+            {
               "action": "RequestAction",
               "intent": "Attack",
               "attackCategory": "Basic",
@@ -760,6 +1021,10 @@
             }
           ],
           "do": [
+            {
+              "action": "DelayNextWindup",
+              "duration": 0.25
+            },
             {
               "action": "RequestAction",
               "intent": "Attack",
@@ -822,7 +1087,7 @@
               "intent": "KeepDistance",
               "style": "Circle",
               "cooldownId": "DoubleAxeReset",
-              "cooldownDuration": 2.2
+              "cooldownDuration": 3.5
             },
             {
               "weight": 0.45,
@@ -830,7 +1095,7 @@
               "intent": "KeepDistance",
               "style": "Step",
               "cooldownId": "DoubleAxeReset",
-              "cooldownDuration": 2.0
+              "cooldownDuration": 3.5
             }
           ]
         },

@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: GiantSnail_02_ShellQuake
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: GiantSnail_02_ShellQuake
+    sections:
+    - id: section_250a924f104c42e980bf78b17a685451
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: c252580f80d043048016e07bfb5f1094
+      motionName: GiantSnail_02_ShellQuake_1
+      motionClip: {fileID: -7820010813596602565, guid: 1c36739af4221714081cc0e238d19e98, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.7
+      playbackSpeed: 0.75
+      events: []
+    - id: 294da76903074199bd016fa104f9607a
+      motionName: GiantSnail_02_ShellQuake_2
+      motionClip: {fileID: -7820010813596602565, guid: 1c36739af4221714081cc0e238d19e98, type: 3}
+      markers: []
+      clipStartTime: 0.7
+      clipEndTime: 1.8
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807380994
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807380994
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.133
+        endTime: 1.253
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0.8, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 2.9
+          boxSize: {x: 1, y: 1, z: 1}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

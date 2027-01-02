@@ -80,6 +80,8 @@ namespace UPlayGround.State
 
         public override bool IgnoresPoiseDamage => _channelGauge != null;
 
+        public override bool IsExecutingSkill => _isAttackActive && _currentSkill != null;
+
         public override bool CanPlayHitReaction(in HitContext hit)
         {
             // 저지 가능한 시전은 브레이크로만 끊는다. 일반 피격 경직이 끊으면 파훼 조건이 무의미해진다.
@@ -176,12 +178,15 @@ namespace UPlayGround.State
         private void BeginDefiantWindup()
         {
             var defiance = (gameActor as MonsterActor)?.ActiveDefiance;
-            if (defiance == null) return;
-            defiance.MarkAttackStarted();
+            float delay = _combat.ConsumeWindupDelay();
+            if (defiance == null && delay <= 0f) return;
+            defiance?.MarkAttackStarted();
             var animator = gameActor.Animator;
             if (!animator.TryGetTimeUntilNextEvent<BeginCollisionEvent, SpawnProjectileEvent>(out float untilHit)) return;
+            // 버티기의 예고 시간이 일부러 늦춘 시간보다 먼저다. 늦춘 공격도 마지막 휘두름은 원래 빠르기로 친다.
+            float warning = defiance != null ? defiance.RemainingWarning : untilHit + delay;
             float rate = EnemyDefiance.ResolveWindupRate(
-                untilHit, DefianceSwingSeconds, defiance.RemainingWarning, DefianceMinimumRate);
+                untilHit, DefianceSwingSeconds, warning, DefianceMinimumRate);
             if (rate >= 1f) return;
             _defianceSwingTime = animator.CurrentMotionSetTime + untilHit - DefianceSwingSeconds;
             animator.MotionTimelineSpeed = rate;
@@ -226,7 +231,7 @@ namespace UPlayGround.State
 
             EndDefiantWindup();
             (gameActor as MonsterActor)?.ActiveDefiance?.End();
-            _channelGauge = null;
+            EndInterruptibleChannel();
             _motionWarp?.EndTargetLock();
             _motionWarp?.EndMotionWarpForStateExit();
             _motionWarp?.ClearTarget();
@@ -256,7 +261,7 @@ namespace UPlayGround.State
                 {
                     var timeline = _combat.CurrentMotionAsset as BossPatternMotion;
                     monster.BreakGauge?.ExposeForStun(run.StunTime, _currentSkill.pattern.exposure);
-                    controller.TransitionToState(new EnemyStunState(controller,run.StunTime,timeline));
+                    controller.TransitionToState(new EnemyStunState(controller,run.StunTime,timeline ? timeline.fatigue : null));
                 }
                 else OnAttackAnimationEnd();
                 return;
@@ -318,7 +323,7 @@ namespace UPlayGround.State
         {
             gameActor.Animator.OnMotionSetCompleted -= OnAttackAnimationEnd;
             // 완료 신호가 없어 강제 종료한 시전에는 완료 보상을 주지 않는다.
-            _channelGauge = null;
+            EndInterruptibleChannel();
             OnAttackAnimationEnd();
         }
 
@@ -334,6 +339,12 @@ namespace UPlayGround.State
             }
 
             _channelGauge = gauge;
+        }
+
+        private void EndInterruptibleChannel()
+        {
+            if (_channelGauge != null) _channelGauge.EndInterruptWindow();
+            _channelGauge = null;
         }
 
         private void ApplyChannelCompleteReward()

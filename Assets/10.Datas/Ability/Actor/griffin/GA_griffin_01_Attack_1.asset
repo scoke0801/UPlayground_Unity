@@ -43,7 +43,7 @@ MonoBehaviour:
     policy: 0
     value: 0
   cooldown:
-    durationSeconds: 1.2
+    durationSeconds: 5
     cooldownGroupId: 
     maxCharges: 1
     globalLockSeconds: 0

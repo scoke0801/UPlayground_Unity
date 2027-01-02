@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Skeleton_Bow_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 11400000, guid: 91f065285a9603b4ca92f75e5132cc32, type: 2}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 0
   groundRetreat: 0
   walkStride:
@@ -264,6 +270,9 @@ MonoBehaviour:
     - Key:
         value: Skeleton.Bow.Attack.1.01
       Value: {fileID: 11400000, guid: f06a727f011aac1469787f45e9b3e4ad, type: 2}
+    - Key:
+        value: Skeleton.Bow.DoubleShot.02
+      Value: {fileID: 11400000, guid: b98b61dc803cc534ab78a90113bc1af8, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

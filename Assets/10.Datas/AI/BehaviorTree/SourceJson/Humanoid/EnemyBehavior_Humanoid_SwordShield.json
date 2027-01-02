@@ -85,6 +85,74 @@
       ]
     },
     {
+      "name": "05 Squad Morale",
+      "priority": 975,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "ShakenLowerGuard",
+          "priority": 985,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Morale",
+              "op": "Equal",
+              "value": "Shaken"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Circle"
+            }
+          ]
+        },
+        {
+          "name": "RegroupFallBack",
+          "priority": 980,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Morale",
+              "op": "Equal",
+              "value": "Regroup"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "4.0"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "SwordShieldRegroup"
+            }
+          ],
+          "select": "WeightedRandom",
+          "choices": [
+            {
+              "weight": 0.7,
+              "action": "RequestAction",
+              "intent": "Defend",
+              "style": "Guard",
+              "cooldownId": "SwordShieldRegroup",
+              "cooldownDuration": 3.0
+            },
+            {
+              "weight": 0.3,
+              "action": "RequestAction",
+              "intent": "Retreat",
+              "cooldownId": "SwordShieldRegroup",
+              "cooldownDuration": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "10 Signature Window",
       "priority": 960,
       "when": [
@@ -131,6 +199,158 @@
       ]
     },
     {
+      "name": "14 Face Before Attack",
+      "priority": 958,
+      "when": [
+        { "condition": "HasTarget" }
+      ],
+      "rules": [
+        {
+          "name": "TurnBeforeStrike",
+          "priority": 958,
+          "when": [
+            { "condition": "IsTargetBehind" },
+            { "condition": "ActionDelayElapsed" },
+            { "condition": "CanUseSkill" },
+            { "condition": "HasAttackSlot" }
+          ],
+          "do": [
+            { "action": "Transition", "state": "Idle" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "15 Below Half Health",
+      "priority": 957,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "WoundedDropGuard",
+          "priority": 950,
+          "when": [
+            {
+              "condition": "IsSelfLowHealth",
+              "value": "0.5"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish"
+            },
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "HasAttackSlot"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "SwordShieldDrop"
+            }
+          ],
+          "do": [
+            {
+              "action": "DelayNextWindup",
+              "duration": 0.25
+            },
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish",
+              "cooldownId": "SwordShieldDrop",
+              "cooldownDuration": 6.5
+            }
+          ]
+        },
+        {
+          "name": "WoundedShieldCounter",
+          "priority": 948,
+          "when": [
+            {
+              "condition": "IsSelfLowHealth",
+              "value": "0.5"
+            },
+            {
+              "condition": "IsPlayerAttacking"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "Counter"
+            },
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "HasAttackSlot"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "SwordShieldBash"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Skill",
+              "abilityRole": "Counter",
+              "cooldownId": "SwordShieldBash",
+              "cooldownDuration": 8.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "17 Attack Turn",
+      "priority": 955,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "TurnStrike",
+          "priority": 950,
+          "when": [
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "CanUseSkill"
+            },
+            {
+              "condition": "HasAttackSlot"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "SwordShieldTurn"
+            }
+          ],
+          "do": [
+            {
+              "action": "DelayNextWindup",
+              "duration": 0.25
+            },
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "cooldownId": "SwordShieldTurn",
+              "cooldownDuration": 3.6
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "20 Immediate Reactions",
       "priority": 930,
       "when": [
@@ -159,7 +379,7 @@
               "intent": "Evade",
               "style": "Dodge",
               "cooldownId": "SwordShieldPoise",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.0
             },
             {
               "weight": 0.4,
@@ -167,7 +387,7 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "SwordShieldPoise",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.0
             }
           ]
         },
@@ -192,7 +412,7 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "SwordShieldRepeated",
-              "cooldownDuration": 3.0
+              "cooldownDuration": 5.0
             },
             {
               "weight": 0.5,
@@ -200,7 +420,7 @@
               "intent": "Defend",
               "style": "Guard",
               "cooldownId": "SwordShieldRepeated",
-              "cooldownDuration": 3.0
+              "cooldownDuration": 5.0
             }
           ]
         },
@@ -228,7 +448,7 @@
               "intent": "Defend",
               "style": "Guard",
               "cooldownId": "SwordShieldRead",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             },
             {
               "weight": 0.3,
@@ -237,7 +457,7 @@
               "attackCategory": "Skill",
               "abilityRole": "Counter",
               "cooldownId": "SwordShieldRead",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             }
           ]
         }
@@ -270,6 +490,10 @@
           ],
           "do": [
             {
+              "action": "DelayNextWindup",
+              "duration": 0.25
+            },
+            {
               "action": "RequestAction",
               "intent": "Attack",
               "attackCategory": "Heavy",
@@ -291,6 +515,10 @@
             }
           ],
           "do": [
+            {
+              "action": "DelayNextWindup",
+              "duration": 0.25
+            },
             {
               "action": "RequestAction",
               "intent": "Attack",
@@ -350,6 +578,56 @@
               "style": "Step",
               "cooldownId": "SwordShieldAntiDodge",
               "cooldownDuration": 2.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "35 Squad Role",
+      "priority": 895,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "PressureSupportAttacker",
+          "priority": 895,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Role",
+              "op": "Equal",
+              "value": "Pressure"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "5.5"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "SwordShieldSquad"
+            }
+          ],
+          "select": "WeightedRandom",
+          "choices": [
+            {
+              "weight": 0.45,
+              "action": "RequestAction",
+              "intent": "Defend",
+              "style": "Guard",
+              "cooldownId": "SwordShieldSquad",
+              "cooldownDuration": 2.4
+            },
+            {
+              "weight": 0.55,
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Circle",
+              "cooldownId": "SwordShieldSquad",
+              "cooldownDuration": 2.4
             }
           ]
         }
@@ -461,6 +739,9 @@
             {
               "condition": "SelectedIntent",
               "value": "Counter"
+            },
+            {
+              "condition": "IsPlayerAttacking"
             },
             {
               "condition": "DistanceLessOrEqual",
@@ -611,14 +892,14 @@
               "intent": "Evade",
               "style": "JumpBack",
               "cooldownId": "SwordShieldIntentRetreat",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             },
             {
               "weight": 0.45,
               "action": "RequestAction",
               "intent": "Retreat",
               "cooldownId": "SwordShieldIntentRetreat",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             }
           ]
         },
@@ -761,6 +1042,10 @@
           ],
           "do": [
             {
+              "action": "DelayNextWindup",
+              "duration": 0.25
+            },
+            {
               "action": "RequestAction",
               "intent": "Attack",
               "attackCategory": "Basic",
@@ -790,6 +1075,10 @@
             }
           ],
           "do": [
+            {
+              "action": "DelayNextWindup",
+              "duration": 0.25
+            },
             {
               "action": "RequestAction",
               "intent": "Attack",
@@ -852,7 +1141,7 @@
               "intent": "KeepDistance",
               "style": "Circle",
               "cooldownId": "SwordShieldReset",
-              "cooldownDuration": 2.2
+              "cooldownDuration": 3.5
             },
             {
               "weight": 0.45,
@@ -860,7 +1149,7 @@
               "intent": "KeepDistance",
               "style": "Step",
               "cooldownId": "SwordShieldReset",
-              "cooldownDuration": 2.0
+              "cooldownDuration": 3.5
             }
           ]
         },
@@ -883,7 +1172,7 @@
               "intent": "Defend",
               "style": "Guard",
               "cooldownId": "SwordShieldSpacing",
-              "cooldownDuration": 2.4
+              "cooldownDuration": 4.5
             }
           ]
         },

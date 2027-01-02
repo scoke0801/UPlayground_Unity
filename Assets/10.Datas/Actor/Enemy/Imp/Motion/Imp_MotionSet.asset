@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Imp_MotionSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
   groundRetreat: 0
   walkStride:
@@ -53,6 +59,15 @@ MonoBehaviour:
     - Key:
         value: Imp.Attack.2.02
       Value: {fileID: 11400000, guid: 2235ea1c2a7762b43a715baeba7d781e, type: 2}
+    - Key:
+        value: Imp.LeapSmash.03
+      Value: {fileID: 11400000, guid: 7f32bed494809df4bac90751245a4565, type: 2}
+    - Key:
+        value: Imp.Feint.04
+      Value: {fileID: 11400000, guid: d251520e80a398a44acfda26bc8a575d, type: 2}
+    - Key:
+        value: Imp.Onslaught.05
+      Value: {fileID: 11400000, guid: 761cc03f2d31eaa4096e51a51a6a0bf0, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

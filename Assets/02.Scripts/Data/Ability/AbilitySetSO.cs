@@ -80,7 +80,7 @@ namespace UPlayGround.Data.Ability
         public bool reserveJumpFinisher;
         [Min(0)] public int counterBladeEnergy;
         public Color bladeGlow;
-        [Min(0)] public float bladeGlowRange;
+        [Tooltip("검기 한 단계당 무기 표면의 발광 강도")]
         [Min(0)] public float bladeGlowIntensity;
         [Tooltip("무기 주효과의 재생 시간 배율. 1이면 원본 길이를 사용합니다.")]
         [Min(0.01f)] public float weaponTrailDurationScale = 1f;

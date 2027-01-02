@@ -33,13 +33,50 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3c225dd21ef684242a219c63a8115c96, type: 2}
   - {fileID: 11400000, guid: 058c3f845affa164cb537b2518decbca, type: 2}
   - {fileID: 11400000, guid: d1c61d5538f36594c917ee3b81cbd140, type: 2}
+  - {fileID: 11400000, guid: ef74efb92f9fb2e4e82579418c3e5d17, type: 2}
+  - {fileID: 11400000, guid: 4beabe5a516bca24eb6aad25b4205f5b, type: 2}
   combatBindings: []
   overrideCharge: 0
   charge:
+    stance: {fileID: 0}
+    stageSounds: []
+    lightHoldSeconds: 0
+    lightFullSeconds: 0
+    consumeCells: 0
+    consumeShield: 0
+    consumeFervor: 0
+    damagePerBlade: 0
+    beatReward: 0
+    beatEarly: 0
+    beatLate: 0
+    beatDamage: 0
+    beatBreak: 0
+    finishPerStep: 0
+    finishCap: 0
+    cellSeconds: 0
+    swiftCellSeconds: 0
+    fullHoldSeconds: 0
+    flashEarly: 0
+    flashLate: 0
+    flashDamage: 1
+    flashBreak: 1
+    armorAfter: 0
+    resistance: 0
+    riposteWindow: 0
+    riposteSafe: 0
+    riposteRange: 0
     stages: []
     stageThresholds: []
+    stanceSeconds: 0
+    readySeconds: 0
+    readyDamageMultiplier: 1
+    holdFacing: 0
+    drawWalkSpeed: 0
+    minimumDrawDamage: 0
     interruptActions: 1
     fullChargeVfxKey: 
+    chargeFocus: {fileID: 0}
+    initialFocusScale: 0.45
     fullChargeVfxSocket: 3
     fullChargeVfxOffset: {x: 0, y: 0, z: 0}
   overrideComboRoutes: 0
@@ -47,8 +84,8 @@ MonoBehaviour:
   reserveJumpFinisher: 0
   counterBladeEnergy: 0
   bladeGlow: {r: 0, g: 0, b: 0, a: 0}
-  bladeGlowRange: 0
   bladeGlowIntensity: 0
+  weaponTrailDurationScale: 1
   evadeBladeEnergy: 0
   comboRoutes: []
   overrideComboLinkWindow: 0

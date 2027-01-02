@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Skeleton_Sword_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
   groundRetreat: 0
   walkStride:
@@ -64,6 +70,15 @@ MonoBehaviour:
     - Key:
         value: Skeleton.Sword.Attack.2.02
       Value: {fileID: 11400000, guid: 8b7e29a7cad0d554785525d912324c33, type: 2}
+    - Key:
+        value: Skeleton.Sword.Feint.04
+      Value: {fileID: 11400000, guid: 1bdf765fffb8fd840a04fc7270eac113, type: 2}
+    - Key:
+        value: Skeleton.Sword.Discipline.05
+      Value: {fileID: 11400000, guid: 5e35070dee822554bba63e82b0c3b28f, type: 2}
+    - Key:
+        value: Skeleton.Sword.LeapSlash.03
+      Value: {fileID: 11400000, guid: 4b45d1de927f40c499d25d9e344a90a8, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

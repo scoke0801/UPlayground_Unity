@@ -13,7 +13,14 @@ MonoBehaviour:
   m_Name: FoeCreature_Motions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
+  groundRetreat: 0
   walkStride:
     speed: 1.59
     stance: {x: 0, y: 0}
@@ -48,6 +55,8 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
+  leftToePath: 
+  rightToePath: 
   maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: e4ba67d84da258a42a1e4199111bc2ad, type: 2}
@@ -56,6 +65,15 @@ MonoBehaviour:
     - Key:
         value: FoeCreature.Basic.01
       Value: {fileID: 11400000, guid: cb84a40e29e8df34c9220f830254d014, type: 2}
+    - Key:
+        value: FoeCreature.Charge.02
+      Value: {fileID: 11400000, guid: 87859713a1ae5be40b0e29b8fe3d2ef9, type: 2}
+    - Key:
+        value: FoeCreature.HeldSwing.03
+      Value: {fileID: 11400000, guid: 93d3c8a6ed02ada4f8446b53c57b4126, type: 2}
+    - Key:
+        value: FoeCreature.DoubleSwing.04
+      Value: {fileID: 11400000, guid: d5a544a562fc34f428c0d42e10c44433, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

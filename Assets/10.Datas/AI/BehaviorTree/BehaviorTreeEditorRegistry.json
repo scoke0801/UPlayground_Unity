@@ -86,6 +86,10 @@
             "label": "버티기 시작"
         },
         {
+            "key": "DelayNextWindup",
+            "label": "다음 공격 준비 동작 늦추기"
+        },
+        {
             "key": "SelectedIntent",
             "label": "선택 의도 조건"
         },
@@ -156,6 +160,10 @@
         {
             "key": "BeginDefianceNode",
             "label": "버티기 시작"
+        },
+        {
+            "key": "DelayNextWindupNode",
+            "label": "다음 공격 준비 동작 늦추기"
         },
         {
             "key": "WasLastHitHeavyNode",
@@ -2100,6 +2108,48 @@
             "intValue": 0,
             "floatValue": 0.0,
             "stringValue": "",
+            "vector3Value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            }
+        },
+        {
+            "stableId": "85c6c38261b14a4159c32228563d3cd2",
+            "key": "Group.Role",
+            "identifier": "",
+            "aliases": [],
+            "type": 3,
+            "label": "그룹 전투 역할",
+            "description": "",
+            "scope": 3,
+            "writePolicy": 0,
+            "required": false,
+            "boolValue": false,
+            "intValue": 0,
+            "floatValue": 0.0,
+            "stringValue": "None",
+            "vector3Value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            }
+        },
+        {
+            "stableId": "001333ccb77d564d1f1adaca6b1b11e9",
+            "key": "Group.Morale",
+            "identifier": "",
+            "aliases": [],
+            "type": 3,
+            "label": "그룹 사기",
+            "description": "",
+            "scope": 3,
+            "writePolicy": 0,
+            "required": false,
+            "boolValue": false,
+            "intValue": 0,
+            "floatValue": 0.0,
+            "stringValue": "Steady",
             "vector3Value": {
                 "x": 0.0,
                 "y": 0.0,

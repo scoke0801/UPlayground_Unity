@@ -1,0 +1,506 @@
+{
+    "schemaVersion": 1,
+    "id": "EnemyBehavior_MoonMoth_Swoop",
+    "displayName": "월식나방 — 맴돌다 한 번에 파고드는 급습형",
+    "actorKind": "Ground",
+    "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/MoonMoth/BehaviorData_MoonMoth.asset",
+    "blackboard": {
+        "tickInterval": 0.08,
+        "enablePatrol": true,
+        "optimalCombatDistance": 1.22,
+        "minCombatDistance": 0.82,
+        "personalSpaceDistance": 0.7,
+        "preferredRange": 4.5,
+        "aggression": 0.42,
+        "reactionChance": 0.55,
+        "counterChance": 0.05,
+        "guardChance": 0.0,
+        "dodgeChance": 0.0,
+        "retreatChance": 0.4,
+        "punishRecoveryChance": 0.85,
+        "antiGuardChance": 0.3,
+        "revengeChance": 0.1,
+        "circleWeight": 0.85,
+        "maxComboPressureCount": 1,
+        "minRetreatCooldown": 1.5
+    },
+    "groups": [
+        {
+            "name": "00 Survival And Interrupt",
+            "priority": 1000,
+            "rules": [
+                {
+                    "name": "DefyLightCombo",
+                    "priority": 1100,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "BlockedStateKeep",
+                    "priority": 1000,
+                    "when": [
+                        { "condition": "IsBlockedEnemyState" }
+                    ],
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                },
+                {
+                    "name": "DefyLightComboAfterState",
+                    "priority": 995,
+                    "when": [
+                        { "condition": "HasTarget" },
+                        { "condition": "CanDefyLightHits" }
+                    ],
+                    "do": [
+                        { "action": "BeginDefiance" },
+                        { "action": "ExecuteAttack" }
+                    ]
+                },
+                {
+                    "name": "NoTargetPatrol",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "HasTarget", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "PatrolOrIdle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "05 Swarm Morale",
+            "priority": 975,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "ShakenBackOff",
+                    "priority": 985,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Shaken" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat" }
+                    ]
+                },
+                {
+                    "name": "BrokenRun",
+                    "priority": 980,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Broken" },
+                        { "condition": "DistanceLessOrEqual", "value": "9" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat" }
+                    ]
+                },
+                {
+                    "name": "BrokenWatchFromAfar",
+                    "priority": 975,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Broken" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "07 Face Before Attack",
+            "priority": 958,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 958,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "08 Below Half Health",
+            "priority": 957,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "FrayedWingFlurry",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "MothFlurry" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher", "cooldownId": "MothFlurry", "cooldownDuration": 8.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Attack Turn",
+            "priority": 955,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnStrike",
+                    "priority": 950,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "MothTurn" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "MothTurn", "cooldownDuration": 3.4 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "10 Immediate Reactions",
+            "priority": 940,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PoiseBreakDrift",
+                    "priority": 940,
+                    "when": [
+                        { "condition": "IsPoiseBroken" },
+                        { "condition": "CooldownReady", "value": "MothPoise" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "MothPoise", "cooldownDuration": 4.0 }
+                    ]
+                },
+                {
+                    "name": "ScatterWhenSwatted",
+                    "priority": 935,
+                    "when": [
+                        { "condition": "RecentHitCountGreaterOrEqual", "value": "2" },
+                        { "condition": "CooldownReady", "value": "MothSpace" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "MothSpace", "cooldownDuration": 5.5 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "15 Swoop Cycle",
+            "priority": 930,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PeelAwayAfterSwoop",
+                    "priority": 930,
+                    "when": [
+                        { "condition": "ConsecutiveAttackCountGreaterOrEqual", "value": "1" },
+                        { "condition": "CooldownReady", "value": "MothSpace" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "MothSpace", "cooldownDuration": 5.5 }
+                    ]
+                },
+                {
+                    "name": "SwoopOnRecovery",
+                    "priority": 925,
+                    "when": [
+                        { "condition": "IsPlayerRecovering" },
+                        { "condition": "DistanceGreater", "value": "2" },
+                        { "condition": "DistanceLessOrEqual", "value": "7.5" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "MothSwoop" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Pressure", "style": "Charge", "cooldownId": "MothSwoop", "cooldownDuration": 3.0 }
+                    ]
+                },
+                {
+                    "name": "SwoopOnStagger",
+                    "priority": 920,
+                    "when": [
+                        { "condition": "IsPlayerStaggered" },
+                        { "condition": "DistanceGreater", "value": "2" },
+                        { "condition": "DistanceLessOrEqual", "value": "7.5" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "MothSwoop" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Pressure", "style": "Charge", "cooldownId": "MothSwoop", "cooldownDuration": 3.0 }
+                    ]
+                },
+                {
+                    "name": "DiveFromMoon",
+                    "priority": 918,
+                    "when": [
+                        { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Signature" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "MothDive" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Signature", "cooldownId": "MothDive", "cooldownDuration": 13.0 }
+                    ]
+                },
+                {
+                    "name": "SwoopBeat",
+                    "priority": 915,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "2.6" },
+                        { "condition": "DistanceLessOrEqual", "value": "6.5" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "MothSwoop" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.72, "action": "RequestAction", "intent": "Pressure", "style": "Charge", "cooldownId": "MothSwoop", "cooldownDuration": 4.2 },
+                        { "weight": 0.28, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "MothSwoop", "cooldownDuration": 1.2 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "30 Player Read Reactions",
+            "priority": 900,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "FlutterPastDodge",
+                    "priority": 900,
+                    "when": [
+                        { "condition": "IsPlayerDodgingFrequently" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "MothAntiDodge" }
+                    ],
+                    "do": [
+                        { "action": "DelayNextWindup", "duration": 0.3 },
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "MothAntiDodge", "cooldownDuration": 3.4 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "40 Execute Selected Intent",
+            "priority": 880,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "IntentPunish",
+                    "priority": 880,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Punish" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "IntentAttack",
+                    "priority": 875,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "IntentAttackApproach",
+                    "priority": 872,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Attack" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentCounter",
+                    "priority": 870,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Counter" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "CooldownReady", "value": "MothIntentCounter" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "cooldownId": "MothIntentCounter", "cooldownDuration": 2.6 }
+                    ]
+                },
+                {
+                    "name": "IntentPressure",
+                    "priority": 865,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Pressure" },
+                        { "condition": "CooldownReady", "value": "MothIntentPressure" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "MothIntentPressure", "cooldownDuration": 1.6 }
+                    ]
+                },
+                {
+                    "name": "IntentKeepDistance",
+                    "priority": 860,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "KeepDistance" },
+                        { "condition": "CooldownReady", "value": "MothIntentKeep" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.7, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "MothIntentKeep", "cooldownDuration": 2.4 },
+                        { "weight": 0.3, "action": "RequestAction", "intent": "Retreat", "cooldownId": "MothSpace", "cooldownDuration": 5.5 }
+                    ]
+                },
+                {
+                    "name": "IntentDefend",
+                    "priority": 855,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Defend" },
+                        { "condition": "CooldownReady", "value": "MothSpace" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "MothSpace", "cooldownDuration": 5.5 }
+                    ]
+                },
+                {
+                    "name": "IntentRetreat",
+                    "priority": 850,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Retreat" },
+                        { "condition": "CooldownReady", "value": "MothSpace" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "MothSpace", "cooldownDuration": 5.5 }
+                    ]
+                },
+                {
+                    "name": "IntentChase",
+                    "priority": 845,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Chase" },
+                        { "condition": "HasAttackInRange", "invert": true }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "IntentRecover",
+                    "priority": 840,
+                    "when": [
+                        { "condition": "SelectedIntent", "value": "Recover" },
+                        { "condition": "CooldownReady", "value": "MothIntentRecover" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "MothIntentRecover", "cooldownDuration": 2.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "50 Default Combat Rhythm",
+            "priority": 820,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "RhythmTouch",
+                    "priority": 820,
+                    "when": [
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack" }
+                    ]
+                },
+                {
+                    "name": "RhythmReturnToHover",
+                    "priority": 815,
+                    "when": [
+                        { "condition": "DistanceGreater", "value": "6.5" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Chase" }
+                    ]
+                },
+                {
+                    "name": "RhythmDriftOut",
+                    "priority": 810,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "2.6" },
+                        { "condition": "CooldownReady", "value": "MothSpace" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Retreat", "cooldownId": "MothSpace", "cooldownDuration": 5.5 }
+                    ]
+                },
+                {
+                    "name": "RhythmHover",
+                    "priority": 805,
+                    "when": [
+                        { "condition": "CooldownReady", "value": "MothHover" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "MothHover", "cooldownDuration": 1.4 }
+                    ]
+                },
+                {
+                    "name": "RhythmIdle",
+                    "priority": 800,
+                    "do": [
+                        { "action": "KeepCurrentState" }
+                    ]
+                }
+            ]
+        }
+    ]
+}

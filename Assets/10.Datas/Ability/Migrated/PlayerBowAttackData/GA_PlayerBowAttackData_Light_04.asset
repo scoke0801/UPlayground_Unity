@@ -22,7 +22,7 @@ MonoBehaviour:
         imbuedHeatWeight: 1
         damage: 77
         poiseDamage: 231
-        breakDamage: 77
+        breakDamage: 18
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0

@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: MainPlant_04_NeckSlam
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: MainPlant_04_NeckSlam
+    sections:
+    - id: section_f5f3f388a39d42cc97469c62f396b0e9
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: b23e5c4784e14f35bde1295527b7a41f
+      motionName: MainPlant_04_NeckSlam_1
+      motionClip: {fileID: 6720303635017113406, guid: 94697a1fa0caf874aa2645ba5a2e85ed, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.15
+      playbackSpeed: 0.2
+      events: []
+    - id: 565078cb124249f9abf8cc332c99a438
+      motionName: MainPlant_04_NeckSlam_2
+      motionClip: {fileID: 6720303635017113406, guid: 94697a1fa0caf874aa2645ba5a2e85ed, type: 3}
+      markers: []
+      clipStartTime: 0.15
+      clipEndTime: 1.67
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807381075
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807381075
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.84
+        endTime: 1.05
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 1
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 1.65}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 1
+          boxSize: {x: 1.8, y: 2, z: 3.1}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

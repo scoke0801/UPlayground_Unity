@@ -175,7 +175,7 @@ MonoBehaviour:
     targetPolicy: 2
     targetRelation: 2
     minDistance: 0
-    maxDistance: 0.55
+    maxDistance: 1.05
   targeting:
     mode: 0
     indicatorRadius: 0

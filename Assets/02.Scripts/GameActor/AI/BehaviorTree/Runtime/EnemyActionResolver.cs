@@ -71,7 +71,7 @@ namespace UPlayGround.AI.BehaviorTree
         /// <summary>새 공격을 보류할 때만 예약을 반환한다. 이미 실행 중인 공격의 슬롯은 유지한다.</summary>
         internal static void ReleaseUncommittedAttackSlot(BehaviorTreeContext context, ActorMovementController controller)
         {
-            if (controller?.CurrentState?.StateId is ActorStateId.Attack or ActorStateId.Flying_GroundAttack or ActorStateId.Flying_Dive)
+            if (controller?.CurrentState?.StateId is ActorStateId.Attack or ActorStateId.Counter or ActorStateId.Flying_GroundAttack or ActorStateId.Flying_Dive)
                 return;
             context?.GetComponentCached<EnemyAIContext>()?.ReleaseGroupSlot();
             context?.GetComponentCached<EnemyFlyingAIContext>()?.ReleaseGroupSlot();

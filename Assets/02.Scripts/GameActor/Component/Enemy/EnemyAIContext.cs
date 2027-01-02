@@ -43,6 +43,13 @@ namespace UPlayGround.Components
         public abstract float GuardDuration { get; }
         public abstract GroupIntentBias CurrentGroupIntentBias { get; }
 
+        /// <summary>무리에서 맡은 몫. 무리에 속하지 않으면 None.</summary>
+        public virtual GroupCombatRole GroupRole => GroupCombatRole.None;
+        /// <summary>무리의 사기. 무리에 속하지 않으면 Steady.</summary>
+        public virtual GroupMorale GroupMorale => GroupMorale.Steady;
+        /// <summary>다음 공격까지의 대기 시간이 끝났는지 여부.</summary>
+        public virtual bool IsActionDelayElapsed => true;
+
         /// <summary> 정지형 액터가 대기 중에도 타겟을 바라보도록 회전할지 여부. </summary>
         public virtual bool FaceTargetWhileIdle => false;
         /// <summary> 대기 중 타겟 조준 회전 속도. </summary>

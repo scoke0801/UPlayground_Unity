@@ -104,6 +104,7 @@ namespace UPlayGround.AI.BehaviorTree.Editor
             [MonsterBehaviorJsonNodeKeys.Actions.KeepCurrentState] = new(JsonNodeActorScope.Common, (tree, _, row) => CreateActionLeaf<KeepCurrentStateNode>(tree, row)),
             [MonsterBehaviorJsonNodeKeys.Actions.PatrolOrIdle] = new(JsonNodeActorScope.GroundOnly, (tree, _, row) => CreatePatrolOrIdleNode(tree, row)),
             [MonsterBehaviorJsonNodeKeys.Actions.BeginDefiance] = new(JsonNodeActorScope.GroundOnly, (tree, _, row) => CreateActionLeaf<BeginDefianceNode>(tree, row)),
+            [MonsterBehaviorJsonNodeKeys.Actions.DelayNextWindup] = new(JsonNodeActorScope.GroundOnly, (tree, action, row) => CreateDelayNextWindupNode(tree, action.duration, row)),
             [MonsterBehaviorJsonNodeKeys.Actions.Transition] = new(JsonNodeActorScope.GroundOnly, (tree, action, row) => CreateTransitionNode(tree, action.state, row, action.cooldownId, action.cooldownDuration)),
             [MonsterBehaviorJsonNodeKeys.Actions.RequestAction] = new(JsonNodeActorScope.Common, (tree, action, row) => CreateRequestActionNode(tree, action, row)),
             [MonsterBehaviorJsonNodeKeys.Actions.RequestAttackSlot] = new(JsonNodeActorScope.GroundOnly, (tree, _, row) => CreateActionLeaf<RequestEnemyAttackSlotNode>(tree, row)),
@@ -708,6 +709,13 @@ namespace UPlayGround.AI.BehaviorTree.Editor
             var node = CreateConditionLeaf<CanDefyLightHitsNode>(tree, row);
             if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var threshold))
                 node.Threshold = threshold;
+            return node;
+        }
+
+        private static DelayNextWindupNode CreateDelayNextWindupNode(BehaviorTreeAsset tree, float duration, int row)
+        {
+            var node = CreateActionLeaf<DelayNextWindupNode>(tree, row);
+            SetPrivateField(node, "_delay", Mathf.Max(0f, duration));
             return node;
         }
 

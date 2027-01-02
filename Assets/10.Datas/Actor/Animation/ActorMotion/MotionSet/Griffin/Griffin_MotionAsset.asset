@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Griffin_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
   groundRetreat: 0
   walkStride:
@@ -58,10 +64,10 @@ MonoBehaviour:
     _serializedList:
     - Key:
         value: griffin.Attack.1.01
-      Value: {fileID: 11400000, guid: f9c202542d5507e42aec5fe12538a90e, type: 2}
+      Value: {fileID: 11400000, guid: 7658339008b02434e9b7ad44776128e4, type: 2}
     - Key:
         value: griffin.Attack.2.02
-      Value: {fileID: 11400000, guid: 88840b41980a9084798c4148507eaf19, type: 2}
+      Value: {fileID: 11400000, guid: db817188c72133041a145b210e23dad2, type: 2}
     - Key:
         value: griffin.Attack.3.03
       Value: {fileID: 11400000, guid: 581a04dccfcb5474181860bc4c439d7a, type: 2}
@@ -74,6 +80,9 @@ MonoBehaviour:
     - Key:
         value: griffin.Gust.Wingbeat
       Value: {fileID: 11400000, guid: 0d9a8a7a641a00747a7550a1a6df0363, type: 2}
+    - Key:
+        value: griffin.WingSpin.06
+      Value: {fileID: 11400000, guid: b3abdaf5e692ebf42b4fd5a07e957432, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

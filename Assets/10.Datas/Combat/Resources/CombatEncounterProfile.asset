@@ -24,3 +24,4 @@ MonoBehaviour:
   guardTrackingSpeed: 360
   longComboSeconds: 3
   continuousHitGap: 1.5
+  defaultGroupTactics: {fileID: 11400000, guid: aa4c2c41e90f63f428f1177e2a544e8a, type: 2}

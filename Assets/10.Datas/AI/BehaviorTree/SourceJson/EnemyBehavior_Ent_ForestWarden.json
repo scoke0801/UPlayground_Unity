@@ -85,6 +85,51 @@
             ]
         },
         {
+            "name": "05 Grove Morale",
+            "priority": 975,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "ShakenRootDown",
+                    "priority": 985,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Shaken" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Recover", "style": "Idle" }
+                    ]
+                },
+                {
+                    "name": "EnragedStomp",
+                    "priority": 980,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Enraged" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy" }
+                    ]
+                },
+                {
+                    "name": "EnragedCharge",
+                    "priority": 975,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Morale", "op": "Equal", "value": "Enraged" },
+                        { "condition": "DistanceGreater", "value": "3" },
+                        { "condition": "DistanceLessOrEqual", "value": "8" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "EntCharge" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Pressure", "style": "Charge", "cooldownId": "EntCharge", "cooldownDuration": 4.0 }
+                    ]
+                }
+            ]
+        },
+        {
             "name": "05 Warden Support",
             "priority": 970,
             "when": [
@@ -122,6 +167,77 @@
             ]
         },
         {
+            "name": "07 Face Before Attack",
+            "priority": 969,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnBeforeStrike",
+                    "priority": 969,
+                    "when": [
+                        { "condition": "IsTargetBehind" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanUseSkill" },
+                        { "condition": "HasAttackSlot" }
+                    ],
+                    "do": [
+                        { "action": "Transition", "state": "Idle" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "08 Below Half Health",
+            "priority": 968,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "UprootedStomp",
+                    "priority": 946,
+                    "when": [
+                        { "condition": "IsSelfLowHealth", "value": "0.5" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Finisher" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "HasLineOfSight" },
+                        { "condition": "CooldownReady", "value": "EntStomp" }
+                    ],
+                    "do": [
+                        { "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Finisher", "cooldownId": "EntStomp", "cooldownDuration": 11.0 }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "09 Attack Turn",
+            "priority": 966,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "TurnSwing",
+                    "priority": 950,
+                    "when": [
+                        { "condition": "DistanceLessOrEqual", "value": "2.3" },
+                        { "condition": "ActionDelayElapsed" },
+                        { "condition": "CanActivateAbility", "attackCategory": "Basic" },
+                        { "condition": "HasAttackSlot" },
+                        { "condition": "CooldownReady", "value": "EntTurn" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.65, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "cooldownId": "EntTurn", "cooldownDuration": 4.0 },
+                        { "weight": 0.35, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "cooldownId": "EntTurn", "cooldownDuration": 4.0 }
+                    ]
+                }
+            ]
+        },
+        {
             "name": "10 Emergency Reactions",
             "priority": 960,
             "when": [
@@ -150,14 +266,14 @@
                             "intent": "Evade",
                             "style": "Step",
                             "cooldownId": "EntPoiseBreak",
-                            "cooldownDuration": 2.6
+                            "cooldownDuration": 4.5
                         },
                         {
                             "weight": 0.4,
                             "action": "RequestAction",
                             "intent": "Retreat",
                             "cooldownId": "EntPoiseBreak",
-                            "cooldownDuration": 2.6
+                            "cooldownDuration": 4.5
                         }
                     ]
                 },
@@ -180,7 +296,7 @@
                             "intent": "Evade",
                             "style": "Step",
                             "cooldownId": "EntRepeatedHit",
-                            "cooldownDuration": 3.0
+                            "cooldownDuration": 6.0
                         }
                     ]
                 }
@@ -282,7 +398,7 @@
                             "intent": "Evade",
                             "style": "Step",
                             "cooldownId": "EntAttackRead",
-                            "cooldownDuration": 2.4
+                            "cooldownDuration": 5.5
                         },
                         {
                             "weight": 0.45,
@@ -290,7 +406,7 @@
                             "intent": "Pressure",
                             "style": "Flank",
                             "cooldownId": "EntAttackRead",
-                            "cooldownDuration": 2.4
+                            "cooldownDuration": 5.5
                         }
                     ]
                 },
@@ -318,6 +434,29 @@
                             "action": "ExecuteAttack",
                             "attackCategory": "Heavy"
                         }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "35 Grove Role",
+            "priority": 895,
+            "when": [
+                { "condition": "HasTarget" }
+            ],
+            "rules": [
+                {
+                    "name": "PressureBlockEscape",
+                    "priority": 895,
+                    "when": [
+                        { "condition": "BlackboardCompare", "key": "Group.Role", "op": "Equal", "value": "Pressure" },
+                        { "condition": "DistanceLessOrEqual", "value": "6" },
+                        { "condition": "CooldownReady", "value": "EntRole" }
+                    ],
+                    "select": "WeightedRandom",
+                    "choices": [
+                        { "weight": 0.55, "action": "RequestAction", "intent": "KeepDistance", "style": "Circle", "cooldownId": "EntRole", "cooldownDuration": 2.0 },
+                        { "weight": 0.45, "action": "RequestAction", "intent": "Pressure", "style": "Flank", "cooldownId": "EntRole", "cooldownDuration": 2.0 }
                     ]
                 }
             ]
@@ -421,6 +560,9 @@
                             "value": "Counter"
                         },
                         {
+                            "condition": "IsPlayerAttacking"
+                        },
+                        {
                             "condition": "DistanceLessOrEqual",
                             "value": "optimalCombatDistance"
                         },
@@ -490,7 +632,7 @@
                             "intent": "KeepDistance",
                             "style": "Circle",
                             "cooldownId": "EntIntentKeepDistance",
-                            "cooldownDuration": 1.8
+                            "cooldownDuration": 2.6
                         }
                     ]
                 },
@@ -513,7 +655,7 @@
                             "intent": "Evade",
                             "style": "Step",
                             "cooldownId": "EntIntentDefend",
-                            "cooldownDuration": 2.4
+                            "cooldownDuration": 4.5
                         }
                     ]
                 },
@@ -535,7 +677,7 @@
                             "action": "RequestAction",
                             "intent": "Retreat",
                             "cooldownId": "EntIntentRetreat",
-                            "cooldownDuration": 2.8
+                            "cooldownDuration": 6.0
                         }
                     ]
                 },

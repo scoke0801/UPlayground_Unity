@@ -175,8 +175,8 @@ namespace UPlayGround.Ability.Tests
                   Is.EqualTo(payload.attackInfo.motionKey));
         }
 
-        [TestCase("Bow.Ability.Skill.4", 3, 155f, 465f, 166f)]
-        [TestCase("Bow.Ability.Skill.5", 4, 210f, 630f, 225f)]
+        [TestCase("Bow.Ability.Skill.4", 3, 155f, 465f, 66f)]
+        [TestCase("Bow.Ability.Skill.5", 4, 210f, 630f, 88f)]
         public void Bow_다중투사체는_Damage_Poise_Break_총량을_보존한다(
             string motionKey,
             int expectedPhaseCount,

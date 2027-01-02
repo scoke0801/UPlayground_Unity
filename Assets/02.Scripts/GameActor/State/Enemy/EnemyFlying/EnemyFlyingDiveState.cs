@@ -52,6 +52,8 @@ namespace UPlayGround.State
 
         public override bool CanTransitionState(ActorStateId fromState) => true;
 
+        public override bool IsExecutingSkill => IsAttackDive;
+
         public override bool CanPlayHitReaction(in HitContext hit)
         {
             return base.CanPlayHitReaction(hit)

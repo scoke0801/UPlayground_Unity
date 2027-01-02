@@ -342,6 +342,58 @@ namespace UPlayGround.Components
             return Mathf.Max(authoredMin, dataDrivenApproach);
         }
 
+        /// <summary>
+        /// 정지 거리에 서서 쓸 수 있는 근접 공격의 최대 사거리.
+        /// 최소 거리가 정지 거리보다 먼 공격(달려들기)과 체력·레벨 조건으로 잠긴 공격은 그 자리에서 못 쓰므로 뺀다.
+        /// 넣으면 대형 자리가 기본 공격 밖으로 밀려나 서 있기만 한다.
+        /// </summary>
+        public static float ResolveStandingMeleeRange(
+            AbilitySetSO abilitySet,
+            float standDistance,
+            int currentLevel,
+            float personalSpaceDistance)
+        {
+            float maxRange = 0f;
+            if (abilitySet == null)
+                return maxRange;
+
+            foreach (GameplayAbilitySO ability in abilitySet.GetRuntimeAbilities())
+            {
+                if (ability?.activation == null || ability.variants == null
+                    || ability.activation.minDistance > standDistance)
+                    continue;
+
+                for (var i = 0; i < ability.variants.Count; i++)
+                {
+                    if (!UPlayGroundAbilityPayloadResolver.TryResolveAttackInfo(
+                            ability.variants[i],
+                            out AbilityAttackInfo attackInfo)
+                        || !EnemyAbilitySelectionPolicy.IsAISelectableAttack(attackInfo)
+                        || attackInfo.baseInfo.attackType != AttackType.Melee
+                        || attackInfo.isAerialSkill
+                        || !attackInfo.IsUnlockedForLevel(currentLevel)
+                        || RequiresSelfHealth(attackInfo.conditionGroup))
+                        continue;
+
+                    maxRange = Mathf.Max(
+                        maxRange,
+                        ResolveEffectiveMaxDistance(ability, attackInfo, personalSpaceDistance));
+                }
+            }
+
+            return maxRange;
+        }
+
+        private static bool RequiresSelfHealth(SkillConditionGroup conditionGroup)
+        {
+            if (conditionGroup?.conditions == null)
+                return false;
+            for (var i = 0; i < conditionGroup.conditions.Count; i++)
+                if (conditionGroup.conditions[i]?.type == ConditionType.SelfHealthBased)
+                    return true;
+            return false;
+        }
+
         private static bool MatchesStaticRangeConditions(
             SkillConditionGroup conditionGroup,
             float distanceToTarget)

@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: RottenDemon_Motions
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 1
+  groundRetreat: 0
+  walkStride:
+    speed: 1.671
+    stance: {x: 0.072917, y: 0.4375}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 3.553
+    stance: {x: 0.03125, y: 0.270833}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 11400000, guid: 3a4afc478e2e3d3cc7ecab4304e0657d, type: 2}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 0}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 2257255305288897714, guid: d3ef18029dadeb147a0aee497e6fc08d, type: 3}
+    stride:
+      speed: 6.24677
+      stance: {x: 0.4375, y: 0.229167}
+      leftStance: {x: 0, y: 0.125}
+      cycles: 2
+      extra:
+      - left: {x: -0.041667, y: 0.229167}
+        right: {x: 0.458333, y: 0.229167}
+  rigStrides: []
+  referenceLegLength: 0.773532
+  sprintSpeed: 6.24677
+  sprintThresholds: {x: 4.2336, y: 4.704}
+  maxStrideRate: 1.45
+  gaitThresholds: {x: 2.12, y: 2.4}
+  strideAcceleration: 17
+  strideBraking: 25
+  leftToePath: root/pelvis/thigh_l/calf_l/foot_l/ball_l
+  rightToePath: root/pelvis/thigh_r/calf_r/foot_r/ball_r
+  maxPlantCorrection: 0.09
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Skeleton.Common.Attack.1.01
+      Value: {fileID: 11400000, guid: b520f8462224b32488e0572eb34c7182, type: 2}
+    - Key:
+        value: Skeleton.Common.Attack.2.02
+      Value: {fileID: 11400000, guid: 330264c3a3d27444ca09dd005b45e5ab, type: 2}
+    - Key:
+        value: RottenDemon.RightSwing.01
+      Value: {fileID: 11400000, guid: 7fabf0c241a59aa42a0fa83c52b2e07c, type: 2}
+    - Key:
+        value: RottenDemon.LeftSwing.02
+      Value: {fileID: 11400000, guid: 4db2f609a3f3c0441a8b65e203da8666, type: 2}
+    - Key:
+        value: RottenDemon.Stomp.03
+      Value: {fileID: 11400000, guid: 10cc066e31cff40448d22fa52aa688d0, type: 2}
+    - Key:
+        value: RottenDemon.Lunge.04
+      Value: {fileID: 11400000, guid: bfb503e5677ebd64d8c31add0804a892, type: 2}
+    - Key:
+        value: RottenDemon.Rampage.05
+      Value: {fileID: 11400000, guid: fed81c8d112e87f4ca116a1c05d9c351, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 0447e1782a771bf4abd124b4b2798651, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: ef7436feaf7232e4aa23777ce824e257, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: f011cbd1061f2b24f8e4d1ef9faea009, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: f011cbd1061f2b24f8e4d1ef9faea009, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: c4ea4e5292d22534ba99f51462c73bb5, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: 3bce923447d92694daead90519323e03, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Air.Hit
+      Value: {fileID: 11400000, guid: 10014f61207c3ec4487524fd7e41c520, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Air.Down
+      Value: {fileID: 11400000, guid: 18d3de73ed92e0341a88fe9ea03c117f, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Air.Getup
+      Value: {fileID: 11400000, guid: 91e02b2ec63b4bd46a1d95723a98e299, type: 2}

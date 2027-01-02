@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: PlantRoot_03_Uprise
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: PlantRoot_03_Uprise
+    sections:
+    - id: section_035208f67db642f691041caf3bb75d0d
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: fd26eafe39cd42acae15be708847fa57
+      motionName: PlantRoot_03_Uprise_1
+      motionClip: {fileID: 3303753250687842653, guid: cc2af03f35ca6334b810e8efb64415c6, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.12
+      playbackSpeed: 0.2
+      events: []
+    - id: 11bf06c1b4874aa0a295fac6123c3e81
+      motionName: PlantRoot_03_Uprise_2
+      motionClip: {fileID: 3303753250687842653, guid: cc2af03f35ca6334b810e8efb64415c6, type: 3}
+      markers: []
+      clipStartTime: 0.12
+      clipEndTime: 1.06
+      playbackSpeed: 3
+      events: []
+    - id: eaac5eb7658c4f469ecdcfadfeab312c
+      motionName: PlantRoot_03_Uprise_3
+      motionClip: {fileID: 3303753250687842653, guid: cc2af03f35ca6334b810e8efb64415c6, type: 3}
+      markers: []
+      clipStartTime: 1.06
+      clipEndTime: 2.33
+      playbackSpeed: 1.2
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807381111
+    - rid: 958012201807381112
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 958012201807381111
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.66
+        endTime: 0.877
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0.7, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 1.6
+          boxSize: {x: 1, y: 1, z: 1}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 958012201807381112
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.66
+        endTime: 0.877
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 4994997792314849709, guid: 41b241ed54cb54c46b48acfebf17842a, type: 3}
+        replacesWeaponTrail: 0
+        scale: 0.4
+        poolCapacity: 2
+        preparedWindup:
+          rid: -2
+        spawnPointName: 
+        offset: {x: 0, y: 1, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 0
+        projectToGround: 1
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9

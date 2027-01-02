@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Ent_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 11400000, guid: 91f065285a9603b4ca92f75e5132cc32, type: 2}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
   groundRetreat: 1
   walkStride:
@@ -83,6 +89,9 @@ MonoBehaviour:
     - Key:
         value: Golem.Attack.4.04
       Value: {fileID: 11400000, guid: 4e422869950556c4b97bd155b7da15b7, type: 2}
+    - Key:
+        value: Ent.LeapSmash.06
+      Value: {fileID: 11400000, guid: 07c4c0fc5f67e234789f5740642e3873, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

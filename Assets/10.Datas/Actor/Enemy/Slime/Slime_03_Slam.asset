@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: Slime_03_Slam
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Slime_03_Slam
+    sections:
+    - id: section_e40f507f71f14b4eb7ad47fa579fdf0e
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 85e6ff075f484da7996c9553ab942787
+      motionName: Slime_03_Slam_1
+      motionClip: {fileID: 5057820397501807338, guid: 5b71f5fc67e37194c90e354c3f49b010, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.35
+      playbackSpeed: 0.7
+      events: []
+    - id: 749d7b9bfbc24ab480ded7dbe4210980
+      motionName: Slime_03_Slam_2
+      motionClip: {fileID: 5057820397501807338, guid: 5b71f5fc67e37194c90e354c3f49b010, type: 3}
+      markers: []
+      clipStartTime: 0.35
+      clipEndTime: 0.7
+      playbackSpeed: 1
+      events: []
+    - id: 80544f340aa94ffea6971b0a72a45c82
+      motionName: Slime_03_Slam_3
+      motionClip: {fileID: 5057820397501807338, guid: 5b71f5fc67e37194c90e354c3f49b010, type: 3}
+      markers: []
+      clipStartTime: 0.7
+      clipEndTime: 0.76
+      playbackSpeed: 0.2
+      events: []
+    - id: 0176b80196b74a1c8c37b726ed34080b
+      motionName: Slime_03_Slam_4
+      motionClip: {fileID: 5057820397501807338, guid: 5b71f5fc67e37194c90e354c3f49b010, type: 3}
+      markers: []
+      clipStartTime: 0.76
+      clipEndTime: 1.53
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807381015
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807381015
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.29
+        endTime: 1.39
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0.4, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 1.5
+          boxSize: {x: 1, y: 1, z: 1}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

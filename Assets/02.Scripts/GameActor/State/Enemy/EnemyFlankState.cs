@@ -7,7 +7,7 @@ namespace UPlayGround.State
 {
     /// <summary>
     /// 측면 기동 상태
-    /// 타겟의 측면 또는 후방으로 이동한 뒤 공격한다.
+    /// 타겟의 측면 또는 후방으로 이동한 뒤, 무리의 공격 순번을 얻으면 공격한다.
     /// Circle과 달리 '목적지를 정하고 최단 경로로 이동 → 즉시 공격' 패턴이다.
     /// 
     /// Walk/Run 애니를 그대로 쓰되, 이동 목적지 계산으로 행동을 차별화한다.
@@ -29,6 +29,10 @@ namespace UPlayGround.State
         private float _flankTimer;
         private bool _hasReachedFlank;
         private bool _usesFormationSlot;
+        private bool _usesArc;
+        private Vector3 _arcGoal;
+        private float _arcRadius;
+        private float _arcAttackDistance;
         private UPlayGround.Gameplay.Tag.GameplayTag _lastLocoKey = default;
 
         private const float FLANK_SPEED_RATIO   = 1.1f;
@@ -36,6 +40,8 @@ namespace UPlayGround.State
         private const float MAX_FLANK_DURATION  = 2.5f;
         // 측면 목적지: 타겟으로부터 이 거리만큼 옆에 위치
         private const float FLANK_OFFSET_DIST   = 2.5f;
+        // 목표 측면까지 이 각도 안으로 들어오면 돌아 들어간 것으로 본다.
+        private const float ARC_ARRIVAL_DEGREES = 20f;
 
         public EnemyFlankState(
             ActorMovementController controller,
@@ -60,8 +66,9 @@ namespace UPlayGround.State
             var set = gameActor.Animator.MotionSet;
             if (set != null) _flankSpeed = set.LimitTravelSpeed(_flankSpeed, true, scale: gameActor.Animator.StrideScale(set));
 
-            CalculateFlankTarget();
-            if (_context.TryGetFormationSlotPosition(FLANK_OFFSET_DIST, out var formationTarget))
+            _usesArc = TryBeginArc();
+            if (!_usesArc) CalculateFlankTarget();
+            if (!_usesArc && _context.TryGetFormationSlotPosition(FLANK_OFFSET_DIST, out var formationTarget))
             {
                 _flankTarget = formationTarget;
                 _usesFormationSlot = true;
@@ -77,6 +84,46 @@ namespace UPlayGround.State
             base.OnExit(toState);
             if (_usesFormationSlot)
                 _context.ReleaseFormationSlot();
+        }
+
+        /// <summary>
+        /// 전략에 측면 각도가 있으면 진입할 때 본 플레이어의 정면을 기준으로 돌아 들어갈 방향을 정한다.
+        /// 플레이어가 그 사이에 돌아서면 정면에서 맞이할 수 있다.
+        /// </summary>
+        private bool TryBeginArc()
+        {
+            var data = _context != null ? _context.BehaviorData : null;
+            var strategy = data != null ? data.combatStrategy : null;
+            if (strategy == null || strategy.flankAngle <= 0f || !_detection.HasTarget) return false;
+            Transform target = _detection.CurrentTarget;
+            _arcGoal = EnemyFlankPolicy.ResolveGoalDirection(target.forward, motor.TransientPosition - target.position,
+                strategy.flankAngle, Random.value < 0.5f ? -1f : 1f);
+            _arcRadius = strategy.flankRadius;
+            _arcAttackDistance = Mathf.Max(_context.PersonalSpaceDistance, _context.OptimalCombatDistance * 0.9f);
+            return true;
+        }
+
+        private void UpdateArc()
+        {
+            _flankTarget = EnemyFlankPolicy.ResolveArcPoint(_detection.CurrentTarget.position, motor.TransientPosition,
+                _arcGoal, _arcRadius, _arcAttackDistance, out float remaining);
+            if (remaining <= ARC_ARRIVAL_DEGREES && _combat != null
+                && _combat.HasAvailableSkillAtDistance(_detection.DistanceToTarget))
+                FinishFlank(_context.IsActionDelayElapsed);
+        }
+
+        /// <summary>자리를 잡은 뒤 공격하거나, 차례가 아니면 다시 거리를 둔다.</summary>
+        private void FinishFlank(bool canAttack)
+        {
+            if (_hasReachedFlank) return;
+            _hasReachedFlank = true;
+            // 달리던 쪽을 보고 도착하면 허공을 치므로, 멈춰 서서 BT가 돌아선 뒤 공격을 고르게 한다.
+            if (canAttack && gameActor.TryGetComponent(out EnemyTacticalMemory memory) && memory.IsTargetBehind)
+                controller.TransitionToState(ActorStateId.Idle);
+            else if (canAttack && _context.TryRequestAttackSlot())
+                controller.TransitionToState(new EnemyAttackState(controller, _combat, _context, _detection));
+            else
+                controller.TransitionToState(ActorStateId.Circle, new EnemyCircleContext(_context.CircleDuration * 0.5f));
         }
 
         /// <summary>
@@ -119,27 +166,31 @@ namespace UPlayGround.State
             }
 
             _flankTimer += deltaTime;
-            if (_usesFormationSlot)
+            if (_usesArc)
+            {
+                UpdateArc();
+                if (_hasReachedFlank) return;
+            }
+            else if (_usesFormationSlot)
                 _context.TryGetFormationSlotPosition(FLANK_OFFSET_DIST, out _flankTarget);
 
             float distToFlank = Vector3.Distance(
                 new Vector3(motor.TransientPosition.x, 0, motor.TransientPosition.z),
                 new Vector3(_flankTarget.x, 0, _flankTarget.z));
 
-            if (distToFlank <= ARRIVAL_THRESHOLD && !_hasReachedFlank)
+            if (!_usesArc && distToFlank <= ARRIVAL_THRESHOLD && !_hasReachedFlank)
             {
-                _hasReachedFlank = true;
                 // 진형 슬롯은 도착 허용 반경 때문에 실제 타겟으로부터 공격 사거리 밖일 수 있다.
                 // 이 상태에서 Attack으로 바로 들어가면 선택 가능한 Ability가 없어
                 // Flank → Attack 실패를 반복하므로, 실제 거리에서 재검증한다.
                 if (_combat != null
                     && _combat.HasAvailableSkillAtDistance(_detection.DistanceToTarget))
                 {
-                    controller.TransitionToState(
-                        new EnemyAttackState(controller, _combat, _context, _detection));
+                    FinishFlank(canAttack: true);
                 }
                 else
                 {
+                    _hasReachedFlank = true;
                     controller.TransitionToState(
                         ActorStateId.Chase,
                         EnemyChaseContext.Default);
@@ -194,14 +245,15 @@ namespace UPlayGround.State
             targetVelocity = motor.GetDirectionTangentToSurface(
                 targetVelocity, motor.GroundingStatus.GroundNormal) * targetVelocity.magnitude;
 
-            currentVelocity = AdvanceGround(currentVelocity, targetVelocity, deltaTime, dirToFlank.magnitude - ARRIVAL_THRESHOLD);
+            currentVelocity = AdvanceGround(currentVelocity, targetVelocity, deltaTime,
+                _usesArc ? dirToFlank.magnitude : dirToFlank.magnitude - ARRIVAL_THRESHOLD);
         }
 
         public override void OnMovementHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint,
             ref KinematicCharacterController.HitStabilityReport hitStabilityReport)
         {
             // 측면 경로 막혔으면 재계산
-            CalculateFlankTarget();
+            if (!_usesArc) CalculateFlankTarget();
         }
     }
 }

@@ -1,0 +1,198 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: ChildPlant_04_Chomp
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: ChildPlant_04_Chomp
+    sections:
+    - id: section_bae8892e63924390ae3c035303851adb
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 884f0637f90d4d1da462dea1192f5c43
+      motionName: ChildPlant_04_Chomp_1
+      motionClip: {fileID: 8457827382905983551, guid: 0402e06cf6aeac64e83c04a5c4c9435e, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.13
+      playbackSpeed: 0.3
+      events: []
+    - id: f9a316f2afae432485f4252e1379d7a2
+      motionName: ChildPlant_04_Chomp_2
+      motionClip: {fileID: 8457827382905983551, guid: 0402e06cf6aeac64e83c04a5c4c9435e, type: 3}
+      markers: []
+      clipStartTime: 0.13
+      clipEndTime: 0.55
+      playbackSpeed: 1
+      events: []
+    - id: c18ad8ac893c40c2a6965f271ae8df84
+      motionName: ChildPlant_04_Chomp_3
+      motionClip: {fileID: 8992522252433359312, guid: 0402e06cf6aeac64e83c04a5c4c9435e, type: 3}
+      markers: []
+      clipStartTime: 0.15
+      clipEndTime: 1.05
+      playbackSpeed: 1.05
+      events: []
+    - id: 72231e3200264025b8c18b3100de1d95
+      motionName: ChildPlant_04_Chomp_4
+      motionClip: {fileID: 8457827382905983551, guid: 0402e06cf6aeac64e83c04a5c4c9435e, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.13
+      playbackSpeed: 0.24
+      events: []
+    - id: b508b406842c4c6e9ebc18c9562c7cca
+      motionName: ChildPlant_04_Chomp_5
+      motionClip: {fileID: 8457827382905983551, guid: 0402e06cf6aeac64e83c04a5c4c9435e, type: 3}
+      markers: []
+      clipStartTime: 0.13
+      clipEndTime: 1.25
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 958012201807381085
+    - rid: 958012201807381086
+    - rid: 958012201807381087
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 958012201807381085
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.463
+        endTime: 0.643
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 0
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 958012201807381086
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.234
+        endTime: 1.549
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 1
+        collisionSource: 0
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 958012201807381087
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2.282
+        endTime: 2.462
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 2
+        collisionSource: 0
+        hitboxGroupId: Default
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

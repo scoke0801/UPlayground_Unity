@@ -13,7 +13,14 @@ MonoBehaviour:
   m_Name: LavaBrute_Motions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    referenceLegLength: 0
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 1
+  groundRetreat: 0
   walkStride:
     speed: 1.51
     stance: {x: 0, y: 0}
@@ -48,6 +55,8 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
+  leftToePath: 
+  rightToePath: 
   maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: 072f11963f9cfab4ab2300c497881c3e, type: 2}
@@ -59,6 +68,12 @@ MonoBehaviour:
     - Key:
         value: LavaBrute.Swipe.01
       Value: {fileID: 11400000, guid: 479acea0ec1613a4790a9bb83d9f5f31, type: 2}
+    - Key:
+        value: LavaBrute.Leap.03
+      Value: {fileID: 11400000, guid: dcd0e97e798e57d4ab3c1ba6c38faebf, type: 2}
+    - Key:
+        value: LavaBrute.Rage.04
+      Value: {fileID: 11400000, guid: 65c838477961ef14d8f7108a050e64b0, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

@@ -93,9 +93,8 @@ MonoBehaviour:
   appendComboRoutes: 0
   reserveJumpFinisher: 1
   counterBladeEnergy: 2
-  bladeGlow: {r: 0.27, g: 0.8, b: 1, a: 1}
-  bladeGlowRange: 1.25
-  bladeGlowIntensity: 0.55
+  bladeGlow: {r: 0.48, g: 0.76, b: 1, a: 1}
+  bladeGlowIntensity: 0.2
   evadeBladeEnergy: 1
   comboRoutes:
   - routeId: Katana.Loop

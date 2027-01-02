@@ -34,6 +34,64 @@
       ]
     },
     {
+      "name": "05 Squad Morale",
+      "priority": 975,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "ShakenLowerGuard",
+          "priority": 985,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Morale",
+              "op": "Equal",
+              "value": "Shaken"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "KeepDistance",
+              "style": "Circle"
+            }
+          ]
+        },
+        {
+          "name": "RegroupFallBack",
+          "priority": 980,
+          "when": [
+            {
+              "condition": "BlackboardCompare",
+              "key": "Group.Morale",
+              "op": "Equal",
+              "value": "Regroup"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "10.0"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "StaffRegroup"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Retreat",
+              "cooldownId": "StaffRegroup",
+              "cooldownDuration": 3.8
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "10 근접 압박에서 거리 확보",
       "priority": 960,
       "when": [{ "condition": "HasTarget" }],

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3f08cb91d5e2604a92bd1b091d62183, type: 3}
+  m_Name: GroupTactics_ImpRaid
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Enemy.MonsterGroupTacticsSO
+  meleeSlotRatio: 0.5
+  meleeSlotCap: 2
+  rangedSlotRatio: 0.5
+  rangedSlotCap: 1
+  breatherSeconds: 0.8
+  attackIntervalSeconds: 0.8
+  offscreenAttackMultiplier: 0.25
+  attackerRotation: 0.6
+  shockSecondsMin: 1.5
+  shockSecondsMax: 1.8
+  shockRadius: 14
+  lossShockRatio: 0.5
+  reaction: 1
+  reactionSeconds: 4
+  fleeDistance: 9
+  aloneCount: 0
+  enragedAttackMultiplier: 1.25
+  enragedActionDelayMultiplier: 0.7

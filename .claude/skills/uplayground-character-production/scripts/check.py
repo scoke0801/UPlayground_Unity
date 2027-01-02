@@ -122,6 +122,11 @@ for side in ("Left", "Right"):
           and object_name(blocks.get(ref(entry, "anchor"), "")) == "SleevePivot_" + side
           and object_name(blocks.get(ref(entry, "end"), "")) == "Bind_" + side + "LowerArm", side + " 소매 연결")
 mesh = read(rear)
+flow = read(h / "Mukhwa_Drape.asset")
+check("m_VertexCount: 17524\n" in flow, "출전 헤어 정점")
+check(re.findall(r"^ +indexCount: (\d+)", flow, re.M) == ["65751"], "출전 헤어 인덱스")
+check(re.findall(r"^  m_IndexBuffer: (.+)$", flow, re.M) ==
+      re.findall(r"^  m_IndexBuffer: (.+)$", mesh, re.M), "출전 헤어 삼각형 유지")
 check(re.findall(r"^ +indexCount: (\d+)", mesh, re.M) == ["65751"], "뒷머리 인덱스")
 check("m_VertexCount: 17524\n" in mesh, "뒷머리 정점")
 check(hashlib.sha256(mesh.encode()).hexdigest() ==
@@ -137,7 +142,7 @@ check(not re.search(r"^  m_Name: Eye_[LR]$", model, re.M), "얼굴에 포함된 
 for part, mesh_path, material_path in [
         ("face_r02", "Meshes/face_r02.asset", "Materials/Sway_Face.mat"),
         ("Body25", "Refine/Mukhwa_Contour_Body25.asset", "Materials/Mukhwa_AsterSkin.mat"),
-        ("Silk11", "Meshes/Silk11_Rear.asset", "Materials/Sway_Hair.mat")]:
+        ("Silk11", "Mukhwa_Drape.asset", "Materials/Sway_Hair.mat")]:
     renderers = [i for i, b in blocks.items() if b.startswith("SkinnedMeshRenderer:") and object_name(b) == part]
     check(len(renderers) == 1 and "\n  m_Enabled: 1\n" in blocks[renderers[0]], f"{part} 출전 렌더러")
     if len(renderers) == 1:

@@ -55,6 +55,51 @@ namespace UPlayGround.Components
         private Transform _offKnuckle, _mainKnuckle;
         [Tooltip("원본 동작의 보조 손목이 그립에서 멀어질 때 보정을 줄이는 시작·종료 거리(m). 둘 다 0이면 유지합니다.")]
         [SerializeField] private Vector2 _releaseDistance;
+        [Tooltip("손목 기준 파지 자세. 애니메이션 본의 자식인 스킨 전용 보조 본만 지정한다.")]
+        [SerializeField] private FingerBinding[] _mainGripFingers = System.Array.Empty<FingerBinding>();
+        [SerializeField] private FingerBinding[] _offGripFingers = System.Array.Empty<FingerBinding>();
+
+        [System.Serializable]
+        private struct FingerBinding
+        {
+            public Transform skin;
+            public Vector3 position;
+            public Quaternion rotation;
+            [System.NonSerialized] private Pose _rest;
+            [System.NonSerialized] private bool _held;
+
+            public void Apply(Transform hand, float weight)
+            {
+                if (!skin) return;
+                if (!hand || weight <= 0f)
+                {
+                    if (_held) skin.SetLocalPositionAndRotation(_rest.position, _rest.rotation);
+                    _held = false;
+                    return;
+                }
+
+                if (!_held)
+                {
+                    _rest = new Pose(skin.localPosition, skin.localRotation);
+                    _held = true;
+                }
+                // 직전 IK 결과 대신 이번 프레임의 원본 손짓에서 시작한다.
+                var parent = skin.parent;
+                skin.SetPositionAndRotation(
+                    Vector3.Lerp(parent.TransformPoint(_rest.position), hand.TransformPoint(position), weight),
+                    Quaternion.Slerp(parent.rotation * _rest.rotation, hand.rotation * rotation, weight));
+            }
+        }
+
+        private void ApplyGripFingers(float hold, float support = 0f)
+        {
+            for (int i = 0; i < _mainGripFingers.Length; i++)
+                _mainGripFingers[i].Apply(_mainHand, hold);
+            for (int i = 0; i < _offGripFingers.Length; i++)
+                _offGripFingers[i].Apply(_offHand, support);
+        }
+
+        private void OnDisable() => ApplyGripFingers(0f);
         private int _pendingSolveFrame = -1;
 
         private Animator _animator;
@@ -136,6 +181,7 @@ namespace UPlayGround.Components
         /// <summary>모델 교체 시 호출. 새 Animator에 재바인딩하고 그립 오프셋을 무효화한다.</summary>
         public void Refresh(Animator newAnimator)
         {
+            ApplyGripFingers(0f);
             if (newAnimator == null)
             {
                 enabled = false;
@@ -185,6 +231,7 @@ namespace UPlayGround.Components
 
         public void ClearGrip()
         {
+            ApplyGripFingers(0f);
             _grip = null;
             _hasGrip = false;
             _gripWeight = 0f;
@@ -287,6 +334,30 @@ namespace UPlayGround.Components
         {
             if (!_solveAfterConstraints || _pendingSolveFrame != Time.frameCount) return;
             _pendingSolveFrame = -1;
+            SolveAfterConstraints();
+            if (_mainGripFingers.Length == 0 && _offGripFingers.Length == 0) return;
+            var socket = _gripEquipment ? _gripEquipment.SheathConstraint : null;
+            float hold = 0f;
+            if (_bonesBound && _hasGrip && _grip && socket && socket.isActiveAndEnabled &&
+                socket.constraintActive && socket.sourceCount > 0)
+            {
+                var source = socket.GetSource(0);
+                if (source.sourceTransform == _mainHand)
+                    hold = socket.weight * source.weight;
+            }
+            float support = 0f;
+            if (hold > 0f && _currentWeight > 0f && _offHand && _offKnuckle)
+            {
+                // 팔이 끝까지 펴져도 닿지 않으면 손바닥 길이에 걸쳐 파지를 푼다.
+                float palm = Vector3.Distance(_offHand.position, _offKnuckle.position);
+                float gap = Vector3.Distance(_offHand.position, _grip.transform.position);
+                support = hold * _currentWeight * Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0f, palm, gap));
+            }
+            ApplyGripFingers(hold, support);
+        }
+
+        private void SolveAfterConstraints()
+        {
             if (!_bonesBound || !_hasGrip || _grip == null || _offHand == null || _animator == null)
             {
                 _releaseAnchor = null;

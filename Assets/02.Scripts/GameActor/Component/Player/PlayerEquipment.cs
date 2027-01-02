@@ -85,7 +85,14 @@ namespace UPlayGround.Components
 
         // 가지고 있는 무기
         private GameObject _currentMainWeaponObj = null;
-        private Light _bladeLight;
+        [Tooltip("내장 무기의 검기 발광 대상. 칼집과 분리된 검 렌더러를 지정한다.")]
+        [SerializeField] private Renderer _builtInBladeRenderer;
+        private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+        private MaterialPropertyBlock _bladeProperties;
+        private GameObject _bladeRoot;
+        private Renderer _bladeRenderer;
+        private Material _bladeMaterial;
+        private Color _lastBladeColor;
         private float _bladeFlashEnd, _bladeFlashDuration, _bladeFlashLevels;
 
         /// <summary>검기 잔량을 바꾸지 않고 기존 날빛만 잠시 밝힌다.</summary>
@@ -96,34 +103,54 @@ namespace UPlayGround.Components
             _bladeFlashLevels = levels;
         }
 
-        public void RefreshBladeLight(int level, Data.Ability.AbilitySetSO set)
+        public void RefreshBladeGlow(int level, Data.Ability.AbilitySetSO set)
         {
-            if (set != null && set.bladeGlowRange <= 0) set = set.baseSet;
-            Transform socket = _currentMainWeaponObj != null ? _currentMainWeaponObj.transform :
-                _mainWeaponConstraint != null ? _mainWeaponConstraint.transform : null;
+            if (set != null && set.bladeGlowIntensity <= 0) set = set.baseSet;
+            GameObject root = _currentMainWeaponObj != null ? _currentMainWeaponObj :
+                _builtInBladeRenderer != null ? _builtInBladeRenderer.gameObject : null;
             float brightness = level;
             if (Time.unscaledTime < _bladeFlashEnd && _bladeFlashDuration > 0f)
                 brightness += _bladeFlashLevels * ((_bladeFlashEnd - Time.unscaledTime) / _bladeFlashDuration);
-            if (brightness <= 0 || !IsMainWeaponEquipped || set == null || set.bladeGlowRange <= 0 || socket == null)
+            if (brightness <= 0 || !IsMainWeaponEquipped || set == null || set.bladeGlowIntensity <= 0 || root == null)
             {
-                if (_bladeLight != null && _bladeLight.enabled) _bladeLight.enabled = false;
+                ClearBladeGlow();
                 return;
             }
-            if (_bladeLight == null)
+            if (_bladeRoot != root)
             {
-                _bladeLight = new GameObject("BladeEnergy").AddComponent<Light>();
-                _bladeLight.type = LightType.Point;
-                _bladeLight.shadows = LightShadows.None;
+                ClearBladeGlow();
+                _bladeRoot = root;
+                _bladeRenderer = _currentMainWeaponObj == null
+                    ? _builtInBladeRenderer : root.GetComponentInChildren<MeshRenderer>(true);
+                if (_bladeRenderer == null)
+                    _bladeRenderer = root.GetComponentInChildren<SkinnedMeshRenderer>(true);
             }
-            if (_bladeLight.transform.parent != socket)
+            if (_bladeRenderer == null) return;
+            Material material = _bladeRenderer.sharedMaterial;
+            Color color = set.bladeGlow * (brightness * set.bladeGlowIntensity);
+            color.a = set.bladeGlow.a;
+            if (material == null || (_bladeMaterial == material && _lastBladeColor == color)) return;
+            if (!material.HasProperty(EmissionColorId)) return;
+            _bladeMaterial = material;
+            _lastBladeColor = color;
+            // 발광 키워드는 무기 재질에서 켜고 장착한 검의 색만 바꾼다.
+            _bladeProperties ??= new MaterialPropertyBlock();
+            _bladeRenderer.GetPropertyBlock(_bladeProperties);
+            _bladeProperties.SetColor(EmissionColorId, color);
+            _bladeRenderer.SetPropertyBlock(_bladeProperties);
+        }
+
+        private void ClearBladeGlow()
+        {
+            if (_bladeRenderer != null && _bladeMaterial != null)
             {
-                _bladeLight.transform.SetParent(socket, false);
-                _bladeLight.transform.localPosition = Vector3.zero;
+                _bladeRenderer.GetPropertyBlock(_bladeProperties);
+                _bladeProperties.SetColor(EmissionColorId, _bladeMaterial.GetColor(EmissionColorId));
+                _bladeRenderer.SetPropertyBlock(_bladeProperties);
             }
-            _bladeLight.color = set.bladeGlow;
-            _bladeLight.range = set.bladeGlowRange;
-            _bladeLight.intensity = brightness * set.bladeGlowIntensity;
-            _bladeLight.enabled = true;
+            _bladeMaterial = null;
+            _bladeRenderer = null;
+            _bladeRoot = null;
         }
         private GameObject _currentSubWeaponObj = null;
         
@@ -177,7 +204,8 @@ namespace UPlayGround.Components
 
         private void OnDisable()
         {
-            if (_bladeLight != null) _bladeLight.enabled = false;
+            ClearBladeGlow();
+            _bladeFlashEnd = 0f;
             ResetInteractionEquipmentImmediate();
             UnregisterSignatureVisibility();
             CancelCameraDitherRefresh();
@@ -955,6 +983,8 @@ namespace UPlayGround.Components
             }
             else if (equipPosition == EquipPosition.RightHand)
             {
+                ClearBladeGlow();
+                _bladeFlashEnd = 0f;
                 if (_currentMainWeaponObj != null)
                 {
                     Destroy(_currentMainWeaponObj);

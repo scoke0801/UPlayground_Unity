@@ -47,6 +47,24 @@ namespace UPlayGround
         public CombatResult ResolveHit(in HitRequest request)
             => CombatResolutionPipeline.ResolvePlayerHit(this, request, CreatePlayerDefenseQuery(request.ProjectileContact));
 
+        private float _linkWard, _linkWardUntil;
+
+        /// <summary>지금 피해를 대신 받는 보호막의 양. 기술과 협공 가운데 큰 쪽만 센다.</summary>
+        public float WardCapacity =>
+            Mathf.Max(Techniques?.WardCapacity ?? 0f, ActorTime < _linkWardUntil ? _linkWard : 0f);
+
+        /// <summary>협공으로 얻는 짧은 보호막. 이미 더 큰 보호막이 있으면 바꾸지 않는다.</summary>
+        // 무기 기술이 없는 인물도 받을 수 있도록 기술 상태가 아니라 조작 인물이 직접 갖는다.
+        public bool GrantLinkWard(float amount, float seconds)
+        {
+            if (amount <= WardCapacity) return false;
+            _linkWard = amount;
+            _linkWardUntil = ActorTime + seconds;
+            return true;
+        }
+
+        private void ConsumeLinkWard(float amount) => _linkWard = Mathf.Max(0f, _linkWard - amount);
+
         public CombatResult ApplyResolvedHit(in HitRequest request, in CombatResult combatResult)
         {
             AttackData attackData = request.ToReactionData();
@@ -56,6 +74,7 @@ namespace UPlayGround
                 Techniques?.Intercept(combatResult, MovementController.CurrentState is PlayerGuardState) == true)
                 return CombatResult.Build(combatResult.Hit, new DefenseResult(DefenseOutcome.Invincible, false),
                     default, ReactionDecision.None, ResourceChangeSet.Empty);
+            ConsumeLinkWard(combatResult.Defense.WardAbsorbed);
 
             if (combatResult.Defense.ProjectileResponse != ProjectileResponse.None)
             {
@@ -249,7 +268,7 @@ namespace UPlayGround
                 CombatFeedbackDispatcher.ShowHitFx(attack.hitParticleName, result.Hit.HitPoint, attack.attackDirection);
                 return;
             }
-            _combat.NotifyDefenseSucceeded(result.DefenseOutcome);
+            _combat.NotifyDefenseSucceeded(result.DefenseOutcome, attack.attacker);
             if (guard)
             {
                 Techniques?.RewardStar();
@@ -283,7 +302,7 @@ namespace UPlayGround
             // 반격 창을 먼저 열어둬야 상태 전환 후 반격 입력을 받을 수 있다.
             _combat.OpenParryCounterWindow(
                 GameCombatMgr?.GetCounterWindowDuration(DefenseOutcome.AttackClash, this) ?? -1f);
-            _combat.NotifyDefenseSucceeded(DefenseOutcome.AttackClash);
+            _combat.NotifyDefenseSucceeded(DefenseOutcome.AttackClash, attackData?.attacker);
 
             // 히트 감지를 즉시 비활성화해 이후 PerformHitDetection이 HitStop을 덮어쓰지 않도록 한다
             _combat.SetEnableCollision(false);
@@ -325,7 +344,7 @@ namespace UPlayGround
             _combat.OpenDodgeCounterWindow(
                 attackData,
                 GameCombatMgr?.GetCounterWindowDuration(DefenseOutcome.PerfectDodge, this) ?? -1f);
-            _combat.NotifyDefenseSucceeded(DefenseOutcome.PerfectDodge);
+            _combat.NotifyDefenseSucceeded(DefenseOutcome.PerfectDodge, attackData?.attacker);
 
             Vector3 feedbackPos = TryGetSocket(ActorSocketType.Center, out var center)
                 ? center.position
@@ -479,6 +498,7 @@ namespace UPlayGround
                     ignoreHitReaction,
                     // 가드 상태의 피해가 여기 왔다면 측·후방이나 가드 불가 공격이므로 경직을 허용한다.
                     stateId == ActorStateId.Guard
+                        || MovementController.CurrentState.IsExecutingSkill
                         || MovementController.CurrentState.CanTransitionState(ActorStateId.Hit),
                     stateId is ActorStateId.Hit or ActorStateId.Grabbed,
                     ShouldEnterAirborneState(attackData),
@@ -745,10 +765,16 @@ namespace UPlayGround
                 return;
             }
 
+            bool interruptsSkill = MovementController.CurrentState?.IsExecutingSkill == true
+                && ReactionResolver.CanInterruptSkill(payload.Hit.ReactionType);
+            // 제압이 확정되면 궁극기 연출과 상태 이탈 잠금을 먼저 해제한다.
+            if (interruptsSkill && MovementController.CurrentState.StateId == ActorStateId.Ultimate)
+                GetComponent<UltimateSequencePlayer>()?.Interrupt();
+
             _triggeredReactionHandle = handle;
             _triggeredReactionState = targetStateId;
 
-            if (!TryEnterTriggeredPlayerReaction(payload))
+            if (!TryEnterTriggeredPlayerReaction(payload, interruptsSkill))
             {
                 // 커밋 롤백: 상태 없이 활성 실행만 남지 않도록 즉시 종료한다.
                 ReleaseTriggeredReaction(false);
@@ -796,13 +822,20 @@ namespace UPlayGround
         }
 
         private bool TryEnterTriggeredPlayerReaction(
-            in HitReactionTriggerPayload payload) => payload.ReactionState switch
+            in HitReactionTriggerPayload payload, bool interruptsSkill) => payload.ReactionState switch
         {
             CombatReactionState.Airborne =>
                 MovementController.TryTransitionToState(ActorStateId.Airborne),
             CombatReactionState.Grabbed =>
                 MovementController.TryTransitionToState(
                     new PlayerGrabbedState(MovementController, payload.AttackData)),
+            // 기절과 다운의 일반 진입 가드는 공격 상태를 거부한다. 확정된 스킬 제압만 강제 전환한다.
+            CombatReactionState.Stun when interruptsSkill =>
+                MovementController.TransitionToState(
+                    new PlayerStunState(MovementController, payload.AttackData)),
+            CombatReactionState.Knockdown when interruptsSkill =>
+                MovementController.TransitionToState(
+                    new PlayerKnockdownState(MovementController, payload.AttackData)),
             CombatReactionState.Stun =>
                 MovementController.TryTransitionToState(
                     new PlayerStunState(MovementController, payload.AttackData)),
@@ -861,6 +894,7 @@ namespace UPlayGround
         protected virtual void OnDeath(AttackData attackData)
         {
             Techniques?.Clear();
+            _linkWard = 0f;
             Debug.Log($"[PlayerActor] {gameObject.name} 사망!");
             CombatTelemetrySession.NotifyPlayerDeath(this);
             _combat?.DefenseController?.Reset();

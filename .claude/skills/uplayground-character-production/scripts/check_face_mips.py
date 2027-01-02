@@ -19,6 +19,7 @@ FACE_MAPS = (
     "Runtime/Player/Cheongun/HD/face.png",
     "Runtime/Player/Geumhwi/Textures/Face.png",
     "Runtime/Player/Yawol/Textures/YW_Face.png",
+    "Runtime/Player/YeonHoa/Textures/Face.png",
     "Runtime/Player/Woryeong/Face.png",
     "Runtime/Player/Danhong/RL_head0.png",
     "Runtime/Player/Yeohwa/Base/MO_16_0.png",

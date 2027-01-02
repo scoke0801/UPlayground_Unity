@@ -2,6 +2,10 @@
 
 ## 현재 상태
 
+2027-01-01 [귀 옆 잔머리와 물리 개선](../../ArtSource/Danya/YawolHairMotion/README.md) · [플레이 비교](../../ArtSource/Danya/YawolHairMotion/Yawol.mp4) · **사용자 테스트 대기**
+
+출전 프리팹의 Yawol_HairRetopo에 [전용 메시](../../Assets/08.Models/Characters/Runtime/Player/Yawol/Yawol_Drape.asset)를 연결했다. 쪽머리와 비녀는 유지하고 귀 옆 1,055개 정점에 Yawol_Loose 체인 6본을 적용했다. 기존 편집본을 재조립할 때는 위 기록의 apply.csx를 함께 확인한다.
+
 2026-12-31 목과 어깨 피부색 · [수정 전](evidence/yawol/skin-before.png) · [수정 후](evidence/yawol/skin-after.png) · **사용자 테스트 대기**
 
 - 출전용과 편집용이 공유하는 [YW_Body.mat](../../Assets/08.Models/Characters/Runtime/Player/Yawol/Materials/YW_Body.mat)의 `_SourceTone`을 목 연결부의 정점색에서 쇄골과 어깨 텍스처의 중간색으로 바꿨다. [재조립 스크립트](../../ArtSource/Danya/Yawol/06_unity/assemble.csx)에도 같은 sRGB 값 `Color32(248, 229, 212, 255)`를 적용했다. 두 파일 모두 Git 추적 밖에 있다. 얼굴 재질과 공용 셰이더, 메시, 텍스처는 유지했다.

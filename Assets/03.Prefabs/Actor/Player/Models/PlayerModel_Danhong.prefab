@@ -447,7 +447,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: 29170f403d35cc747b2618a001748a4c, type: 2}
+  m_Mesh: {fileID: 4300000, guid: de7e86a92558c7e48a67272198b3bd33, type: 2}
   m_Bones:
   - {fileID: 5071806215601172919}
   - {fileID: 7780277627434313095}
@@ -535,8 +535,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 5380064844451193336}
   m_AABB:
-    m_Center: {x: 0, y: 0.03, z: 0.01}
-    m_Extent: {x: 0.26, y: 0.32, z: 0.3}
+    m_Center: {x: 0, y: 0.030000001, z: 0.7529649}
+    m_Extent: {x: 0.29999998, y: 0.35999998, z: 1.0829649}
   m_DirtyAABB: 0
 --- !u!1 &740279784629097921
 GameObject:
@@ -1497,16 +1497,16 @@ MonoBehaviour:
       distanceCullingFadeRatio: 0.2
       distanceCullingReferenceObject: {fileID: 0}
     normalAxis: 1
-    gravity: 2.5
+    gravity: 4.76
     gravityDirection:
       x: 0
       y: -1
       z: 0
-    gravityFalloff: 0
+    gravityFalloff: 0.08
     stablizationTimeAfterReset: 0.1
-    blendWeight: 1
+    blendWeight: 0.99
     damping:
-      value: 0.17
+      value: 0.16
       useCurve: 0
       curve:
         serializedVersion: 2
@@ -1533,7 +1533,7 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
     radius:
-      value: 0.016
+      value: 0.013
       useCurve: 0
       curve:
         serializedVersion: 2
@@ -1562,7 +1562,7 @@ MonoBehaviour:
     inertiaConstraint:
       anchor: {fileID: 0}
       anchorInertia: 0
-      worldInertia: 0.45
+      worldInertia: 0.39
       movementInertiaSmoothing: 0.4
       movementSpeedLimit:
         value: 5
@@ -1570,7 +1570,7 @@ MonoBehaviour:
       rotationSpeedLimit:
         value: 720
         use: 1
-      localInertia: 1
+      localInertia: 0.3198
       localMovementSpeedLimit:
         value: 5
         use: 0
@@ -1620,8 +1620,8 @@ MonoBehaviour:
     angleRestorationConstraint:
       useAngleRestoration: 1
       stiffness:
-        value: 0.56
-        useCurve: 0
+        value: 0.252
+        useCurve: 1
         curve:
           serializedVersion: 2
           m_Curve:
@@ -1629,15 +1629,15 @@ MonoBehaviour:
             time: 0
             value: 1
             inSlope: 0
-            outSlope: 0
+            outSlope: -0.70500004
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
             outWeight: 0
           - serializedVersion: 3
             time: 1
-            value: 1
-            inSlope: 0
+            value: 0.295
+            inSlope: -0.70500004
             outSlope: 0
             tangentMode: 0
             weightedMode: 0
@@ -1651,16 +1651,16 @@ MonoBehaviour:
     angleLimitConstraint:
       useAngleLimit: 1
       limitAngle:
-        value: 18
-        useCurve: 0
+        value: 31
+        useCurve: 1
         curve:
           serializedVersion: 2
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: 1
+            value: 0.28
             inSlope: 0
-            outSlope: 0
+            outSlope: 0.72
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
@@ -1668,7 +1668,7 @@ MonoBehaviour:
           - serializedVersion: 3
             time: 1
             value: 1
-            inSlope: 0
+            inSlope: 0.72
             outSlope: 0
             tangentMode: 0
             weightedMode: 0
@@ -1679,18 +1679,18 @@ MonoBehaviour:
           m_RotationOrder: 4
       stiffness: 1
     motionConstraint:
-      useMaxDistance: 0
+      useMaxDistance: 1
       maxDistance:
-        value: 0.3
-        useCurve: 0
+        value: 0.092
+        useCurve: 1
         curve:
           serializedVersion: 2
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: 1
+            value: 0.105
             inSlope: 0
-            outSlope: 0
+            outSlope: 0.895
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
@@ -1698,7 +1698,7 @@ MonoBehaviour:
           - serializedVersion: 3
             time: 1
             value: 1
-            inSlope: 0
+            inSlope: 0.895
             outSlope: 0
             tangentMode: 0
             weightedMode: 0

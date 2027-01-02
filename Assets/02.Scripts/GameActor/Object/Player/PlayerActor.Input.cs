@@ -261,7 +261,7 @@ namespace UPlayGround
         // 빌드 촬영도 실제 입력과 같은 연계 허용 시간과 강공격 버퍼를 거친다.
         public void FilmUltimatePress() => OnInputPerformedSkill_2(default);
         /// <summary>촬영 기록에서 방벽의 실제 생성과 해제 시점을 구분한다.</summary>
-        public float FilmWard => Techniques?.WardCapacity ?? 0f;
+        public float FilmWard => WardCapacity;
 
         /// <summary>회복 효과가 지속 중인지 촬영 기록에 제공한다.</summary>
         public bool FilmRegenerating => Techniques?.Regenerating == true;

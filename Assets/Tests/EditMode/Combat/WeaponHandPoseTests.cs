@@ -11,6 +11,53 @@ using UPlayGround.Gameplay.Tag;
 
 namespace UPlayGround.Combat.Tests
 {
+    public sealed class WeaponGripFingerTests
+    {
+        [Test]
+        public void 환도_보조손을_떼면_주손만_남고_파지를_해제하면_양손이_복원된다()
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var root = PrefabUtility.LoadPrefabContents("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab");
+            try
+            {
+                var ik = root.GetComponent<WeaponIKController>();
+                var type = typeof(WeaponIKController);
+                type.GetMethod("Awake", flags).Invoke(ik, null);
+                using var data = new SerializedObject(ik);
+                var apply = type.GetMethod("ApplyGripFingers", flags);
+                var bones = new Transform[30];
+                var rest = new Pose[30];
+                for (int i = 0; i < bones.Length; i++)
+                {
+                    var list = data.FindProperty(i < 15 ? "_mainGripFingers" : "_offGripFingers");
+                    Assert.That(list.arraySize, Is.EqualTo(15));
+                    var entry = list.GetArrayElementAtIndex(i % 15);
+                    var bone = (Transform)entry.FindPropertyRelative("skin").objectReferenceValue;
+                    Assert.That(bone.name, Is.EqualTo("Bind_" + bone.parent.name));
+                    bones[i] = bone;
+                    rest[i] = new Pose(bone.localPosition, bone.localRotation);
+                }
+                apply.Invoke(ik, new object[] { 1f, 1f });
+                // 엄지 첫 마디처럼 회전 중심이 그대로인 관절도 있다.
+                for (int i = 0; i < bones.Length; i++)
+                    Assert.That(Quaternion.Angle(bones[i].localRotation, rest[i].rotation), Is.GreaterThan(.1f), bones[i].name);
+                apply.Invoke(ik, new object[] { 1f, 0f });
+                Assert.That(Quaternion.Angle(bones[0].localRotation, rest[0].rotation), Is.GreaterThan(.1f));
+                Assert.That(Quaternion.Angle(bones[15].localRotation, rest[15].rotation), Is.LessThan(.1f));
+                ik.ClearGrip();
+                for (int i = 0; i < bones.Length; i++)
+                {
+                    Assert.That(bones[i].localPosition, Is.EqualTo(rest[i].position));
+                    Assert.That(Quaternion.Angle(bones[i].localRotation, rest[i].rotation), Is.LessThan(.1f));
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+    }
+
     /// <summary>출전 모델의 양손 파지, 디졸브와 맨손 모션 사이의 전환을 검사한다.</summary>
     public sealed class WeaponHandPoseTests
     {

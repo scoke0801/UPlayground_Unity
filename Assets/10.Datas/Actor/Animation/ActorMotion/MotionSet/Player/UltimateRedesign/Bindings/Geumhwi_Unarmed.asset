@@ -32,7 +32,7 @@ MonoBehaviour:
       right: {x: 0.575, y: 0.15}
   runOverride: {fileID: 0}
   sprintOverride: {fileID: 0}
-  measuredWalkClip: {fileID: 7400000, guid: 7fa51496ed064f94e865cb65eb62c242, type: 2}
+  measuredWalkClip: {fileID: 7400000, guid: 544fbfc1b65ee20458301da336d93ccf, type: 2}
   measuredRunClip: {fileID: 7400000, guid: b14dd4f692419de4e98a5e367f01ad73, type: 2}
   slotStrides:
   - slot:
@@ -68,7 +68,7 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 1c42f76e786d459bade9a3a8c9791834, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk
-      Value: {fileID: 11400000, guid: 89c4f2c8bb5b448f80a2ae0f37a6d7a9, type: 2}
+      Value: {fileID: 11400000, guid: 255482a960f187a408ddbc656289ec85, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Run
       Value: {fileID: 11400000, guid: ee2e336969d444c5931d559c857040ba, type: 2}

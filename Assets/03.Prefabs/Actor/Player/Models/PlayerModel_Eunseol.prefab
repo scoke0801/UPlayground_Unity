@@ -222,16 +222,16 @@ MonoBehaviour:
       distanceCullingFadeRatio: 0.2
       distanceCullingReferenceObject: {fileID: 0}
     normalAxis: 1
-    gravity: 1.35
+    gravity: 4.32
     gravityDirection:
       x: 0
       y: -1
       z: 0
-    gravityFalloff: 0
+    gravityFalloff: 0.08
     stablizationTimeAfterReset: 0.1
-    blendWeight: 1
+    blendWeight: 0.99
     damping:
-      value: 0.17
+      value: 0.155
       useCurve: 0
       curve:
         serializedVersion: 2
@@ -258,7 +258,7 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
     radius:
-      value: 0.018
+      value: 0.012
       useCurve: 0
       curve:
         serializedVersion: 2
@@ -287,7 +287,7 @@ MonoBehaviour:
     inertiaConstraint:
       anchor: {fileID: 0}
       anchorInertia: 0
-      worldInertia: 0.69
+      worldInertia: 0.38
       movementInertiaSmoothing: 0.4
       movementSpeedLimit:
         value: 5
@@ -295,7 +295,7 @@ MonoBehaviour:
       rotationSpeedLimit:
         value: 720
         use: 1
-      localInertia: 0.64
+      localInertia: 0.3116
       localMovementSpeedLimit:
         value: 5
         use: 0
@@ -345,7 +345,7 @@ MonoBehaviour:
     angleRestorationConstraint:
       useAngleRestoration: 1
       stiffness:
-        value: 0.155
+        value: 0.142
         useCurve: 1
         curve:
           serializedVersion: 2
@@ -354,15 +354,15 @@ MonoBehaviour:
             time: 0
             value: 1
             inSlope: 0
-            outSlope: -0.8
+            outSlope: -0.70500004
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
             outWeight: 0
           - serializedVersion: 3
             time: 1
-            value: 0.2
-            inSlope: -0.8
+            value: 0.295
+            inSlope: -0.70500004
             outSlope: 0
             tangentMode: 0
             weightedMode: 0
@@ -376,16 +376,16 @@ MonoBehaviour:
     angleLimitConstraint:
       useAngleLimit: 1
       limitAngle:
-        value: 15
-        useCurve: 0
+        value: 29
+        useCurve: 1
         curve:
           serializedVersion: 2
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: 1
+            value: 0.28
             inSlope: 0
-            outSlope: 0
+            outSlope: 0.72
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
@@ -393,7 +393,7 @@ MonoBehaviour:
           - serializedVersion: 3
             time: 1
             value: 1
-            inSlope: 0
+            inSlope: 0.72
             outSlope: 0
             tangentMode: 0
             weightedMode: 0
@@ -404,18 +404,18 @@ MonoBehaviour:
           m_RotationOrder: 4
       stiffness: 1
     motionConstraint:
-      useMaxDistance: 0
+      useMaxDistance: 1
       maxDistance:
-        value: 0.3
-        useCurve: 0
+        value: 0.091
+        useCurve: 1
         curve:
           serializedVersion: 2
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: 1
+            value: 0.105
             inSlope: 0
-            outSlope: 0
+            outSlope: 0.895
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
@@ -423,7 +423,7 @@ MonoBehaviour:
           - serializedVersion: 3
             time: 1
             value: 1
-            inSlope: 0
+            inSlope: 0.895
             outSlope: 0
             tangentMode: 0
             weightedMode: 0
@@ -1532,7 +1532,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 954113851216089263}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: -0.5, y: -0.5, z: -0.5, w: 0.5}
   m_LocalPosition: {x: 0.022, y: 0.085, z: 0.008999944}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -12711,16 +12711,16 @@ MonoBehaviour:
       distanceCullingFadeRatio: 0.2
       distanceCullingReferenceObject: {fileID: 0}
     normalAxis: 1
-    gravity: 0.48
+    gravity: 0.52
     gravityDirection:
       x: 0
       y: -1
       z: 0
     gravityFalloff: 0
     stablizationTimeAfterReset: 0.1
-    blendWeight: 1
+    blendWeight: 0.89
     damping:
-      value: 0.27
+      value: 0.244
       useCurve: 0
       curve:
         serializedVersion: 2
@@ -12834,7 +12834,7 @@ MonoBehaviour:
     angleRestorationConstraint:
       useAngleRestoration: 1
       stiffness:
-        value: 0.29
+        value: 0.31
         useCurve: 1
         curve:
           serializedVersion: 2
@@ -12843,15 +12843,15 @@ MonoBehaviour:
             time: 0
             value: 1
             inSlope: 0
-            outSlope: -0.8
+            outSlope: -0.27999997
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
             outWeight: 0
           - serializedVersion: 3
             time: 1
-            value: 0.2
-            inSlope: -0.8
+            value: 0.72
+            inSlope: -0.27999997
             outSlope: 0
             tangentMode: 0
             weightedMode: 0
@@ -12865,16 +12865,16 @@ MonoBehaviour:
     angleLimitConstraint:
       useAngleLimit: 1
       limitAngle:
-        value: 6
-        useCurve: 0
+        value: 8
+        useCurve: 1
         curve:
           serializedVersion: 2
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: 1
+            value: 0.38
             inSlope: 0
-            outSlope: 0
+            outSlope: 0.62
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
@@ -12882,7 +12882,7 @@ MonoBehaviour:
           - serializedVersion: 3
             time: 1
             value: 1
-            inSlope: 0
+            inSlope: 0.62
             outSlope: 0
             tangentMode: 0
             weightedMode: 0
@@ -12893,18 +12893,18 @@ MonoBehaviour:
           m_RotationOrder: 4
       stiffness: 1
     motionConstraint:
-      useMaxDistance: 0
+      useMaxDistance: 1
       maxDistance:
-        value: 0.3
-        useCurve: 0
+        value: 0.018
+        useCurve: 1
         curve:
           serializedVersion: 2
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: 1
+            value: 0.12
             inSlope: 0
-            outSlope: 0
+            outSlope: 0.88
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
@@ -12912,7 +12912,7 @@ MonoBehaviour:
           - serializedVersion: 3
             time: 1
             value: 1
-            inSlope: 0
+            inSlope: 0.88
             outSlope: 0
             tangentMode: 0
             weightedMode: 0
@@ -13615,7 +13615,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: cbecc5dd44bd2e84b87e146b1da879fc, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 2035bc74b86c73945aa0276ea42a4f93, type: 2}
   m_Bones:
   - {fileID: 5072956737750687441}
   - {fileID: 8907249191823546889}
@@ -13753,8 +13753,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 5072956737750687441}
   m_AABB:
-    m_Center: {x: 0, y: 0.49138546, z: 0.016378567}
-    m_Extent: {x: 0.178, y: 0.36, z: 0.33}
+    m_Center: {x: 0, y: 0.31131703, z: 0.70855254}
+    m_Extent: {x: 0.218, y: 0.5800684, z: 1.062174}
   m_DirtyAABB: 0
 --- !u!1 &6674091118658851955
 GameObject:
@@ -14375,9 +14375,9 @@ MonoBehaviour:
     reference: {fileID: 4039391776166546775}
     position: {x: 1e-8, y: 0.02158521, z: -5e-8}
     rotation: {x: 0.14674157, y: 0.0088728, z: 0.16171718, w: 0.97582567}
-  _upperArm: {fileID: 6031757200190188272}
-  _forearm: {fileID: 1841684270575743113}
-  _hand: {fileID: 5463952022739620231}
+  _upperArm: {fileID: 2875579968879150530}
+  _forearm: {fileID: 1911715790637339174}
+  _hand: {fileID: 7749306889151461112}
   _alignForwardShots: 1
 --- !u!114 &370537799596581221
 MonoBehaviour:

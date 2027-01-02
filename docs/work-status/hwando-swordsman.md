@@ -4,6 +4,8 @@
 
 ## 현재 상태
 
+2027-01-01 청운 환도 파지 보정 승인 완료.
+
 2026-12-31 **청운 대기 자세의 목과 옷깃을 보정했다. 사용자 테스트 대기.** [강 유역 대기](evidence/cheongun-neck/Idle.png) · [측면](evidence/cheongun-neck/Side.png) · [이동 중](evidence/cheongun-neck/Moving.png) · 편집기 사선 [수정 전](evidence/cheongun-neck/Before.png)과 [수정 후](evidence/cheongun-neck/After.png)
 
 현재 [출전용 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab)은 공용 AsterMotion 골격과 체형 조정본을 쓴다. 목 아랫부분은 가슴에 고정된 채 턱 바로 아래에서만 머리 회전을 따라가며 접혔다. 목 전체에 회전을 나누고, 안쪽 목 피부와 안감이 흰 깃 앞으로 나오지 않도록 조정했다. 원본을 유지하고 출전용 얼굴·목·겉옷 메시 참조 세 개만 교체했다. 표정, 얼굴 윤곽, 머리카락, 골격과 모션은 유지했다.

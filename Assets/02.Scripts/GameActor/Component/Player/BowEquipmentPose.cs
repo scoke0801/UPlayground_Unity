@@ -26,6 +26,7 @@ namespace UPlayGround.Components
         }
 
         [SerializeField] private Transform _stringCenter;
+        [Tooltip("시위를 거는 손가락 사이. 로컬 앞쪽은 화살 방향, 위쪽은 검지 방향이다.")]
         [SerializeField] private Transform _pinch;
         [SerializeField] private Transform _arrowRest;
         [SerializeField] private Transform _arrow;
@@ -106,16 +107,17 @@ namespace UPlayGround.Components
             float weight = 0f;
             bool released = false;
             float aim = 0f;
+            float wrist = 0f;
             if (set != null)
             {
-                EvaluateTrack(set, set.globalEvents, time, ref weight, ref released, ref aim);
+                EvaluateTrack(set, set.globalEvents, time, ref weight, ref released, ref aim, ref wrist);
                 if (set.motions != null)
                     for (int i = 0; i < set.motions.Count; ++i)
-                        EvaluateTrack(set, set.motions[i]?.events, time, ref weight, ref released, ref aim);
+                        EvaluateTrack(set, set.motions[i]?.events, time, ref weight, ref released, ref aim, ref wrist);
             }
 
-            if (aim > 0f && _alignForwardShots && _upperArm && _forearm && _hand)
-                AlignForwardShot(aim);
+            if ((aim > 0f || wrist > 0f) && _alignForwardShots && _upperArm && _forearm && _hand)
+                AlignForwardShot(aim, wrist);
 
             if (weight <= 0f)
             {
@@ -137,30 +139,44 @@ namespace UPlayGround.Components
             Transform socket = _arrow.parent;
             Vector3 forward = socket.InverseTransformVector(axis.normalized);
             Quaternion drawn = Quaternion.FromToRotation(_slotRotation * Vector3.up, -forward) * _slotRotation;
+            Vector3 tip = socket.InverseTransformPoint(_stringCenter.position) + forward * _shaftLength;
+            // 화살통 없이 배율 0으로 수납하는 화살은 캐릭터 발밑에서 날아오지 않게 시위 위에서 펼친다.
+            if (_slotScale == Vector3.zero)
+            {
+                _arrow.localScale = new Vector3(weight, forward.magnitude, weight);
+                _arrow.SetLocalPositionAndRotation(tip, drawn);
+                return;
+            }
             Vector3 scale = _slotScale;
             scale.y = Mathf.Lerp(scale.y, forward.magnitude, weight);
             _arrow.localScale = scale;
-            Vector3 tip = socket.InverseTransformPoint(_stringCenter.position) + forward * _shaftLength;
             _arrow.SetLocalPositionAndRotation(Vector3.Lerp(_slotPosition, tip, weight),
                 Quaternion.Slerp(_slotRotation, drawn, weight));
         }
 
-        private void AlignForwardShot(float weight)
+        private void AlignForwardShot(float weight, float wrist)
         {
             // 공용 전방 발사와 같은 수평축을 쓴다. 표적을 추적하는 발사는 별도 조준 계층에 맡긴다.
             Vector3 axis = Vector3.ProjectOnPlane(_motion ? _motion.transform.forward : transform.forward, Vector3.up);
             if (axis.sqrMagnitude < 0.000001f) return;
             axis.Normalize();
-            Vector3 offset = _arrowRest.position - _pinch.position;
-            float length = Vector3.Dot(offset, axis);
-            if (length <= 0f) return;
-
-            Vector3 target = _hand.position + offset - axis * Mathf.Min(length, _shaftLength);
             _upperBefore = _upperArm.localRotation;
             _forearmBefore = _forearm.localRotation;
             _handBefore = _hand.localRotation;
-            TwoBoneIk.SolveTwoBoneIK(_upperArm, _forearm, _hand, (target, _hand.rotation),
-                hint: null, targetWeight: weight, hintWeight: 0f);
+            if (wrist > 0f)
+            {
+                // 손등이 위를 보는 원본 자세에서 손목을 돌려 검지와 중지가 시위 위아래를 감싸게 한다.
+                var grip = Quaternion.LookRotation(axis, Vector3.up) * Quaternion.Inverse(_pinch.rotation) * _hand.rotation;
+                _hand.rotation = Quaternion.Slerp(_hand.rotation, grip, wrist);
+            }
+            Vector3 offset = _arrowRest.position - _pinch.position;
+            float length = Vector3.Dot(offset, axis);
+            if (length > 0f && weight > 0f)
+            {
+                Vector3 target = _hand.position + offset - axis * Mathf.Min(length, _shaftLength);
+                TwoBoneIk.SolveTwoBoneIK(_upperArm, _forearm, _hand, (target, _hand.rotation),
+                    hint: null, targetWeight: weight, hintWeight: 0f);
+            }
             _upperAfter = _upperArm.localRotation;
             _forearmAfter = _forearm.localRotation;
             _handAfter = _hand.localRotation;
@@ -180,11 +196,25 @@ namespace UPlayGround.Components
         }
 
         private static void EvaluateTrack(MotionSet set, List<MotionEventBase> events, float time,
-            ref float weight, ref bool released, ref float aim)
+            ref float weight, ref bool released, ref float aim, ref float wrist)
         {
             if (events == null) return;
             for (int i = 0; i < events.Count; ++i)
             {
+                if (events[i] is SpecialBreakAttackEvent release && release.bowAimBlendIn > 0f)
+                {
+                    // 브레이크는 장전할 때 손목을 먼저 세우고, 시위를 놓는 프레임부터 손목만 부드럽게 푼다.
+                    if (!MotionTimelineResolver.TryGetEventGlobalRange(set, release, out float fire, out _)) continue;
+                    float nock = Mathf.Max(0f, fire - release.bowAimBlendIn);
+                    float grip = WeaponAimMath.EvaluateWindow(time, nock, fire, nock, release.bowAimBlendOut);
+                    wrist = Mathf.Max(wrist, grip);
+                    aim = Mathf.Max(aim, WeaponAimMath.EvaluateWindow(time, fire, fire,
+                        release.bowAimBlendIn, release.bowAimBlendOut));
+                    if (time < fire) weight = Mathf.Max(weight, grip);
+                    else released = true;
+                    continue;
+                }
+
                 if (!(events[i] is SpawnProjectileEvent shot) ||
                     !MotionTimelineResolver.TryGetEventGlobalRange(set, shot, out float start, out _)) continue;
                 if (shot.UsesWeaponAimPose && shot.targetMode == ProjectileTargetMode.Forward)

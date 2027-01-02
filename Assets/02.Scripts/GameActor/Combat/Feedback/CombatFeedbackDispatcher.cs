@@ -59,6 +59,13 @@ namespace UPlayGround.Combat
             string key = ResolveContactFx(result.DefenseOutcome, result.DamageApplied, hit.HitParticleName);
             if (key == null) return;
             var point = hit.HitPoint == Vector3.zero ? hit.Victim.transform.position : hit.HitPoint;
+            if (hit.Attacker is CompanionActor ally && hit.ContactFeedback != null && IsDamageContact(result))
+            {
+                // 같은 효과 묶음을 쓰므로 절반만 빌려 조작 인물의 몫을 남긴다.
+                ShowContact(CombatFeedbackContext.FromCombatResult(result, point, key), ally.ContactScale,
+                    Mathf.Max(1, hit.ContactFeedback.capacity / 2));
+                return;
+            }
             ShowHitFx(key, point, hit.AttackDirection);
         }
 
@@ -86,16 +93,20 @@ namespace UPlayGround.Combat
         }
 
         public static void ShowHitFx(in CombatFeedbackContext context)
+            => ShowContact(context, ContactGain(context.Hit),
+                context.Hit.ContactFeedback != null ? context.Hit.ContactFeedback.capacity : 0);
+
+        private static void ShowContact(in CombatFeedbackContext context, float scale, int capacity)
         {
             var profile = context.Hit.ContactFeedback;
             var prefab = profile != null ? profile.ParticlesAt(context.Hit.IsHaftContact) : null;
             if (prefab != null && Services.TryGet<IParticleEffectService>(out var pool))
             {
-                var particles = pool.RentParticles(prefab, profile.capacity);
+                var particles = pool.RentParticles(prefab, capacity);
                 // 풀 상한에 걸렸을 때 일반 FX를 추가 생성하지 않는다.
                 if (particles == null) return;
                 particles.transform.localScale = prefab.transform.localScale
-                    * (profile.particleScale * ContactGain(context.Hit));
+                    * (profile.particleScale * scale);
                 var point = context.HitPoint;
                 var direction = context.AttackDirection;
                 if (profile.faceCamera && CameraMgr?.GetMainCamera() is { } camera)
@@ -187,10 +198,19 @@ namespace UPlayGround.Combat
         public static void PlayDamageImpact(in HitContext hit, bool isCritical,
             PlayerImpactRole role = PlayerImpactRole.Default, bool exposed = false)
         {
-            if (hit.Attacker is CompanionActor) return;
             Vector3 position = hit.HitPoint;
             if (position == Vector3.zero && hit.Victim != null)
                 position = hit.Victim.transform.position;
+            if (hit.Attacker is CompanionActor ally)
+            {
+                PlayCompanionImpact(ally, hit, isCritical, role, position);
+                return;
+            }
+            if (hit.Victim is CompanionActor hurt)
+            {
+                Svc.Sound?.PlaySfx(ResolveImpactSoundKey(hit, false), position, hurt.HurtVolume);
+                return;
+            }
 
             if (hit.Attacker is PlayerActor && hit.Victim is not PlayerActor && Svc.Party?.ExecutionPolicy is { } policy)
             {
@@ -216,6 +236,18 @@ namespace UPlayGround.Combat
             }
             Svc.Sound?.PlaySfx(ResolveImpactSoundKey(hit, isCritical), position);
             PlayImpactHaptic(hit, isCritical);
+        }
+
+        // 동료의 충돌음은 조작 인물의 손맛을 가리지 않는 크기로만 내고 진동은 쓰지 않는다.
+        private static void PlayCompanionImpact(CompanionActor ally, in HitContext hit, bool isCritical,
+            PlayerImpactRole role, Vector3 position)
+        {
+            bool heavy = role == PlayerImpactRole.Heavy || (role != PlayerImpactRole.Flurry && IsHeavyImpact(hit));
+            float volume = ally.MixImpact(hit, heavy);
+            if (volume <= 0f) return;
+            var profile = hit.ContactFeedback;
+            string sound = profile != null ? profile.SoundAt(hit.SpentCells, hit.IsHaftContact) : null;
+            Svc.Sound?.PlaySfx(HasSound(sound) ? sound : ResolveImpactSoundKey(hit, isCritical), position, volume);
         }
 
         /// <summary>

@@ -36,3 +36,19 @@ MonoBehaviour:
   counterOffset: 1.08
   flightHeight: 2.12
   silhouetteRadius: 0.86
+  seeking: {r: 2.3, g: 0.61, b: 0.09, a: 1}
+  linked: {r: 0.07, g: 1.85, b: 1.21, a: 1}
+  rupture: {r: 2.4, g: 0.075, b: 0.21, a: 1}
+  coreHeight: 0.98
+  coreExtent: 0.83
+  shatterTime: 0.38
+  coreShatter: {fileID: 3489214191891407172, guid: b5ae2a2c302dced4db6a7ecee243740f, type: 3}
+  groundBurst: {fileID: 6471040415665945243, guid: e1dfca301d8debc4da1bd74777f8cb2e, type: 3}
+  shatterScale: 0.93
+  burstScale: 1.52
+  impactCapacity: 12
+  sphere: {fileID: 10200, guid: 0000000000000000e000000000000000, type: 0}
+  plasma: {fileID: 2100000, guid: 01306795a7de18f4b895f1fab94cdf1c, type: 2}
+  refraction: {fileID: 2100000, guid: 952825de1140ed3469cacece3cfa9b4c, type: 2}
+  waveRadius: 1.56
+  refractionStrength: 0.16

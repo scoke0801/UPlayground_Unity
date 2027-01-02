@@ -1,6 +1,6 @@
 ---
 name: uplayground-vfx
-description: "UPlayground의 전투·환경 FX 프리팹을 제작·튜닝하고 기존 MotionEvent와 풀에 연결한다. 폭발, 마법, 참격, 무기 궤적, 피격, 파티클, VFX Graph, FX 텍스처 작업에 사용한다."
+description: "UPlayground 전투·환경 FX의 시안 제작, 모션 동기화, 영상 비교, 게임 연결에 사용한다. 풍압·디스토션, 투사체 잔류 입자, 지면 파쇄, 폭발, 마법, 무기 궤적, 피격, 파티클, VFX Graph, FX 텍스처를 다룬다."
 ---
 
 # UPlayground FX 제작
@@ -13,6 +13,7 @@ description: "UPlayground의 전투·환경 FX 프리팹을 제작·튜닝하고
 
 다음은 해당 작업에서만 연다.
 
+- 풍압·비행체·지면 파쇄, 실제 모델로 시안 촬영, 화면 피드백을 받은 재작업과 승인본 적용은 [모션에 맞춘 FX 제작과 검수](references/motion-fx.md)를 따른다.
 - 타격 효과 제작, ImpactLab 단독 촬영, 무기 기술과 명중 효과의 중복 제거에는 [타격 VFX 스킬](../../../.agents/skills/uplayground-impact-vfx/SKILL.md)을 사용한다.
 - 전투 연결: `Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md`, `.claude/rules/gameplay-ability.md`. 모션 타임라인/GAS 변경까지 필요하면 설치된 `uplayground-motion-skill` 또는 `uplayground-gas-data`를 사용한다.
 - C#·셰이더 보조 코드: `Assets/docs/guide/CODE_AUTHORING_GUIDE.md`, `.claude/rules/architecture.md`, `.claude/rules/code-conventions.md`. C# 적용은 Hot Reload 운영 지침과 MCP 연동·복구 설계를 따른다.
@@ -20,6 +21,8 @@ description: "UPlayground의 전투·환경 FX 프리팹을 제작·튜닝하고
 - 실제 편집 직전 [프로젝트 연결과 도구 사용](references/project-workflow.md)을 읽는다. 에셋 경로·필드·도구 인자는 현재 소스/스키마와 대조한다.
 
 ## 제작 계약과 재사용
+
+시안만 요청받으면 실제 모션을 별도 미리보기 씬에서 재생하고 기존 게임 연결은 유지한다. 승인 후에는 검수한 자산을 그대로 연결한다. 시안의 카메라 보정이나 추가 조명에 의존한 표현은 적용 전에 구분한다.
 
 요청·기존 데이터에서 효과의 역할, 기준 에셋, 발생 위치/부착 대상, 실제 타격 범위, 시작·정점·소멸 시점, 반복 여부를 파악한다. 게임 카메라·발생 빈도·동시 개수·목표 기기와 예산은 알려진 설정을 사용한다. 없으면 임시 가정으로 명시하고 성능 합격 판정은 보류한다. 외부 예제의 모바일 수치나 20개 스트레스 조건을 프로젝트 규칙으로 고정하지 않는다.
 

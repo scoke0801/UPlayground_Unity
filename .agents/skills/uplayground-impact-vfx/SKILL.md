@@ -23,6 +23,7 @@ description: UPlayground 전투의 명중·무기 기술 파티클을 ImpactLab 
 
 ## 제작하고 비교한다
 
+- 지면 파쇄·풍압·투사체는 [모션에 맞춘 FX 제작과 검수](../../../.claude/skills/uplayground-vfx/references/motion-fx.md)를 함께 읽는다. 접촉 직후와 먼지가 걷힌 시점을 같은 구도에서 확인한다. 범위 공격의 지면 파쇄가 피격 대상 수만큼 발생하지 않게 한다.
 - **시안만 요청**하면 전용 복제본 또는 미리보기 씬에 한정한다. 이미 연결된 프리팹과 공유 메시·재질·셰이더도 그대로 둔다.
 - **제작**은 [형태·재질·시간 설계](references/impact-wash.md)에 따라 무기별로 읽힐 방향을 하나 정한다. 구매 원본을 보존하고 기존 입자 풀과 맞춘다.
 - **다단 기술 예제**는 [쌍아 생성 본문](scripts/twin-fang.cs.txt)과 [인게임 비교](../../../docs/전달용/ImpactLab_TwinFang.html)를 참고한다. 기존 효과를 살펴볼 때는 저장된 프리팹을 연다. 파생 시안이 필요할 때만 편집 사용권을 받고 생성 본문을 Unity MCP codedom으로 실행한다. 기본 출력은 `Signature/TwinFangStudy`이며 기존 폴더가 있으면 중단한다. 새 시안의 획은 `sweep`, 폭과 높이의 변화는 `sz`, 지면 충격 시점은 `kick`에서 바꾼다.

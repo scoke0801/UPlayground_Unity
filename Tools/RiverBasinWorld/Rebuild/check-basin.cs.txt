@@ -1,0 +1,27 @@
+// 증설 대상 이외의 직렬화 자료 대조
+const string stage="before";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("편집 씬 확인");var roots=scene.GetRootGameObjects();var tiles=roots.SelectMany(a=>a.GetComponentsInChildren<Terrain>()).OrderBy(t=>t.transform.position.z*10+t.transform.position.x).ToArray();
+var lines=new List<string>();
+var dir="output/basin/";
+var records=System.IO.File.ReadAllLines(dir+"tiles");
+Func<Array,string> digest=a=>{
+ var bytes=new byte[Buffer.ByteLength(a)];
+ Buffer.BlockCopy(a,0,bytes,0,bytes.Length);
+ return Hash128.Compute(bytes).ToString();
+};
+for(int i=0;i<64;i++){
+ var t=tiles[i];var d=t.terrainData;
+ var n=d.detailResolution;
+ var fields=new List<string>{i.ToString(),AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(d)),digest(d.GetHeights(0,0,513,513)),digest(d.GetHoles(0,0,512,512)),digest(d.GetAlphamaps(0,0,128,128)),t.detailObjectDistance.ToString(),t.detailObjectDensity.ToString()};
+ fields.Add(Hash128.Compute(string.Join("|",d.treeInstances.Select(a=>JsonUtility.ToJson(a)).ToArray())).ToString());
+ for(int j=0;j<int.Parse(records[i].Split(' ')[5]);j++){
+  var p=d.detailPrototypes[j];
+  fields.Add(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(p.prototype))+"-"+p.minHeight+"-"+p.maxHeight+"-"+p.minWidth+"-"+p.maxWidth);
+  fields.Add(digest(d.GetDetailLayer(0,0,n,n,j)));
+ }
+ lines.Add(string.Join(",",fields.ToArray()));
+}
+var path=dir+"original.csv";
+if(stage=="before")System.IO.File.WriteAllLines(path,lines.ToArray());
+else if(!lines.SequenceEqual(System.IO.File.ReadAllLines(path)))return "불일치 "+string.Join(" ",lines.Except(System.IO.File.ReadAllLines(path)).Select(a=>a.Split(',')[0]).ToArray());
+return stage+" 원본 대조 "+lines.Count;

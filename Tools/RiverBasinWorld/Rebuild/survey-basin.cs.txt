@@ -1,0 +1,28 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("편집 씬 확인");var roots=scene.GetRootGameObjects();var tiles=roots.SelectMany(a=>a.GetComponentsInChildren<Terrain>()).OrderBy(t=>t.transform.position.z*10+t.transform.position.x).ToArray();
+if(tiles.Length!=64)throw new Exception("타일 수");
+var dir="output/basin/";
+System.IO.Directory.CreateDirectory(dir);
+Action<string,Array> dump=(path,a)=>{var b=new byte[Buffer.ByteLength(a)];Buffer.BlockCopy(a,0,b,0,b.Length);System.IO.File.WriteAllBytes(dir+path,b);};
+var lines=new List<string>();
+var trees=new List<string>();
+for(int i=0;i<64;i++){
+ var t=tiles[i];var d=t.terrainData;
+ if(EditorUtility.IsDirty(d)||t.GetPosition()!=new Vector3(i%8*512,-32,i/8*512))throw new Exception(t.name);
+ var h=d.heightmapResolution;var n=d.detailResolution;
+ dump(i+"h",d.GetHeights(0,0,h,h));
+ dump(i+"a",d.GetAlphamaps(0,0,d.alphamapWidth,d.alphamapHeight));
+ dump(i+"b",d.GetHoles(0,0,h-1,h-1));
+ var old=new byte[512,512];
+ int l=0;
+ foreach(var p in d.detailPrototypes){
+   if(p.noiseSeed>=810100&&p.noiseSeed<810200)break;
+   var m=d.GetDetailLayer(0,0,n,n,l++);
+   for(int z=0;z<n;z++)for(int x=0;x<n;x++)if(m[z,x]>0)old[z*512/n,x*512/n]=1;
+ }
+ dump(i+"d",old);
+ foreach(var a in d.treeInstances)trees.Add((t.transform.position.x+a.position.x*512)+" "+(t.transform.position.z+a.position.z*512)+" "+a.widthScale);
+ lines.Add(i+" "+AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(d))+" "+h+" "+d.size.y+" "+d.alphamapWidth+" "+l+" "+string.Join(",",d.terrainLayers.Select(a=>a.name).ToArray()));
+}
+System.IO.File.WriteAllLines(dir+"tiles",lines.ToArray());
+System.IO.File.WriteAllLines(dir+"trees",trees.ToArray());
+return lines[20]+"\n"+string.Join("\n",new[]{20,34}.SelectMany(i=>tiles[i].terrainData.detailPrototypes.Select((p,j)=>i+"/"+j+" "+p.prototype.name+" "+p.prototype.GetComponentInChildren<Renderer>().sharedMaterial.shader.name+" "+p.minWidth+"-"+p.maxWidth+" "+p.noiseSeed)).ToArray());

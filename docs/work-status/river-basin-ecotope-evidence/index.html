@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Basin 4KM · 풀 군락 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1200px;padding:4vw;background:#121a18;color:#f4f1e7;font:16px/1.65 "Malgun Gothic",sans-serif}h1,h2{line-height:1.25;letter-spacing:-.04em}h1{font-size:clamp(28px,4vw,52px);margin:8px 0 16px}small,a{color:#bbd796}p{color:#c8d1cd}section{margin:44px 0}figure{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:#222}img{position:absolute;inset:0;width:100%}figure span{position:absolute;top:4%;background:#10241dd9;padding:4px 12px;border-radius:4px}span:first-of-type{left:2%}span:last-of-type{right:2%}i{position:absolute;top:0;bottom:0;width:2px;background:white;left:50%}input{width:100%;accent-color:#bedf95;cursor:ew-resize}a{margin-right:16px}
+</style>
+<small>RIVER BASIN 4KM　 /　 지면 식생</small>
+<h1>지형에 따라 달라지는 풀 군락</h1>
+<p>사진 아래 손잡이를 왼쪽으로 옮기면 적용 후 모습이 넓게 보입니다. 각 사진은 Unity 편집기에서 같은 구도로 촬영했습니다.</p>
+<main></main>
+<script>
+const shots=[
+['meadow','시작 마을 북서 초원','낮은 풀 사이에 골을 따라 키 큰 풀이 자라고, 마른 비탈에는 짧은 풀이 섞입니다.'],
+['grass','북서 초원의 남쪽 사면','먼 거리에서 풀 군락이 어떻게 이어지는지 볼 수 있습니다.'],
+['forest','서부 숲','나무 주변에는 음지풀을 늘리고, 열린 곳에서는 경사와 주변 높이에 따라 풀 종류를 바꿨습니다.'],
+['grove','나무 사이의 경사면','기존 잔디의 총량을 유지하며 종류별 비율을 조정했습니다.'],
+['pond','북부 범람원','기존 갈대와 수목을 유지하고 못 다섯 곳의 수면 위 둑에 풀을 더했습니다.'],
+['rim','버드나무 옆 둑','기존에 풀 레이어가 없던 타일입니다. 이 사진과 아래 근접 사진의 적용 전 모습은 복제 씬에서 새 풀 레이어 표시를 꺼서 재현했습니다.'],
+['rush','물가의 긴 풀','수면과의 높이 차가 작고 경사가 완만한 곳에 긴 풀과 억새를 섞었습니다.'],
+['waterline','갈대 사이','기존 갈대 군락과 새로 채운 낮은 풀의 경계입니다.']
+];
+for(const [id,title,desc] of shots){
+ const s=document.createElement('section');
+ s.innerHTML='<h2>'+title+'</h2><p>'+desc+'</p><figure><img src="'+id+'-after.jpg" alt="적용 후"><img style="clip-path:inset(0 50% 0 0)" src="'+id+'-before.jpg" alt="적용 전"><i></i><span>적용 전</span><span>적용 후</span></figure><input type="range" value="50" aria-label="'+title+' 전후 비교"><a href="'+id+'-before.jpg">적용 전 원본</a><a href="'+id+'-after.jpg">적용 후 원본</a>';
+ s.querySelector('input').oninput=e=>{const v=e.target.value;s.querySelectorAll('img')[1].style.clipPath='inset(0 '+(100-v)+'% 0 0)';s.querySelector('i').style.left=v+'%'};
+ document.querySelector('main').append(s);
+}
+</script></html>

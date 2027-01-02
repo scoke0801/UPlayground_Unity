@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>강 유역 4 km · 풀밭의 변화</title>
+<style>
+:root{color-scheme:dark;--bg:#101714;--box:#19231e;--ink:#edf2e9;--sub:#a2b5a8;--line:#304338;--lime:#c7ed97;--amber:#ffc78e}
+*{box-sizing:border-box}body{background:var(--bg);margin:0;color:var(--ink);font:15px/1.75 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{width:min(1200px,94%);margin:0 auto;padding-bottom:70px}header,.row,nav,.tags{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:25px 0 19px;border-bottom:1px solid var(--line)}header b,small{letter-spacing:.11em;color:var(--lime);font-weight:700}
+nav a{font-size:14px;color:var(--sub);text-decoration:none}a{color:var(--lime);text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.045em;line-height:1.3;margin:8px 0 10px}h2{font-size:clamp(21px,2.3vw,29px);margin:7px 0}h3{font-size:18px;margin:20px 0 6px}
+section{padding-top:36px}p{color:var(--sub);max-width:84ch;margin:6px 0 14px}button,select{border:1px solid var(--line);background:var(--box);color:var(--ink);font:inherit;border-radius:7px;padding:7px 13px;cursor:pointer}
+button:hover,button.active,select:hover{border-color:var(--lime);color:var(--lime)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber)}select{max-width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:24px}
+.stats div{background:var(--box);padding:18px 22px;color:var(--sub)}.stats strong{display:block;font-size:clamp(22px,3vw,35px);letter-spacing:-.04em;color:var(--lime)}.stats span{font-size:13px}
+.compare{position:relative;aspect-ratio:16/9;overflow:hidden;background:#223426;border-radius:10px;margin-top:12px;isolation:isolate}
+.compare img,.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.compare .old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.compare input{opacity:0;cursor:ew-resize;z-index:5}
+.compare:focus-within{outline:2px solid var(--lime)}.compare i{position:absolute;top:0;bottom:0;width:2px;background:white;left:var(--split);pointer-events:none;box-shadow:0 0 5px #0008}
+.compare i:after{content:'‹   ›';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);background:#17231edd;border:2px solid white;text-align:center;border-radius:50%;width:42px;line-height:42px;white-space:pre;font:normal 22px/42px sans-serif}
+.compare b{position:absolute;top:14px;left:14px;background:#0f1913d9;padding:4px 13px;border-radius:4px;font-size:13px}
+.compare b.new{left:auto;right:14px;color:var(--lime)}
+#meta,#note{color:var(--sub);font-size:14px}.tags{justify-content:flex-start;margin-top:14px}.strip{display:flex;gap:9px;overflow:auto;padding:12px 0 15px;scrollbar-color:#58745b transparent}
+.strip button{flex:none;width:142px;padding:4px;font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:4px;margin-bottom:4px}
+.panel{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:auto}table{border-collapse:collapse;min-width:100%;white-space:nowrap;text-align:right;font-size:14px}
+td,th{padding:9px 14px;border-bottom:1px solid #293b30}th{font-size:13px;color:var(--sub);background:var(--box)}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#18221c}tr:last-child td{border-bottom:none}
+.good{color:var(--lime)}.warn{color:var(--amber)!important}.muted{color:var(--sub)}details{margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:8px}summary{cursor:pointer;font-weight:700}summary:hover{color:var(--lime)}
+#motionbar{display:flex;align-items:center;gap:12px;margin-top:10px}#motionbar input{width:100%;min-width:60px;accent-color:var(--lime)}#motionbar button,#motionbar span{flex:none}footer{border-top:1px solid var(--line);padding-top:20px;margin-top:32px;color:var(--sub)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div{padding:12px}.stats span{font-size:11px}body{font-size:14px}button,select{padding:6px 10px}.compare b{top:6px;left:6px;font-size:11px}.strip button{width:112px}nav{gap:8px}main{width:94%}.compare b.new{right:6px}}
+#map{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,540px);aspect-ratio:1;background:#000 url(density.png) center/cover;flex:none}
+#map button{padding:0;background:transparent;border-radius:0;border:1px solid #eee2;color:white;text-shadow:0 0 4px black;font-weight:700}
+#map button.keep{color:var(--amber);background:#ffb12b20}#map button:hover,#map button[aria-pressed=true]{border:2px solid var(--lime);color:var(--lime);background:#17231e88}
+.mapview{display:flex;gap:25px;align-items:center;flex-wrap:wrap;margin:18px 0}.mapview aside{flex:1;min-width:240px}.mapview a{display:block}
+.stripshots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;margin-top:16px}
+.stripshots figure{margin:0}.stripshots img{width:100%;display:block;aspect-ratio:16/9;border-radius:6px}.stripshots figcaption{margin:7px 0}
+</style>
+<main>
+<header><b>RIVER BASIN　/　04 KM</b><nav><a href="#compare">사진 26쌍</a><a href="#walk">이동</a><a href="#frames">성능</a><a href="#cover">피복</a><a href="#proof">검증 자료</a></nav></header>
+<section><small>2027.01.01　 ·　 UNITY 6　 /　 URP</small>
+<h1>강 유역의 풀밭, 같은 자리에서 다시 보기</h1>
+<p>에코토프가 적용된 64개 지형을 기준으로 비교했습니다. 주력 풀 3종의 포기당 삼각형을 180개에서 90개로 줄이고, 잎이 옆으로 펼쳐지는 폭과 수변의 하층 분포를 조정했습니다.</p>
+<div class="stats">@@cards@@</div></section>
+<section id="compare"><div class="row"><h2 id="place">남쪽 평야</h2><div><button id="back" aria-label="이전 구도">←</button> <select id="sites" aria-label="장소 선택"></select> <button id="next" aria-label="다음 구도">→</button></div></div>
+<div id="meta"></div>
+<div class="compare" id="scene" style="--split:50%"><img class="now" alt="개선 후"><img class="old" alt="현재본"><b>개선 전</b><b class="new">개선 후</b><i></i><input type="range" aria-label="현재본과 개선본 비교" value="50"></div>
+<div class="row"><span id="note"></span><div class="tags"><a id="linkA" target="_blank">개선 전 원본</a><a id="linkB" target="_blank">개선 후 원본</a></div></div>
+<div class="strip" id="rail"></div>
+<p>슬라이더를 드래그하거나 초점을 둔 뒤 방향키로 조절하세요. 제작 화면은 같은 시점의 Unity 실렌더 24쌍입니다. 마지막 두 구도는 청운으로 정오에 촬영한 실제 게임 카메라입니다. 모든 사진에서 식생 표시를 켰습니다.</p></section>
+<section id="walk"><small>02　 /　 PLAY</small><div class="row"><h2>발밑과 시야의 변화</h2><select id="routes" aria-label="이동 구간"></select></div>
+<div id="motion" class="compare" style="--split:50%"><img class="now" alt="개선 후 이동"><img class="old" alt="개선 전 이동"><b>개선 전</b><b class="new">개선 후</b><i></i><input type="range" aria-label="이동 장면 비교" value="50"></div>
+<div id="motionbar"><button id="play">재생</button><input type="range" id="frame" aria-label="이동 장면 순서" value="0" min="0" max="9"><span id="counter"></span></div>
+<p>처음 여섯 장은 이동이 감지된 뒤 연속으로 촬영했고, 이어지는 네 장은 출발점에서 약 3·6·9·12m 떨어진 시점입니다. 캡처 부하 때문에 실제 속도와 차이가 있습니다. 전후의 보행 주기와 카메라 흔들림은 프레임마다 조금씩 다릅니다.</p>
+@@motion@@
+<p>위치 차이는 각 사진에 대응하는 전후 플레이어 좌표의 수평 거리입니다. 도로에서는 12m 사진 뒤에 좌우로 급회전했습니다. 촬영 후의 회전 구간은 궤적의 yaw 열로 확인할 수 있습니다. 촬영 전후 게임 내 시간은 정오로 맞췄습니다.</p>
+</section>
+<section id="frames"><small>03　 /　 PERFORMANCE</small><h2>격리 Play 프레임 시간</h2>
+<p>Unity 6000.3.21f1 Editor · RTX 3060 Ti · 2560 × 1440 · 품질 0 · 청운 · 12시. 각 위치에서 90프레임을 준비한 뒤 연속 300프레임씩 3회 기록했습니다. 표는 900개 표본의 중앙값과 백분위수입니다. 단위는 ms이며 낮을수록 빠릅니다.</p>
+@@timing@@
+<p>@@finding@@</p>
+<p>두 격리 세션 사이에 동료 전투 관련 코드가 변경됐고, 표시를 끈 평야도 프레임 중앙값이 36.39 → 38.04ms로 바뀌었습니다. 평야와 마을의 카메라 축별 차이는 2mm 이하, 나머지 구간은 최대 3.6cm였습니다. 시각과 전역 바람은 같지만 구름 그림자와 날씨의 모든 상태를 고정하지는 못했습니다.</p>
+<h3>같은 세션에서 다시 비교한 결과</h3>
+<p>개선 후 Play에서 시야 주변의 변경 타일만 복제하고 이전 생성 레이어를 복원했습니다. 카메라를 고정한 뒤 전·후, 후·전, 전·후 순으로 번갈아 측정했습니다. 매번 55프레임을 제외하고 300프레임씩 집계했습니다. 실제 저장본 비교에서 관찰한 악화가 식생만 교체해도 반복되는지 확인하기 위한 검사입니다.</p>
+@@paired@@
+<p>@@cross@@</p>
+<p>시작 마을에서 <a href="control-village.csv">인접 두 타일의 식생을 숨긴 대조 실험</a>도 300프레임씩 세 번 반복했습니다. 켬 → 끔에서 삼각형 중앙값은 5,152,200 → 5,140,808개였고 p95는 46.21 → 50.74ms였습니다. 마을의 식생을 줄이는 실험에서 10% 단축 효과를 확인할 수 없었습니다.</p>
+<p>@@reverse@@</p>
+<h3>숲 가장자리 추가 실험</h3>
+<p>35번 지형의 서쪽 경계에서 4m까지는 그대로 두고, 다음 76m 구간에서 주력 풀 3종의 개체 수를 최대 절반까지 줄여 봤습니다. 새 격리 Play에서 세 가지 분포를 모두 지형 복제본으로 만들고 가능한 여섯 순서로 측정했습니다. 첫 180프레임과 매 교체 직후 55프레임을 제외했습니다. <a href="edge-trial.csv">각 분포당 300프레임 × 6회</a>를 별도로 집계했습니다.</p>
+@@extra@@
+<p>추가로 21,918포기를 덜어낸 후보는 저장본 대비 여섯 회 중 다섯 회에서 p95가 짧았습니다. 다만 작업 전보다 5% 넘게 느린 경우가 두 회 남았고, GPU 중앙값은 저장본과 0.05ms 차이였습니다. 강가에서 맨땅이 더 드러나고 Z2299의 수직 피복이 70.99%에서 52.18%로 줄어 이 후보는 적용하지 않았습니다.</p>
+<details><summary>감량 후보의 지면 노출 확인</summary>
+<p>승인 숲 경계에서 동쪽으로 32m 떨어진 선을 따라 64m 간격으로 촬영했습니다. 아래 세 장은 X1568, Z2235에서 지면 위 1.6m에 둔 카메라입니다. 각 사진 아래에서 같은 위치의 수직 화면을 엽니다.</p>
+@@strip@@
+<div class="stripshots">
+<figure><a href="strip-before.jpg"><img loading="lazy" alt="개선 전" src="strip-before.jpg"></a><figcaption>개선 전　<a href="strip-top-before.jpg">수직 화면</a></figcaption></figure>
+<figure><a href="strip-after.jpg"><img loading="lazy" alt="저장본" src="strip-after.jpg"></a><figcaption>저장본　<a href="strip-top-after.jpg">수직 화면</a></figcaption></figure>
+<figure><a href="strip-thin.jpg"><img loading="lazy" alt="숲 쪽 밀도 축소" src="strip-thin.jpg"></a><figcaption>숲 쪽 밀도 축소　<a href="strip-top-thin.jpg">수직 화면</a></figcaption></figure>
+</div></details>
+<h3>마을과 도로에서 카메라를 돌릴 때</h3>
+<p>격리 Play에서 같은 게임 카메라를 프레임당 6°씩 수평 회전했습니다. 구간마다 처음 180프레임과 교체 직후 60프레임을 제외했습니다. 전·후, 후·전, 전·후 순으로 300프레임씩 측정해 각 분포에서 15바퀴를 기록했습니다. 정지 구간과 합산하지 않았습니다. <a href="turn-summary.csv">회차별 기록</a></p>
+@@turn@@
+<details><summary>구간별 편차와 한계</summary>@@runs@@
+<p>프레임 간격은 Time.unscaledDeltaTime을 사용했습니다. CPU와 GPU는 FrameTimingManager, 배치와 삼각형은 UnityStats, GC는 ProfilerRecorder의 프레임 할당량을 기록했습니다. 에디터 부하와 백그라운드 작업이 결과에 섞입니다. 독립적인 세 차례 부팅이나 Player 빌드 측정은 수행하지 않았습니다.</p>
+<p>계곡의 첫 측정 중 카메라 회전과 화각이 바뀌어 <a href="excluded-valley.csv">첫 표본</a>은 제외했습니다. 다시 측정한 <a href="before-valley-conditions.csv">계곡 조건</a>을 비교에 사용했습니다. 강변·늪·숲 가장자리·도로는 기존 측정의 근접 카메라 설정을 유지했습니다. 좌표와 풍속은 각 구간 시작과 끝의 기록입니다.</p></details>
+<h3>평야에서 식생만 분리한 비용</h3>@@cost@@
+<p>같은 시점에서 11번 타일의 Detail 표시 거리만 80m와 0m로 바꾼 두 중앙값의 차이입니다. 그래픽 비교용 사진에는 0m 화면을 쓰지 않았습니다.</p>
+<details><summary>종별 시야 후보와 렌더링 한계</summary>@@frustum@@
+<p>높이는 메시의 로컬 경계 높이와 지형의 최소·최대 배율을 곱한 값입니다. 경사 방향으로의 기울기와 바람에 따른 잎 끝의 움직임은 반영하지 않았습니다.</p>
+<p>평야에서 주력 3종의 잎을 평균 배율로 펼친 <a href="projection.csv">기하학적 투영 면적 합</a>은 수평 시선에서 1,385.7 → 1,303.5㎡, 위에서 내려다볼 때 2,000.0 → 3,543.5㎡입니다. 삼각형끼리 겹친 부분도 합산했습니다. 가림과 방향, 거리, 후면 제거, 바람을 반영한 실제 픽셀 수와 다릅니다. 수직에 가까운 카메라에서는 픽셀 처리량이 늘 위험이 남습니다.</p>
+<p>ComputeDetailInstanceTransforms가 배치한 뿌리 중 카메라 절두체 안과 표시 거리 안에 있는 수입니다. 패치 단위 제출, 잎 끝만 걸치는 경우, 가림과 여러 패스 때문에 실제 제출량과 다릅니다. 프리팹의 그림자 투사는 이미 꺼져 있었습니다. 원본의 삼각형 잎을 유지해 알파 카드와 투명 여백을 새로 만들지 않았습니다.</p>
+<p>공용 풀 셰이더와 접촉 변형은 유지했습니다. 잎 끝으로 갈수록 커지는 정점 색 가중치와 높이별 휨, 68~72m에서 끝나는 감쇠를 사용했습니다. 억새와 꽃은 원래 셰이더를 유지했습니다. Frame Debugger 패스별 드로우, 픽셀 중첩과 알파 클리핑 비용, 접촉·바람의 독립 시간은 분리 측정하지 못했습니다. 머티리얼 패스 수는 실제 실행 횟수와 다릅니다.</p></details>
+<h3>저장 용량과 메모리</h3>@@storage@@
+<p>단위는 십진 MB입니다. 로드 후 메모리는 64개 TerrainData에 대해 Profiler.GetRuntimeMemorySizeLong을 더했습니다. 플레이 전체 할당 메모리는 원자료의 totalBytes 열입니다. 해상도와 패치 크기는 보존했고 비어 있던 수작업 레이어도 남겼습니다.</p>
+<p><a href="layer-memory.csv">생성 레이어 차액</a>은 별도 격리 Play에서 지형마다 동일한 해상도와 패치 크기의 빈 TerrainData 두 개를 만들고, 전후 생성 레이어만 각각 채운 뒤 복제해 측정했습니다. 빈 지형의 크기를 뺀 결과가 116.61 → 80.62MB였습니다. 35,990,393바이트의 감소량은 실제 지형 전체의 메모리 차이와 일치합니다. 두 항목의 절감량을 합치면 중복됩니다.</p>
+<p>승인 구역에서 쓰는 원본 메시 28,680바이트는 유지했고 파생 메시 18,240바이트를 세 종류의 풀이 공유합니다. 이 측정으로 GPU 상주량, 재질과 텍스처를 포함한 식생 전체의 메모리나 로딩 시간 변화를 판단할 수 없습니다.</p></section>
+<section id="cover"><small>04　 /　 GROUND COVER</small><h2>풀로 달라진 화면의 비율</h2>
+<p>지면 위 25m에서 수직으로 본 21.33 × 12m 범위입니다. 1440 × 810 화면의 매 네 번째 픽셀에서 식생 표시 전후 RGB 절대차의 합이 24를 넘는 비율을 구했습니다. 가용지는 높이·바위·경사·수면·보호 마스크와 기존 식생의 보존 공간을 제외하고 생성할 수 있는 칸입니다. 가용 면적이 없을 때는 —로 표시했습니다.</p>
+@@cover@@
+<p>지표에는 그림자, 물결, 수관, 잎의 흔들림, 지표와 잎의 색 차이가 포함될 수 있습니다. 잎 면적이나 식물 생존율을 뜻하지 않습니다. 가용지 경계는 1m 간격입니다. 승인된 초원·가을 숲·범람원은 지형 파일 전체를 보존했습니다.</p>
+<h3>후보별 수직 화면 변화</h3>
+<p>네 지점에서 먼저 비교한 후보의 수치입니다. 전체 적용과 재임포트 이후 다시 찍은 위 표와는 바람과 그림자의 차이가 있습니다.</p>@@trial@@
+<p>원본과 같은 잎 수에서 분절만 줄인 후보는 피복이 감소했습니다. 폭과 기울기를 가장 크게 늘린 후보는 근경에서 잎이 겹쳐 중간 폭을 채택했습니다. 마른 풀과 꽃, 무성한 풀을 군락 안에 모으고 수면과 가까운 완경사에 하층을 유지했습니다. 승인 타일에 가까운 62m 구간에서는 원래 밀도로 돌아갑니다.</p></section>
+<section id="proof"><small>05　 /　 DATA</small><h2>검증과 원자료</h2>
+@@proof@@
+<p><a href="verify.csv">타일별 GUID와 해시</a>　<a href="seams.csv">경계 112개</a>　<a href="roots.csv">개체 수</a>　<a href="audit.txt">보호 및 복구 기록</a></p>
+<p>64개 지형의 생성 식생은 19,273,900 → 13,282,408개입니다. 경계 양쪽 4m 폭의 평균 밀도 차이는 최대 0.3745 → 0.2642개/㎡로 줄었습니다. 이동 사진에서 17번과 25번 타일 사이를 직접 건넜습니다.</p>
+<h3>유역 밀도 지도</h3>
+<div class="mapview"><div id="map" aria-label="64개 타일 선택"></div><aside>
+<p>북쪽이 위입니다. 밝을수록 생성한 식생이 많고, 어두운 곳에도 수작업 식생이 남아 있을 수 있습니다. 주황색은 원본을 보존한 승인 타일입니다.</p>
+<p>번호를 선택하면 해당 타일의 수량과 촬영 지점을 볼 수 있습니다.</p>
+<div aria-live="polite"><h3 id="tile"></h3><p id="quantity"></p><div id="shots"></div></div>
+</aside></div>
+<p>@@limits@@</p>
+<details><summary>원자료 내려받기</summary>@@files@@</details></section>
+<footer>체감 성능과 미술 품질은 <strong>사용자 테스트 대기</strong>입니다.　<a href="../river-basin-ecotope-atlas/index.html">이전 적용 기록</a>　<a href="../../../Tools/RiverBasinWorld/Rebuild/basin.md">재생성과 복구</a></footer>
+</main>
+<script>
+const sites=@@sites@@,trips=@@trips@@,by=id=>document.getElementById(id)
+function show(box,key){
+ const el=by(box)
+ for(const [cls,s] of [['old','before'],['now','after']]){
+  const file=key+'-'+s+'.jpg'
+  el.querySelector('.'+cls).src=file
+  if(box==='scene')by(s==='before'?'linkA':'linkB').href=file
+ }
+}
+document.querySelectorAll('.compare input').forEach(input=>input.oninput=()=>input.parentElement.style.setProperty('--split',input.value+'%'))
+sites.forEach(([id,title],i)=>{
+ const button=document.createElement('button')
+ button.innerHTML='<img loading="lazy" alt="" src="'+id+'-after.jpg">'+title
+ button.title=title;button.onclick=()=>pick(i)
+ by('rail').append(button)
+ by('sites').add(new Option((i+1)+'　'+title,i))
+})
+function pick(i){
+ i=(i+sites.length)%sites.length
+ by('sites').selectedIndex=i
+ const [key,title,x,z,h,yaw,pitch]=sites[i]
+ by('place').textContent=title
+ by('meta').textContent=i<24?'X '+x+'　Z '+z+'　·　지면 위 '+h+'m　·　방위각 '+yaw+'°　·　하향 '+pitch+'°　·　화각 54°':'청운　·　게임 카메라　·　정오'
+ show('scene',key)
+ by('note').textContent=(i+1)+' / 26　·　1440 × 810　·　'+(i<24?'제작 씬':'격리 Play')
+ const rail=by('rail'), el=rail.children[i]
+ for(const b of rail.children)b.classList.toggle('active',b===el)
+ rail.scrollLeft=el.offsetLeft-rail.offsetLeft-(rail.clientWidth-el.clientWidth)/2
+}
+by('back').onclick=()=>pick(by('sites').selectedIndex-1)
+by('next').onclick=()=>pick(by('sites').selectedIndex+1)
+by('sites').onchange=()=>pick(by('sites').selectedIndex)
+pick(1)
+const tiles=@@tiles@@
+function showTile(id){
+ const [prev,now,keep]=tiles[id],x=id%8*512,z=Math.floor(id/8)*512
+ for(const b of by('map').children)b.setAttribute('aria-pressed',Number(b.textContent)===id)
+ by('tile').textContent=id+'번 지형'+(keep?'　·　승인 구역':'')
+ by('quantity').textContent='X '+x+'~'+(x+512)+'　Z '+z+'~'+(z+512)+'　·　'+prev.toLocaleString('ko-KR')+' → '+now.toLocaleString('ko-KR')+'개'
+ const shots=by('shots')
+ shots.replaceChildren()
+ sites.forEach(([,name,sx,sz],i)=>{
+  if(i>=24||sx<x||sx>=x+512||sz<z||sz>=z+512)return
+  const a=document.createElement('a')
+  a.textContent=name+' 비교 보기 ↗';a.href='#compare';a.onclick=()=>pick(i);shots.append(a)
+ })
+ if(!shots.children.length)shots.textContent='이 타일에는 고정 촬영 지점이 없습니다.'
+}
+for(let z=7;z>=0;z--)for(let x=0;x<8;x++){
+ const id=z*8+x,b=document.createElement('button')
+ b.textContent=id;b.classList.toggle('keep',tiles[id][2])
+ b.onclick=()=>showTile(id);by('map').append(b)
+}
+showTile(35)
+trips.forEach(([key,title])=>by('routes').add(new Option(title,key)))
+let timer
+function step(){
+ const index=Number(by('frame').value),key=by('routes').value
+ by('frame').max=trips[by('routes').selectedIndex][2]-1
+ show('motion','motion/'+key+'-'+String(index).padStart(2,'0'))
+ by('counter').textContent=(index+1)+' / '+(Number(by('frame').max)+1)
+}
+function stop(){clearInterval(timer);timer=null;by('play').textContent='재생'}
+by('frame').oninput=()=>{stop();step()}
+by('routes').onchange=()=>{stop();by('frame').value=0;step()}
+by('play').onclick=()=>{
+ if(timer)return stop()
+ by('play').textContent='정지'
+ by('frame').value=0;step()
+ timer=setInterval(()=>{
+  if(by('frame').value===by('frame').max)return stop()
+  by('frame').stepUp();step()
+ },320)
+}
+step()
+</script></html>

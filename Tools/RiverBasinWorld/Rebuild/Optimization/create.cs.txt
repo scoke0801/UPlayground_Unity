@@ -1,0 +1,38 @@
+// 원본 프리팹에서 메시와 재질 참조만 분리한다. 새 파일만 만들며 기존 파일을 덮어쓰지 않는다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("편집 씬 확인");
+var tiles=scene.GetRootGameObjects().SelectMany(a=>a.GetComponentsInChildren<Terrain>()).OrderBy(t=>t.transform.position.z*10+t.transform.position.x).ToArray();
+var src=tiles[20].terrainData.detailPrototypes;
+var dir="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring";
+if(!AssetDatabase.IsValidFolder(dir+"/BasinGrass"))AssetDatabase.CreateFolder(dir,"BasinGrass");
+dir+="/BasinGrass/";
+var created=new List<string>();
+Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
+try{
+ foreach(var name in new[]{"arc"}){
+  var values=System.IO.File.ReadAllLines("output/basin-opt/"+name).Select(row=>row.Split(' ').Select(c=>float.Parse(c,System.Globalization.CultureInfo.InvariantCulture)).ToArray()).ToArray();
+  var path=dir+name+".asset";
+  if(System.IO.File.Exists(path))throw new Exception(path);
+  var mesh=new Mesh{name=name};
+  mesh.vertices=values.Select(a=>new Vector3(a[0],a[1],a[2])).ToArray();
+  mesh.normals=values.Select(a=>new Vector3(a[3],a[4],a[5])).ToArray();
+  mesh.colors32=values.Select(a=>(Color32)new Color(a[6],a[6],a[6],1)).ToArray();
+  mesh.uv=values.Select(a=>new Vector2(0,a[6])).ToArray();
+  mesh.tangents=values.Select(a=>new Vector4(1,0,0,1)).ToArray();
+  mesh.triangles=Enumerable.Range(0,30).SelectMany(b=>new[]{0,3,1,0,2,3,2,4,3}.Select(j=>5*b+j)).ToArray();
+  mesh.RecalculateBounds();
+  AssetDatabase.CreateAsset(mesh,path);Undo.RegisterCreatedObjectUndo(mesh,"유역 잎 파생");created.Add(path);
+  for(int j=0;j<3;j++){
+   var p=src[new[]{1,0,4}[j]];
+   var go=UnityEngine.Object.Instantiate(p.prototype);
+   try{
+    go.name="Grass_"+name+j;var file=dir+go.name+".prefab";
+    if(System.IO.File.Exists(file))throw new Exception(file);
+    go.GetComponentInChildren<MeshFilter>().sharedMesh=mesh;
+    if(!PrefabUtility.SaveAsPrefabAsset(go,file))throw new Exception(file);
+    created.Add(file);Undo.RegisterCreatedObjectUndo(AssetDatabase.LoadAssetAtPath<GameObject>(file),"유역 풀 파생");
+   }finally{UnityEngine.Object.DestroyImmediate(go);}
+  }
+ }
+ Undo.CollapseUndoOperations(group);return created.Count;
+}catch{Undo.RevertAllDownToGroup(group);throw;}

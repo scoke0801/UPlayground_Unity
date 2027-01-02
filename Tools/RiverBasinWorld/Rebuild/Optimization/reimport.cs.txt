@@ -1,0 +1,8 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("편집 씬 확인");
+var paths=System.IO.File.ReadAllLines("output/basin-opt/tiles").Select(s=>AssetDatabase.GUIDToAssetPath(s.Split(' ')[1])).ToArray();
+foreach(string path in paths.Skip(0).Take(16)){
+ if(EditorUtility.IsDirty(AssetDatabase.LoadAssetAtPath<TerrainData>(path)))throw new Exception(path);
+ AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
+}
+return "재임포트";

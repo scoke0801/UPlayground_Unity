@@ -1,0 +1,57 @@
+// 측정이 끝난 뒤 격리 Play에서 구간별로 이동 입력 전에 실행한다.
+const string stage="before",route="plain";
+var dir="docs/work-status/river-basin-ecotope-optimization/motion/";
+System.IO.Directory.CreateDirectory(dir);
+var actor=UPlayGround.Manager.PartyManager.Instance.ActiveCharacter;
+var cam=Camera.main;
+var rig=UPlayGround.Manager.CameraManager.Instance;
+// 도로 재촬영에서는 첫 12m 동안 다른 회전 입력으로 진행 방향이 틀어지지 않도록 한다.
+var hold=route=="road"?rig.AcquireInputLock():null;
+rig.SetRotation(5.2f,18.6f);
+rig.SetDistance(5);
+var point=new Dictionary<string,Vector2>{
+ {"plain",new Vector2(1915,775)},{"seam",new Vector2(772,1529)},{"delta",new Vector2(2030,2733)},
+ {"river",new Vector2(1950,1630)},{"road",new Vector2(2023,1234)},{"woods",new Vector2(1130,2330)}
+}[route];
+var p=new Vector3(point.x,0,point.y);
+var tile=Terrain.activeTerrains.Single(t=>{var b=p-t.GetPosition();return b.x>=0&&b.x<512&&b.z>=0&&b.z<512;});
+p.y=tile.SampleHeight(p)+tile.GetPosition().y+.15f;
+actor.ActorController.Motor.SetPosition(p);
+Action<string> photo=key=>{
+ var rt=RenderTexture.GetTemporary(960,540,24);
+ var orig=cam.targetTexture;var active=RenderTexture.active;
+ var tex=new Texture2D(960,540,TextureFormat.RGB24,false);
+ try{
+  cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
+  tex.ReadPixels(new Rect(0,0,960,540),0,0);tex.Apply();
+  System.IO.File.WriteAllBytes(dir+route+"-"+key+"-"+stage+".jpg",tex.EncodeToJPG(88));
+ }finally{cam.targetTexture=orig;RenderTexture.active=active;RenderTexture.ReleaseTemporary(rt);UnityEngine.Object.Destroy(tex);}
+};
+
+var rows=new List<string>{"frame,time,x,y,z,yaw,photo"};
+int start=Time.frameCount,last=start,shot=0,initial=0;
+float time=Time.realtimeSinceStartup;
+EditorApplication.CallbackFunction watch=null;
+watch=()=>{
+ if(!Application.isPlaying||!cam||Time.realtimeSinceStartup-time>50){EditorApplication.update-=watch;hold?.Dispose();return;}
+ if(last==Time.frameCount)return;
+ last=Time.frameCount;
+ var pos=actor.transform.position;
+ var dist=Vector2.Distance(point,new Vector2(pos.x,pos.z));
+ if(last-start<12||dist<.12f&&initial==0)return;
+ if(initial==0)initial=last;
+ string key="";
+ // 첫 6프레임은 연속으로, 이후는 이동 거리를 기준으로 남긴다.
+ if(shot<6||shot<10&&dist>=(shot-5)*3f){
+  key=shot.ToString("00");
+  photo(key);shot++;
+  if(shot==10&&hold!=null){hold.Dispose();hold=null;}
+ }
+ rows.Add(last+","+(Time.realtimeSinceStartup-time)+","+pos.x+","+pos.y+","+pos.z+","+cam.transform.eulerAngles.y+","+key);
+ if(last-initial>=140||Time.realtimeSinceStartup-time>35||rows.Count%12==0){
+  System.IO.File.WriteAllLines(dir+route+"-"+stage+".csv",rows.ToArray());
+  if(last-initial>=140||Time.realtimeSinceStartup-time>35){EditorApplication.update-=watch;hold?.Dispose();}
+ }
+};
+EditorApplication.update+=watch;
+return p+" "+cam.transform.eulerAngles;

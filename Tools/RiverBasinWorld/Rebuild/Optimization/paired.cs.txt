@@ -1,0 +1,98 @@
+// 같은 격리 Play에서 현재본과 개선본을 번갈아 켠다. 원본은 저장하지 않는 복제 TerrainData에만 복원한다.
+if(!Application.isPlaying||Terrain.activeTerrains.Length!=64)throw new Exception("격리 유역 Play 확인");
+var dir="docs/work-status/river-basin-ecotope-optimization/";
+// 회전 계측만 별도 파일에 기록할 때 true로 바꾼다.
+const bool turn=false;
+var sites=turn?new[]{"village","road"}:new[]{"village","plain","river","delta","valley","edge","road"};
+var points=new Dictionary<string,Vector2>{
+ {"village",new Vector2(2317.4f,958.8233f)},{"plain",new Vector2(1915,775)},{"valley",new Vector2(1862,2166)},
+ {"river",new Vector2(1950,1612)},{"delta",new Vector2(2030,2733)},{"edge",new Vector2(1510,2235)},{"road",new Vector2(2023,1234)}
+};
+var tiles=Terrain.activeTerrains.OrderBy(t=>t.transform.position.z*10+t.transform.position.x).ToArray();
+var reference=tiles[20].terrainData.detailPrototypes.Where(q=>q.noiseSeed>=810100&&q.noiseSeed<=810109).OrderBy(q=>q.noiseSeed).ToArray();
+if(reference.Length!=10)throw new Exception("승인 타일 확인");
+var active=new Dictionary<int,TerrainData>();
+var copies=new Dictionary<int,TerrainData>();
+foreach(int id in new[]{11,12,19,27,35,43}){
+ var t=tiles[id];
+ var origin=t.GetPosition();
+ if(!sites.Any(s=>Mathf.Abs(points[s].x-origin.x-256)<360&&Mathf.Abs(points[s].y-origin.z-256)<360))continue;
+ var d=t.terrainData;
+ if(d.detailResolution!=512)throw new Exception("해상도");
+ active.Add(id,d);
+ var copy=UnityEngine.Object.Instantiate(d);
+ copies.Add(id,copy);
+ var existing=d.detailPrototypes.TakeWhile(q=>q.noiseSeed<810100).ToArray();
+ var raw=System.IO.File.ReadAllBytes("output/basin-opt/original/"+id+"new");
+ copy.detailPrototypes=existing.Concat(reference).ToArray();
+ for(int l=0;l<10;l++){
+  var cells=new int[512,512];
+  for(int z=0;z<512;z++)for(int x=0;x<512;x++)cells[z,x]=raw[l*262144+z*512+x];
+  copy.SetDetailLayer(0,0,existing.Length+l,cells);
+ }
+}
+var rig=UPlayGround.Manager.CameraManager.Instance;
+var cam=Camera.main;var actor=UPlayGround.Manager.PartyManager.Instance.ActiveCharacter;
+var lease=rig.AcquireInputLock();
+var order=new[]{0,1,1,0,0,1};
+var lines=new List<string>{"site,run,version,frame,ms,cpu,gpu,triangles,batches,draws,gcBytes,cx,cy,cz,pitch,yaw,fov"};
+int site=0,step=0,k=turn?-180:-55,last=Time.frameCount;
+var timings=new FrameTiming[1];
+var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
+var values=new double[300,14];
+EditorApplication.CallbackFunction sample=null;
+Action finish=()=>{
+ EditorApplication.update-=sample;lease.Dispose();gc.Dispose();
+ foreach(var kv in active)if(tiles[kv.Key]){tiles[kv.Key].terrainData=kv.Value;tiles[kv.Key].Flush();}
+ foreach(var c in copies.Values)if(c)UnityEngine.Object.Destroy(c);
+};
+sample=()=>{
+ try{
+  if(!Application.isPlaying||!cam){finish();return;}
+  if(Time.frameCount==last)return;
+  last=Time.frameCount;FrameTimingManager.CaptureFrameTimings();
+  var key=sites[site];
+  if(k==(turn?(step==0?-180:-60):-55)){
+   if(step==0){
+    var dest=points[key];
+    var t=tiles[(int)dest.x/512+8*((int)dest.y/512)];
+    var pos=new Vector3(dest.x,0,dest.y);
+    pos.y=t.SampleHeight(pos)+t.GetPosition().y+.15f;
+    actor.ActorController.Motor.SetPosition(pos);
+    bool near=!turn&&key!="village"&&key!="plain"&&key!="valley";
+    rig.SetRotation(near?-187.6f:5.2f,near?1.2f:18.6f);
+    rig.SetDistance(near?1.35f:(key=="valley"?5:5.05f));
+   }
+   foreach(var kv in active){
+    var t=tiles[kv.Key];var desired=order[step]==0?copies[kv.Key]:kv.Value;
+    if(t.terrainData==desired)continue;
+    t.terrainData=desired;t.Flush();
+   }
+  }
+  // 카메라 갱신은 다음 게임 프레임에 반영된다. 매 회전 첫 프레임은 같은 방위각을 쓴다.
+  if(turn)rig.SetRotation(5.2f+6f*((k+181)%60),18.6f);
+  if(k>=0){
+   var ok=FrameTimingManager.GetLatestTimings(1,timings)>0;
+   values[k,0]=last;values[k,1]=Time.unscaledDeltaTime*1000;values[k,2]=ok?timings[0].cpuFrameTime:0;values[k,3]=ok?timings[0].gpuFrameTime:0;
+   values[k,4]=UnityStats.triangles;values[k,5]=UnityStats.batches;values[k,6]=UnityStats.drawCalls;values[k,7]=gc.Valid?gc.LastValue:-1;
+   var pt=cam.transform.position;var rot=cam.transform.eulerAngles;
+   values[k,8]=pt.x;values[k,9]=pt.y;values[k,10]=pt.z;values[k,11]=rot.x;values[k,12]=rot.y;values[k,13]=cam.fieldOfView;
+  }
+  if(++k<300)return;
+  for(int i=0;i<300;i++){
+   var line=key+","+(1+step/2)+","+(order[step]==0?"before":"after");
+   for(int j=0;j<14;j++)line+=","+values[i,j].ToString(System.Globalization.CultureInfo.InvariantCulture);
+   lines.Add(line);
+  }
+  k=turn?-60:-55;
+  if(++step==6){
+   System.IO.File.WriteAllLines(dir+(turn?"turn-":"paired-")+key+".csv",lines.ToArray());
+   lines.RemoveRange(1,lines.Count-1);
+   step=0;
+   if(turn)k=-180;
+   if(++site==sites.Length)finish();
+  }
+ }catch(Exception ex){finish();Debug.LogException(ex);}
+};
+EditorApplication.update+=sample;
+return string.Join(",",copies.Keys.Select(id=>id.ToString()).ToArray());

@@ -1,0 +1,134 @@
+// Unity MCP execute_code 본문. 시작 번호는 0부터 센다.
+const string stage = "before";
+const int start = 0;
+const int count = 24;
+const string source = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity";
+const string output = "docs/work-status/river-basin-ecotope-optimization";
+var active = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if ((active.path == source && active.isDirty) || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 제작 씬의 편집 모드에서 실행합니다.");
+var preview = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(source);
+var oldTarget = RenderTexture.active;
+var target = RenderTexture.GetTemporary(1440, 810, 24);
+var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+int errors = 0;
+bool asyncAllowed=ShaderUtil.allowAsyncCompilation;
+Application.LogCallback countErrors = (message, stack, type) => {
+    if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) errors++;
+};
+Application.logMessageReceived += countErrors;
+try
+{
+    ShaderUtil.allowAsyncCompilation=false;
+    System.IO.Directory.CreateDirectory(output);
+    var tiles = new System.Collections.Generic.List<Terrain>();
+    foreach (var root in preview.GetRootGameObjects()) tiles.AddRange(root.GetComponentsInChildren<Terrain>());
+    var names=new[]{"village","plain","hills","river","lake","swamp","flood","autumn","grove","edge","ridge","gorge","snow","desert","coast","quarry","ruins","road","city","transition","delta","east","valley","seam"};
+    var poses=new[]{
+        new Vector4(2158,1220,2.2f,325), // 시작 마을 북서쪽
+        new Vector4(1915,775,1.4f,23), // 남쪽 평야
+        new Vector4(869,1589,5f,290), // 서쪽 구릉지
+        new Vector4(1950,1612,4f,36), // 본류 남안
+        new Vector4(2455,1004,6f,97), // 동쪽 호숫가
+        new Vector4(506,941,1.7f,89), // 남서부 옛 늪지 호안
+        new Vector4(2392,2834,3f,60), // 북부 범람원
+        new Vector4(1130,2330,2.2f,185), // 서부 가을 숲
+        new Vector4(1283,2108,2f,14), // 거목 숲길 남쪽
+        new Vector4(1510,2235,3f,279), // 서부 숲 동쪽 가장자리
+        new Vector4(1587,3120,3f,10), // 북서 산악 지대
+        new Vector4(1840,1384,2f,313), // 협곡 접근로
+        new Vector4(3280,3681,2.1f,29), // 북부 설원
+        new Vector4(3690,1705,2f,60), // 동부 모래분지
+        new Vector4(2820,225,5f,174), // 남부 해안
+        new Vector4(3140,2155,19f,46), // 채석장 서쪽
+        new Vector4(3828,1150,5f,160), // 사암골 취수장
+        new Vector4(2023,1234,1.25f,130), // 주요 도로변
+        new Vector4(2281,1782,7f,72), // 중앙 성채 외곽
+        new Vector4(3418,1260,3f,65), // 동쪽 호수와 사막 경계
+        new Vector4(2030,2733,22f,219), // 북부 갈대물 늪 조감
+        new Vector4(4060,1760,3f,85), // 동부 해안 절벽
+        new Vector4(1862,2166,0.65f,247), // 중앙 계곡 풀밭
+        new Vector4(2044,660,3f,54), // 남쪽 타일 접합부
+    };
+    var pitch=new[]{9f,9f,21f,15f,15f,10f,10f,9f,7f,12f,18f,8f,5f,9f,16f,27f,8f,8f,9f,14f,41f,12f,5f,19f};
+    if (tiles.Count != 64 || tiles.Any(t=>EditorUtility.IsDirty(t.terrainData))) throw new InvalidOperationException("64개 지형 저장 상태 확인 필요");
+    if ((stage!="before" && stage!="after") || start<0 || start>=poses.Length || count<=0) throw new ArgumentException("촬영 범위 확인 필요");
+    int end = Math.Min(poses.Length,start+count);
+    var rootObject = new GameObject("에코토프 검증 카메라");
+    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(rootObject, preview);
+    var camera = rootObject.AddComponent<Camera>();
+    camera.enabled = false;
+    camera.scene = preview;
+    camera.cameraType = CameraType.Game;
+    camera.fieldOfView = 54;
+    camera.nearClipPlane = 0.1f;
+    camera.farClipPlane = 1100;
+    camera.targetTexture = target;
+    rootObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderPostProcessing = true;
+    var coverage=new List<string>{"site,screen,ground"};
+    var distances=tiles.Select(t=>t.detailObjectDistance).ToArray();
+    Func<Color32[]> read=()=>{
+        camera.Render();
+        RenderTexture.active=target;
+        pixels.ReadPixels(new Rect(0,0,target.width,target.height),0,0);
+        pixels.Apply();
+        return pixels.GetPixels32();
+    };
+    Func<Color32[],float> cover=visible=>{
+        foreach(var t in tiles)t.detailObjectDistance=0;
+        var bare=read();
+        for(int i=0;i<tiles.Count;i++)tiles[i].detailObjectDistance=distances[i];
+        int hits=0;
+        for(int i=0;i<bare.Length;i+=4){
+            var a=visible[i];var b=bare[i];
+            if(Math.Abs(a.r-b.r)+Math.Abs(a.g-b.g)+Math.Abs(a.b-b.b)>24)hits++;
+        }
+        return hits*400f/bare.Length;
+    };
+    for (int shot = start; shot < end; shot++)
+    {
+        var pose = poses[shot];
+        var point = new Vector3(pose.x, 0, pose.y);
+        var tile = tiles.Find(t => {
+            var p = t.GetPosition();
+            var size = t.terrainData.size;
+            return point.x >= p.x && point.x < p.x + size.x && point.z >= p.z && point.z < p.z + size.z;
+        });
+        if (!tile) throw new InvalidOperationException("카메라 아래 지형을 찾지 못했습니다. " + names[shot]);
+        point.y = tile.SampleHeight(point) + tile.GetPosition().y + pose.z;
+        camera.transform.SetPositionAndRotation(point, Quaternion.Euler(pitch[shot], pose.w, 0));
+        camera.Render();
+        RenderTexture.active = target;
+        pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+        pixels.Apply();
+        System.IO.File.WriteAllBytes(output + "/" + names[shot] + "-" + stage + ".jpg", pixels.EncodeToJPG(92));
+        {
+            float screen=cover(pixels.GetPixels32());
+            camera.transform.SetPositionAndRotation(point+Vector3.up*(25-pose.z),Quaternion.Euler(90,0,0));
+            camera.orthographic=true;camera.orthographicSize=6;
+            var top=read();
+            float ground=cover(top);
+            var off=pixels.GetPixels32();
+            byte[] mask=new byte[off.Length/4];
+            for(int k=0;k<off.Length;k+=4){
+                var a=top[k];var b=off[k];
+                if(Math.Abs(a.r-b.r)+Math.Abs(a.g-b.g)+Math.Abs(a.b-b.b)>24)mask[k/4]=1;
+            }
+            System.IO.File.WriteAllBytes("output/basin-opt/"+names[shot]+"-"+stage+".bin",mask);
+            camera.orthographic=false;
+            coverage.Add(names[shot]+","+screen+","+ground);
+        }
+    }
+    System.IO.File.WriteAllLines(output+"/coverage-"+stage+"-"+start+".csv",coverage.ToArray());
+    if (errors != 0) throw new InvalidOperationException("보정 확인 캡처에서 Unity 오류 " + errors + "건이 발생했습니다.");
+    return stage + " 캡처 " + (end-start) + "장 / Unity 오류 0건";
+}
+finally
+{
+    ShaderUtil.allowAsyncCompilation=asyncAllowed;
+    Application.logMessageReceived -= countErrors;
+    RenderTexture.active = oldTarget;
+    RenderTexture.ReleaseTemporary(target);
+    UnityEngine.Object.DestroyImmediate(pixels);
+    UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);
+}

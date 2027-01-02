@@ -1,0 +1,30 @@
+const string stage="before";
+if(!Application.isPlaying||!Camera.main||Terrain.activeTerrains.Length==0)throw new Exception("월드 로드 확인");
+var path="docs/work-status/river-basin-ecotope-atlas/";
+var lines=new List<string>();
+var timings=new FrameTiming[1];
+int last=Time.frameCount;
+EditorApplication.CallbackFunction sample=null;
+sample=()=>{
+ if(!Application.isPlaying){EditorApplication.update-=sample;return;}
+ if(Time.frameCount==last)return;
+ last=Time.frameCount;
+ FrameTimingManager.CaptureFrameTimings();
+ var ok=FrameTimingManager.GetLatestTimings(1,timings)>0;
+ lines.Add(Time.unscaledDeltaTime*1000+","+ (ok?timings[0].cpuFrameTime:0)+","+(ok?timings[0].gpuFrameTime:0)+","+UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()+","+UnityStats.batches+","+UnityStats.triangles+","+UnityStats.renderTime);
+ if(lines.Count>=120){
+ EditorApplication.update-=sample;
+ System.IO.File.WriteAllLines(path+stage+".csv",lines.ToArray());
+ }
+};
+EditorApplication.update+=sample;
+var cam=Camera.main;
+var rt=RenderTexture.GetTemporary(1440,810,24);
+var orig=cam.targetTexture;var active=RenderTexture.active;
+var tex=new Texture2D(1440,810,TextureFormat.RGB24,false);
+try{
+cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
+tex.ReadPixels(new Rect(0,0,1440,810),0,0);tex.Apply();
+System.IO.File.WriteAllBytes(path+"tps-"+stage+".jpg",tex.EncodeToJPG(92));
+return cam.transform.position+" "+cam.transform.eulerAngles+" "+Terrain.activeTerrains.Length;
+}finally{cam.targetTexture=orig;RenderTexture.active=active;RenderTexture.ReleaseTemporary(rt);UnityEngine.Object.Destroy(tex);}

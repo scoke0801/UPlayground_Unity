@@ -1,0 +1,15 @@
+// 격리 Play에서만 남쪽 초원에 재배치한다. before는 적용 전 Detail이 없던 타일의 표시만 끈다.
+const string stage="before";
+if(!Application.isPlaying)throw new Exception("격리 Play 필요");
+var t=Terrain.activeTerrains.Single(a=>a.GetPosition()==new Vector3(1536,-32,512));
+if(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(t.terrainData))!="955e10b50557b4142973242bff35fdd5")throw new Exception("남쪽 평야 확인");
+if(stage=="before"){
+ var pos=new Vector3(1915,0,775);
+ pos.y=t.SampleHeight(pos)+t.GetPosition().y+.15f;
+ var actor=UPlayGround.Manager.PartyManager.Instance.ActiveCharacter;
+ actor.ActorController.Motor.SetPosition(pos);
+ t.detailObjectDistance=0;
+ return pos.ToString();
+}
+t.detailObjectDistance=80;
+return t.detailObjectDistance;

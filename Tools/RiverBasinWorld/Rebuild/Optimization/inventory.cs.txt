@@ -1,0 +1,28 @@
+const string stage="before";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("편집 씬 확인");
+var tiles=scene.GetRootGameObjects().SelectMany(a=>a.GetComponentsInChildren<Terrain>()).OrderBy(t=>t.transform.position.z*10+t.transform.position.x).ToArray();
+if(tiles.Length!=64)throw new Exception("지형 수");
+var rows=new List<string>{"tile,guid,path,bytes,res,patch,memory,layers"};
+var layers=new List<string>{"tile,layer,seed,amount,hash,prefab,mesh,triangles,width,depth,height,minW,maxW,minH,maxH,shadows,material,shader,passes,meshBytes,jitter,align"};
+var dir="docs/work-status/river-basin-ecotope-optimization/";
+System.IO.Directory.CreateDirectory(dir);
+for(int i=0;i<64;i++){
+ var d=tiles[i].terrainData;
+ if(EditorUtility.IsDirty(d))throw new Exception(d.name);
+ var path=AssetDatabase.GetAssetPath(d);int n=d.detailResolution;
+ rows.Add(i+","+AssetDatabase.AssetPathToGUID(path)+","+path+","+new System.IO.FileInfo(path).Length+","+n+","+d.detailResolutionPerPatch+","+UnityEngine.Profiling.Profiler.GetRuntimeMemorySizeLong(d)+","+d.detailPrototypes.Length);
+ int j=0;
+ foreach(var p in d.detailPrototypes){
+  var mesh=p.prototype.GetComponentInChildren<MeshFilter>().sharedMesh;
+  var r=p.prototype.GetComponentInChildren<Renderer>();var mat=r.sharedMaterial;
+  var a=d.GetDetailLayer(0,0,n,n,j);var bytes=new byte[n*n];int amount=0;
+  for(int z=0;z<n;z++)for(int x=0;x<n;x++){amount+=a[z,x];bytes[z*n+x]=(byte)a[z,x];}
+  var v=mesh.bounds.size;
+  layers.Add(i+","+j+","+p.noiseSeed+","+amount+","+Hash128.Compute(bytes)+","+AssetDatabase.GetAssetPath(p.prototype)+","+mesh.name+","+mesh.GetIndexCount(0)/3+","+v.x+","+v.z+","+v.y+","+p.minWidth+","+p.maxWidth+","+p.minHeight*v.y+","+p.maxHeight*v.y+","+r.shadowCastingMode+","+mat.name+","+mat.shader.name+","+mat.passCount+","+UnityEngine.Profiling.Profiler.GetRuntimeMemorySizeLong(mesh)+","+p.positionJitter+","+p.alignToGround);
+  j++;
+ }
+}
+System.IO.File.WriteAllLines(dir+stage+"-terrain.csv",rows.ToArray());
+System.IO.File.WriteAllLines(dir+stage+"-layers.csv",layers.ToArray());
+return rows.Count+" / "+layers.Count;

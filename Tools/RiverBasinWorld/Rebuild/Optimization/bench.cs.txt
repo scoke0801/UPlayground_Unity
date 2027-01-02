@@ -1,0 +1,81 @@
+// 새 격리 게임에서 대화를 끝낸 뒤 실행한다. 측정 중에는 캡처와 문자열 생성을 피한다.
+const string stage="before";
+var dir="docs/work-status/river-basin-ecotope-optimization/";
+if(!Application.isPlaying||!Camera.main||Terrain.activeTerrains.Length!=64)throw new Exception("유역 확인");
+var clock=UPlayGround.Manager.GameTimeManager.Instance;
+clock.SetTotalGameMinutes(720);clock.WorldClockMultiplier=0;
+var actor=UPlayGround.Manager.PartyManager.Instance.ActiveCharacter;
+var cam=Camera.main;
+var rig=UPlayGround.Manager.CameraManager.Instance;
+var lease=rig.AcquireInputLock();
+var plain=Terrain.activeTerrains.Single(t=>t.GetPosition()==new Vector3(1536,-32,512));
+var distance=plain.detailObjectDistance;
+var sites=new[]{"village","plain","off","valley","river","delta","edge","road"};
+var points=new[]{Vector2.zero,new Vector2(1915,775),Vector2.zero,new Vector2(1862,2166),new Vector2(1950,1612),new Vector2(2030,2733),new Vector2(1510,2235),new Vector2(2023,1234)};
+var ft=new FrameTiming[1];
+var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
+var data=new double[900,12];
+var log=new List<string>{"site,frame,x,y,z,cx,cy,cz,rx,ry,fov,width,height,quality,hour,distance,windX,windZ,windStrength"};
+int last=Time.frameCount,site=0,k=-90;
+Action<string> photo=key=>{
+ var rt=RenderTexture.GetTemporary(1440,810,24);
+ var orig=cam.targetTexture;var active=RenderTexture.active;
+ var tex=new Texture2D(1440,810,TextureFormat.RGB24,false);
+ try{
+  cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
+  tex.ReadPixels(new Rect(0,0,1440,810),0,0);tex.Apply();
+  System.IO.File.WriteAllBytes(dir+"tps"+key+"-"+stage+".jpg",tex.EncodeToJPG(92));
+ }finally{cam.targetTexture=orig;RenderTexture.active=active;RenderTexture.ReleaseTemporary(rt);UnityEngine.Object.Destroy(tex);}
+};
+EditorApplication.CallbackFunction sample=null;
+Action end=()=>{
+ EditorApplication.update-=sample;gc.Dispose();lease.Dispose();
+ if(plain)plain.detailObjectDistance=distance;
+};
+sample=()=>{
+ try{
+  if(!Application.isPlaying||!cam){end();return;}
+  if(Time.frameCount==last)return;
+  last=Time.frameCount;
+  FrameTimingManager.CaptureFrameTimings();
+  if(k==-90){
+   bool near=site>=4;
+   rig.SetRotation(near?-187.6f:5.2f,near?1.2f:18.6f);
+   rig.SetDistance(near?1.35f:(site==3?5:5.052f));
+   var pt=points[site];plain.detailObjectDistance=sites[site]=="off"?0:distance;
+   if(pt!=Vector2.zero){
+    var p=new Vector3(pt.x,0,pt.y);
+    var tile=Terrain.activeTerrains.Single(t=>{var b=p-t.GetPosition();return b.x>=0&&b.x<512&&b.z>=0&&b.z<512;});
+    p.y=tile.SampleHeight(p)+tile.GetPosition().y+.15f;
+    actor.ActorController.Motor.SetPosition(p);
+   }
+  }
+  if(k==-45&&site<2)photo(site==0?"":"-plain");
+  if(k==-20||k==899){
+   var p=actor.transform.position;var c=cam.transform.position;var r=cam.transform.eulerAngles;
+   var wind=Shader.GetGlobalVector("_LW_Wind");
+   log.Add(sites[site]+","+k+","+p.x+","+p.y+","+p.z+","+c.x+","+c.y+","+c.z+","+r.x+","+r.y+","+cam.fieldOfView+","+cam.pixelWidth+","+cam.pixelHeight+","+QualitySettings.GetQualityLevel()+","+clock.MinuteOfDay+","+plain.detailObjectDistance+","+wind.x+","+wind.z+","+wind.w);
+  }
+  if(k>=0){
+   var ok=FrameTimingManager.GetLatestTimings(1,ft)>0;
+   data[k,0]=Time.unscaledDeltaTime*1000;data[k,1]=ok?ft[0].cpuFrameTime:0;data[k,2]=ok?ft[0].gpuFrameTime:0;
+   data[k,3]=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();data[k,4]=UnityStats.batches;data[k,5]=UnityStats.triangles;
+   data[k,6]=UnityStats.renderTime;data[k,7]=gc.Valid?gc.LastValue:-1;data[k,8]=UnityStats.drawCalls;data[k,9]=UnityStats.setPassCalls;
+   data[k,10]=GC.CollectionCount(0);data[k,11]=last;
+  }
+  if(++k==900){
+   var rows=new List<string>{"run,ms,cpu,gpu,totalBytes,batches,triangles,renderTime,gcBytes,drawCalls,setPass,gcCount,frame"};
+   for(int i=0;i<900;i++){
+    var row=(1+i/300).ToString();
+    for(int j=0;j<12;j++)row+=","+data[i,j].ToString(System.Globalization.CultureInfo.InvariantCulture);
+    rows.Add(row);
+   }
+   System.IO.File.WriteAllLines(dir+stage+"-"+sites[site]+".csv",rows.ToArray());
+   System.IO.File.WriteAllLines(dir+stage+"-conditions.csv",log.ToArray());
+   k=-90;
+   if(++site==sites.Length)end();
+  }
+ }catch(Exception e){end();Debug.LogException(e);}
+};
+EditorApplication.update+=sample;
+return cam.name+" "+cam.pixelWidth+" "+distance+" "+gc.Valid+" "+SystemInfo.graphicsDeviceName;

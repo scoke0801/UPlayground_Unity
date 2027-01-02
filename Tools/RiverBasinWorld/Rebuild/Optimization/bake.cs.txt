@@ -1,0 +1,88 @@
+// Unity MCP execute_code. 시작 타일과 개수를 지정한다. 검증 모드에서는 저장하지 않는다.
+const int start=0, count=8;
+const bool verify=false;
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("편집 씬 확인");var roots=scene.GetRootGameObjects();var tiles=roots.SelectMany(a=>a.GetComponentsInChildren<Terrain>()).OrderBy(t=>t.transform.position.z*10+t.transform.position.x).ToArray();
+var dir="output/basin-opt/";
+var records=System.IO.File.ReadAllLines(dir+"tiles");
+var specs=System.IO.File.ReadAllLines(dir+"layers").Select(row=>row.Split(' ').Select(x=>float.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray()).ToArray();
+var prototypes=specs.Select((row,j)=>{
+ var p=new DetailPrototype(tiles[(int)row[0]].terrainData.detailPrototypes[(int)row[1]]);
+ float h=p.prototype.GetComponentInChildren<MeshFilter>().sharedMesh.bounds.size.y;
+ if(!p.useInstancing||h<=0)throw new Exception("메시 확인");
+ p.minHeight=row[2]/h;p.maxHeight=row[3]/h;
+ p.minWidth=row[4];p.maxWidth=row[5];p.noiseSeed=810100+j;
+ p.positionJitter=1;
+ return p;
+}).ToArray();
+var keep=System.IO.File.ReadAllText(dir+"keep").Split(' ').Select(int.Parse).ToArray();
+var optimized=specs.Select((row,j)=>new DetailPrototype(prototypes[j])).ToArray();
+var widths=System.IO.File.ReadAllLines(dir+"width").Select(x=>float.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+string variant=System.IO.File.ReadAllText(dir+"variant").Trim();
+for(int j=0;j<optimized.Length;j++){
+ var p=optimized[j];p.minWidth*=widths[j];p.maxWidth*=widths[j];
+ if(j<3){
+  p.prototype=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/BasinGrass/Grass_"+variant+j+".prefab");
+  if(!p.prototype||Math.Abs(p.prototype.GetComponentInChildren<MeshFilter>().sharedMesh.bounds.size.y*prototypes[j].maxHeight-specs[j][3])>.001f)throw new Exception("파생 프리팹 확인");
+ }
+}
+var ids=Enumerable.Range(start,count).ToArray();
+if(tiles.Length!=64||records.Length!=64||ids.Length==0)throw new Exception("대상 확인");
+var data=ids.Where(i=>!keep.Contains(i)).Select(i=>tiles[i].terrainData).ToArray();
+foreach(int i in ids){
+ var d=tiles[i].terrainData;var row=records[i].Split(' ');
+ if(AssetDatabase.GetAssetPath(d)!=AssetDatabase.GUIDToAssetPath(row[1])||EditorUtility.IsDirty(d))throw new Exception(d.name);
+ int l=int.Parse(row[5]);
+ if(d.detailPrototypes.Length<l||d.detailPrototypes.Skip(l).Any(p=>p.noiseSeed<810100||p.noiseSeed>=810100+specs.Length))throw new Exception("소유권 확인 "+i);
+ if(d.detailResolution!=0&&(d.detailScatterMode!=DetailScatterMode.InstanceCountMode||d.detailResolution%512!=0))throw new Exception("해상도 확인 "+i);
+}
+Undo.IncrementCurrentGroup();
+int group=Undo.GetCurrentGroup(),total=0;
+try{
+ if(!verify&&data.Length>0)Undo.RegisterCompleteObjectUndo(data,"유역 식생 확장");
+ foreach(int i in ids){
+  var d=tiles[i].terrainData;
+  int l=int.Parse(records[i].Split(' ')[5]);
+  var raw=System.IO.File.ReadAllBytes(dir+i+"new");
+  var expected=keep.Contains(i)?prototypes:optimized;
+  bool write=!verify&&!keep.Contains(i);
+  if(raw.Length!=512*512*specs.Length)throw new Exception("데이터 길이");
+  var used=Enumerable.Range(0,specs.Length).Where(j=>{
+    for(int k=j*262144;k<(j+1)*262144;k++)if(raw[k]!=0)return true;
+    return false;
+  }).ToArray();
+  if(used.Length==0&&d.detailPrototypes.Length==l)continue;
+  if(write){
+   if(d.detailResolution==0){d.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);d.SetDetailResolution(512,16);}
+   d.detailPrototypes=d.detailPrototypes.Take(l).Concat(used.Select(j=>expected[j])).ToArray();
+  }
+  int n=d.detailResolution;
+  if(n!=512&&n!=1024||d.detailPrototypes.Length!=l+used.Length)throw new Exception("구성 "+i);
+  foreach(int j in used){
+   int at=l+Array.IndexOf(used,j);
+   var actualProto=d.detailPrototypes[at];var required=expected[j];
+   if(actualProto.noiseSeed!=810100+j||actualProto.prototype!=required.prototype||!actualProto.useInstancing||actualProto.minWidth!=required.minWidth||actualProto.maxWidth!=required.maxWidth||actualProto.minHeight!=required.minHeight||actualProto.maxHeight!=required.maxHeight)throw new Exception("식별자 "+i);
+   var m=new int[n,n];
+   var random=new System.Random(810100+i*37+j);
+   for(int k=0;k<262144;k++){
+    int v=raw[j*262144+k];total+=v;
+    if(n==512)m[k/512,k%512]=v;
+    else for(int b=0;b<v;b++)m[2*(k/512)+random.Next(2),2*(k%512)+random.Next(2)]++;
+   }
+   if(write)d.SetDetailLayer(0,0,at,m);
+   var actual=d.GetDetailLayer(0,0,n,n,at);
+   for(int z=0;z<n;z++)for(int x=0;x<n;x++)if(actual[z,x]!=m[z,x])throw new Exception("저장 대조 "+i);
+  }
+  if(write){tiles[i].Flush();EditorUtility.SetDirty(d);}
+ }
+ if(!verify){
+  foreach(var d in data)AssetDatabase.SaveAssetIfDirty(d);
+  Undo.CollapseUndoOperations(group);
+ }
+ return start+" ~ "+(start+count-1)+" "+total+"개 "+(verify?"대조":"저장");
+}catch{
+ if(!verify){
+  Undo.RevertAllDownToGroup(group);
+  foreach(var d in data)AssetDatabase.SaveAssetIfDirty(d);
+ }
+ throw;
+}

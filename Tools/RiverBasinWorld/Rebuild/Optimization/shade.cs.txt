@@ -1,0 +1,26 @@
+// 파생 재질은 저층, 중층, 높은 잎에 다른 뿌리색과 휨을 주고 원거리 감쇠 끝을 분산한다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("편집 씬 확인");
+string dir="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/BasinGrass/";
+Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
+try{
+ for(int j=0;j<3;j++){
+  var path=dir+"Grass_arc"+j+".prefab";
+  var go=PrefabUtility.LoadPrefabContents(path);
+  try{
+   var r=go.GetComponentInChildren<Renderer>();
+   var m=new Material(r.sharedMaterial);
+   string file=dir+"Blade"+j+".mat";
+   if(System.IO.File.Exists(file))throw new Exception(file);
+   m.SetColor("_ColorBottom",new[]{new Color(.338f,.425f,.19f),new Color(.29f,.396f,.18f),new Color(.225f,.345f,.155f)}[j]);
+   m.SetFloat("_WindDirectionalBend",new[]{.045f,.075f,.108f}[j]);
+   m.SetVector("_DetailDistanceFade",new[]{new Vector4(48,72,0,0),new Vector4(50,70,0,0),new Vector4(47,68,0,0)}[j]);
+   AssetDatabase.CreateAsset(m,file);Undo.RegisterCreatedObjectUndo(m,"유역 풀 재질 분리");
+   r.sharedMaterial=m;
+   Undo.RegisterCompleteObjectUndo(AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponentInChildren<Renderer>(),"유역 풀 재질 적용");
+   if(!PrefabUtility.SaveAsPrefabAsset(go,path))throw new Exception(path);
+  }finally{PrefabUtility.UnloadPrefabContents(go);}
+ }
+ Undo.CollapseUndoOperations(group);
+ return "파생 재질 3개";
+}catch{Undo.RevertAllDownToGroup(group);throw;}

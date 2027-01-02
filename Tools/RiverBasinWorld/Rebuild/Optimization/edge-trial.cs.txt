@@ -1,0 +1,84 @@
+// 숲 가장자리에서 세 분포를 모두 같은 종류의 비영구 복제본으로 대조한다.
+if(!Application.isPlaying||Terrain.activeTerrains.Length!=64)throw new Exception("격리 유역 Play 확인");
+var dir="docs/work-status/river-basin-ecotope-optimization/";
+var clock=UPlayGround.Manager.GameTimeManager.Instance;
+clock.SetTotalGameMinutes(720);clock.WorldClockMultiplier=0;
+var tiles=Terrain.activeTerrains.OrderBy(t=>t.transform.position.z*10+t.transform.position.x).ToArray();
+var terrain=tiles[35];var active=terrain.terrainData;
+var original=tiles[20].terrainData.detailPrototypes.Where(q=>q.noiseSeed>=810100&&q.noiseSeed<=810109).OrderBy(q=>q.noiseSeed).ToArray();
+if(original.Length!=10||active.detailResolution!=512||active.detailPrototypes.Length!=10||!active.detailPrototypes.Select(p=>p.noiseSeed).SequenceEqual(Enumerable.Range(810100,10)))throw new Exception("35번 구성");
+var raw=System.IO.File.ReadAllBytes("output/basin-opt/original/35new");
+if(raw.Length!=10*512*512)throw new Exception("기준 분포");
+var variants=new[]{UnityEngine.Object.Instantiate(active),UnityEngine.Object.Instantiate(active),UnityEngine.Object.Instantiate(active)};
+var labels=new[]{"before","after","thin"};
+var order=new[]{0,1,2, 1,2,0, 2,0,1, 0,2,1, 2,1,0, 1,0,2};
+variants[0].detailPrototypes=original;
+int removed=0;
+for(int l=0;l<10;l++){
+ var cells=new int[512,512];
+ for(int z=0;z<512;z++)for(int x=0;x<512;x++)cells[z,x]=raw[l*262144+z*512+x];
+ variants[0].SetDetailLayer(0,0,l,cells);
+ if(l>=3)continue;
+ // 승인 타일과 맞닿은 첫 4m는 유지하고, 서쪽의 세 주력종을 12~55m 사이에서 반으로 줄인다.
+ var random=new System.Random(6149+l);
+ var band=active.GetDetailLayer(0,0,512,512,l);
+ for(int z=0;z<512;z++)for(int x=4;x<80;x++){
+  var gain=.5f*Mathf.Min(Mathf.Clamp01((x-4)/8f),Mathf.Clamp01((80-x)/25f));
+  var n=band[z,x];
+  for(int b=0;b<n;b++)if(random.NextDouble()<gain){band[z,x]--;removed++;}
+ }
+ variants[2].SetDetailLayer(0,0,l,band);
+}
+var rig=UPlayGround.Manager.CameraManager.Instance;
+var cam=Camera.main;var actor=UPlayGround.Manager.PartyManager.Instance.ActiveCharacter;
+var lease=rig.AcquireInputLock();
+
+var lines=new List<string>{"site,run,version,frame,ms,cpu,gpu,triangles,batches,draws,gcBytes,cx,cy,cz,pitch,yaw,fov"};
+int step=0,k=-180,last=Time.frameCount;
+var timings=new FrameTiming[1];
+var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
+var values=new double[300,14];
+EditorApplication.CallbackFunction sample=null;
+Action finish=()=>{
+ EditorApplication.update-=sample;lease.Dispose();gc.Dispose();
+
+ if(terrain){terrain.terrainData=active;terrain.Flush();}
+ foreach(var copy in variants)if(copy)UnityEngine.Object.Destroy(copy);
+};
+sample=()=>{
+ try{
+  if(!Application.isPlaying||!cam){finish();return;}
+  if(Time.frameCount==last)return;
+  last=Time.frameCount;FrameTimingManager.CaptureFrameTimings();
+  if(k==(step==0?-180:-55)){
+   if(step==0){
+    var pos=new Vector3(1510,0,2235);
+    pos.y=tiles[34].SampleHeight(pos)+tiles[34].GetPosition().y+.15f;
+    actor.ActorController.Motor.SetPosition(pos);
+    rig.SetRotation(-187.6f,1.2f);rig.SetDistance(1.35f);
+   }
+   terrain.terrainData=variants[order[step]];terrain.Flush();
+  }
+  if(k>=0){
+   var ok=FrameTimingManager.GetLatestTimings(1,timings)>0;
+   values[k,0]=last;values[k,1]=Time.unscaledDeltaTime*1000;values[k,2]=ok?timings[0].cpuFrameTime:0;values[k,3]=ok?timings[0].gpuFrameTime:0;
+   values[k,4]=UnityStats.triangles;values[k,5]=UnityStats.batches;values[k,6]=UnityStats.drawCalls;values[k,7]=gc.Valid?gc.LastValue:-1;
+   var pt=cam.transform.position;var rot=cam.transform.eulerAngles;
+   values[k,8]=pt.x;values[k,9]=pt.y;values[k,10]=pt.z;values[k,11]=rot.x;values[k,12]=rot.y;values[k,13]=cam.fieldOfView;
+  }
+  if(++k<300)return;
+  for(int i=0;i<300;i++){
+
+   var line="edge,"+(1+step/3)+","+labels[order[step]];
+   for(int j=0;j<14;j++)line+=","+values[i,j].ToString(System.Globalization.CultureInfo.InvariantCulture);
+   lines.Add(line);
+  }
+  k=-55;
+  if(++step==order.Length){
+   System.IO.File.WriteAllLines(dir+"edge-trial.csv",lines.ToArray());
+   finish();
+  }
+ }catch(Exception ex){finish();Debug.LogException(ex);}
+};
+EditorApplication.update+=sample;
+return removed;

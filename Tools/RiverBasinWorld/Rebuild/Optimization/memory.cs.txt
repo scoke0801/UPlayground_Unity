@@ -1,0 +1,57 @@
+// 같은 해상도와 패치 크기의 빈 TerrainData 두 개에 생성 레이어만 각각 채운다.
+// Terrain에 연결하지 않으며 에셋과 수작업 레이어는 쓰지 않는다.
+const int start=0, count=8;
+if(!Application.isPlaying||Terrain.activeTerrains.Length!=64)throw new Exception("격리 유역 Play 확인");
+var dir="docs/work-status/river-basin-ecotope-optimization/";
+var tiles=Terrain.activeTerrains.OrderBy(t=>t.transform.position.z*10+t.transform.position.x).ToArray();
+var reference=tiles[20].terrainData.detailPrototypes.Where(q=>q.noiseSeed>=810100&&q.noiseSeed<=810109).OrderBy(q=>q.noiseSeed).ToArray();
+if(reference.Length!=10)throw new Exception("승인 구역 확인");
+var inventory=System.IO.File.ReadAllLines(dir+"before-layers.csv").Skip(1).Select(r=>r.Split(',')).ToArray();
+var guids=System.IO.File.ReadAllLines(dir+"after-terrain.csv").Skip(1).Select(r=>r.Split(',')[1]).ToArray();
+var lines=new List<string>{"tile,guid,resolution,baseBytes,beforeBytes,afterBytes,activeBytes,beforeLayerBytes,afterLayerBytes"};
+Func<TerrainData,long> size=d=>{
+ var loaded=UnityEngine.Object.Instantiate(d);
+ try{return UnityEngine.Profiling.Profiler.GetRuntimeMemorySizeLong(loaded);}
+ finally{UnityEngine.Object.Destroy(loaded);}
+};
+for(int id=start;id<start+count;id++){
+ // 반응형 지형은 Play 중 복제본을 사용하므로 두 분포 모두 저장된 지형의 구성을 기준으로 한다.
+ var src=AssetDatabase.LoadAssetAtPath<TerrainData>(AssetDatabase.GUIDToAssetPath(guids[id]));
+ if(!src||AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(src))!=guids[id]||tiles[id].GetPosition()!=new Vector3(id%8*512,-32,id/8*512))throw new Exception("지형 식별자 "+id);
+ var keep=src.detailPrototypes.TakeWhile(q=>q.noiseSeed<810100).ToArray();
+ var rows=inventory.Where(r=>int.Parse(r[0])==id&&int.Parse(r[2])>=810100).ToArray();
+ var raw=System.IO.File.ReadAllBytes("output/basin-opt/original/"+id+"new");
+ var copy=new TerrainData();var current=new TerrainData();
+ try{
+  int n=src.detailResolution;
+  foreach(var tmp in new[]{copy,current}){
+   tmp.SetDetailScatterMode(src.detailScatterMode);
+   tmp.SetDetailResolution(n,src.detailResolutionPerPatch);
+   tmp.size=src.size;
+  }
+  long floor=size(copy);
+  if(floor!=size(current))throw new Exception("빈 지형 메모리 불일치");
+  current.detailPrototypes=src.detailPrototypes.Skip(keep.Length).ToArray();
+  for(int i=keep.Length;i<src.detailPrototypes.Length;i++)
+    current.SetDetailLayer(0,0,i-keep.Length,src.GetDetailLayer(0,0,n,n,i));
+  long b=size(current);
+  copy.detailPrototypes=rows.Select(r=>reference[int.Parse(r[2])-810100]).ToArray();
+  for(int i=0;i<rows.Length;i++){
+   int j=int.Parse(rows[i][2])-810100;
+   var cells=new int[n,n];
+   var random=new System.Random(810100+id*37+j);
+   int total=0;
+   for(int k=0;k<262144;k++){
+    int v=raw[j*262144+k];total+=v;
+    if(n==512)cells[k/512,k%512]=v;
+    else for(int x=0;x<v;x++)cells[2*(k/512)+random.Next(2),2*(k%512)+random.Next(2)]++;
+   }
+   if(total!=int.Parse(rows[i][3]))throw new Exception("기존 수량 "+id);
+   copy.SetDetailLayer(0,0,i,cells);
+  }
+  long a=size(copy);
+  lines.Add(id+","+guids[id]+","+n+","+floor+","+a+","+b+","+UnityEngine.Profiling.Profiler.GetRuntimeMemorySizeLong(tiles[id].terrainData)+","+(a-floor)+","+(b-floor));
+ }finally{UnityEngine.Object.Destroy(copy);UnityEngine.Object.Destroy(current);}
+}
+System.IO.File.WriteAllLines(dir+"memory-"+start+".csv",lines.ToArray());
+return lines[1]+" / "+lines.Count;

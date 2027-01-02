@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Basin 4KM · 식생 비교 지도</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sage:#c8e39e;--line:#37504a;--smoke:#a9bcba}
+body{margin:auto;padding:30px clamp(14px,4vw,58px) 60px;max-width:1530px;background:#101c1a;color:#f6f5e9;font:16px/1.6 "Malgun Gothic",sans-serif;word-break:keep-all}
+header,.title,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+a{color:var(--sage);text-underline-offset:4px}
+small,.num{color:var(--sage);letter-spacing:.13em;font:bold 13px/1.5 monospace}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(27px,4vw,46px);letter-spacing:-.05em;margin-top:14px}
+h2{font-size:clamp(20px,2.3vw,28px);letter-spacing:-.03em}
+p,figcaption{font-size:14px;color:var(--smoke);margin:5px 0 17px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:24px}
+aside{display:flex;flex-direction:column;gap:6px;min-height:0;height:0;min-height:100%;overflow:auto;scrollbar-color:var(--line) transparent;padding-right:6px}
+button,select{font:inherit;color:inherit;background:#1b2b28;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:6px 12px}
+aside button{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:10px;padding:6px;text-align:left;line-height:1.4;font-size:14px}
+aside img{background:#0d1412;aspect-ratio:16/9;width:100%;object-fit:cover}
+button[aria-current=true],button:hover{border-color:var(--sage);background:#253f35}
+#compare{position:relative;aspect-ratio:16/9;background:#1d2927;overflow:hidden;--split:50%;border-radius:6px}
+#compare img,#split{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#compare b{position:absolute;top:3%;background:#101c1ad9;font-size:14px;padding:4px 10px;border-radius:3px}
+#left{left:2%}#right{right:2%}
+#compare i{position:absolute;height:100%;left:var(--split);width:2px;background:white;box-shadow:0 0 4px #19231a}
+#compare i:after{content:"◀ ▶";position:absolute;white-space:nowrap;top:50%;transform:translate(-50%,-50%);padding:10px 7px;border:1px solid white;background:#111b;line-height:18px;border-radius:99px;font-size:12px}
+#split{opacity:0;cursor:ew-resize;touch-action:pan-y}
+#compare:focus-within{outline:2px solid var(--sage)}
+#status{position:absolute;bottom:3%;left:2%;background:#101c1ad9;padding:5px 10px}
+#status:empty{display:none}
+#maps{margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+.grid{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+.grid img{display:block;width:100%;margin:8px 0}
+.legend{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin-bottom:20px}
+.legend span:before{content:"";display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-1px;background:var(--color);border:1px solid #fff4}
+select{display:none;max-width:100%}
+@media(max-width:870px){main,.grid{display:block}aside{display:none}select{display:block;margin-bottom:12px}nav{gap:8px;font-size:14px}}
+</style>
+<header><small>RIVER BASIN　 /　4 KM</small><nav><a href="#maps">분포도</a><a href="../river-basin-ecotope-evidence/index.html">승인 구역 기록</a><a href="../../../Tools/RiverBasinWorld/Rebuild/capture-basin.cs.txt">촬영 좌표</a></nav></header>
+<h1>강 유역의 식생 변화</h1>
+<p>Unity 제작 씬 24개 지점과 실제 플레이 화면입니다. 경계선을 좌우로 끌거나 선택한 뒤 방향키를 누르세요. <a href="#results">검사와 성능 비교</a></p>
+<main>
+<article>
+<select id="list" aria-label="촬영 지점"></select>
+<div class="title"><h2 id="name"></h2><span id="index" class="num"></span></div>
+<p id="meta"></p>
+<figure id="compare">
+<img id="after" alt="적용 후"><img id="before" alt="적용 전">
+<b id="left">적용 전</b><b id="right">적용 후</b><i></i>
+<span id="status" role="status"></span>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="적용 전 사진이 차지하는 비율">
+</figure>
+<nav style="margin-top:14px"><button id="prev">‹ 이전</button><a id="originalA">적용 전 원본</a><a id="originalB">적용 후 원본</a><button id="next">다음 ›</button></nav>
+</article>
+<aside id="locations" aria-label="촬영 지점 목록"></aside>
+</main>
+<section id="results">
+<h2>실제 플레이와 성능</h2>
+<p>청운으로 시작 대화를 마친 후 정오에 촬영했습니다. 시작 마을은 적용 전후 각각 새 격리 세션을 사용했습니다. 남쪽 평야는 적용 후 세션에서 캐릭터를 재배치하고, 기존 풀이 없던 11번 타일의 표시 거리를 0m와 원래 값 80m로 바꿔 같은 시점에서 비교했습니다. 이후 게임패드 전진 입력 2.4초로 15.1m를 이동해 접지 상태로 멈췄습니다. 플레이 중 새 오류는 없었습니다.</p>
+<p>Unity Editor에서 각 120프레임 중 촬영 직후 20프레임을 제외한 100프레임의 중앙값입니다. 시간은 ms 단위입니다. 행을 선택하면 원자료를 열 수 있습니다.</p>
+<div style="overflow:auto"><table style="white-space:nowrap;text-align:right;border-spacing:16px 6px">
+<tr><th>구간</th><th>프레임</th><th>프레임 p95</th><th>CPU</th><th>GPU</th><th>GPU p95</th><th>할당 GB</th><th>배치</th><th>삼각형</th></tr>
+<tr><td><a href="before.csv">마을 전</a></td><td>40.70</td><td>49.55</td><td>40.59</td><td>0.74</td><td>45.08</td><td>9.487</td><td>12,750</td><td>5,442,550</td></tr>
+<tr><td><a href="after.csv">마을 후</a></td><td>44.43</td><td>60.25</td><td>44.22</td><td>4.42</td><td>51.99</td><td>10.260</td><td>12,785</td><td>5,454,230</td></tr>
+<tr><td><a href="plain-before.csv">평야 끔</a></td><td>39.48</td><td>59.04</td><td>39.65</td><td>20.32</td><td>48.04</td><td>10.259</td><td>15,316</td><td>9,132,983</td></tr>
+<tr><td><a href="plain-after.csv">평야 켬</a></td><td>37.76</td><td>47.02</td><td>37.85</td><td>33.73</td><td>41.80</td><td>10.272</td><td>15,819</td><td>18,616,664</td></tr>
+</table></div>
+<p>마을의 프레임 중앙값은 3.73ms 늘었습니다. 평야의 삼각형 수는 약 2.04배입니다. GPU 관측값은 1ms 미만과 수십 ms로 크게 갈려 중앙값만으로 증감을 확정할 수 없습니다. 메모리는 Editor 전체 Unity 할당량이고, 평야에서 풀을 꺼도 지형 자료는 메모리에 남습니다. 64개 지형 파일의 합은 100.2MB에서 213.5MB로 늘었습니다. 빌드 성능과 전역 최악 구간은 미검증입니다.</p>
+<h2>저장본과 화면 검사</h2>
+<p>64개 지형에 풀 19,273,900개를 추가했습니다. 높이와 구멍, 지표 가중치, 수목, 기존 풀 레이어를 적용 전과 대조했습니다. 신규 레이어는 재임포트한 뒤 전 칸을 비교했습니다. <a href="seams.csv">112개 경계</a>의 최대 높이 차는 0m입니다. 경계 양쪽 4m 폭에서 신규 풀의 평균 밀도 차는 최대 0.375개/㎡였습니다.</p>
+<p>수면과 보호 구역은 1m 간격으로 투영하고 한 칸을 더 비웠습니다. 새 뿌리의 중첩은 0건입니다. 잎 끝이나 NPC가 길을 우회할 때의 접촉까지 검사하지는 않았습니다.</p>
+<h3>풀이 화면에서 차지하는 면적</h3>
+<p>같은 구도에서 Terrain Detail 표시를 켜고 끈 뒤 RGB 차이 합이 24를 넘은 픽셀 비율을 측정했습니다. 지면은 각 카메라 바로 아래 21.3 × 12m를 위에서 내려다본 결과입니다. 물, 지붕, 그늘과 바람의 영향이 포함돼 실제 잎 면적과 차이가 있습니다.</p>
+<p>남쪽 평야는 폭 조정 후 지면 차이가 12.7%에서 18.3%로, 중앙 계곡은 36.6%에서 47.0%로 커졌습니다. 강변은 29.7%, 북부 늪은 27.8%입니다. 초원과 습지의 초기 피복 목표에는 못 미칩니다. <a href="coverage-0.csv">1–8번</a> · <a href="coverage-8.csv">9–16번</a> · <a href="coverage-16.csv">17–24번</a></p>
+<p>옛 취수장은 첫 촬영 후 고산 도시와 혼동한 위치를 바로잡았습니다. 적용 전 풀이 없었던 타일에서 Detail 표시를 끄고 같은 구도로 다시 촬영했습니다. 거목 숲은 기본 제작 씬의 숲길입니다. 추가 로드되는 거목은 이 사진에 포함되지 않습니다.</p>
+</section>
+<section id="maps">
+<h2>전체 지형 64개 타일</h2>
+<p>지도를 선택하면 원본 크기로 볼 수 있습니다. 수분 지도는 밝을수록 습합니다. <a href="density.png">신규 풀 밀도</a> · <a href="tiles.csv">타일 통계</a> · <a href="../../../Tools/RiverBasinWorld/Rebuild/basin.json">배치 설정</a> · <a href="../../../Tools/RiverBasinWorld/Rebuild/basin.md">재생성 방법</a></p>
+<div class="legend">
+<span style="--color:#28788a">수변</span>
+<span style="--color:#489d83">습지</span>
+<span style="--color:#97ca58">범람원</span>
+<span style="--color:#78ac46">초원</span>
+<span style="--color:#c9af5e">건조 초원</span>
+<span style="--color:#4c843c">숲 가장자리</span>
+<span style="--color:#245440">숲 내부</span>
+<span style="--color:#90876c">산악</span>
+<span style="--color:#dae5ea">고산</span>
+<span style="--color:#ecbc86">사막</span>
+<span style="--color:#cd7669">생활권</span>
+<span style="--color:#efd990">해안</span>
+<span style="--color:#aa80a8">유적</span>
+<span style="--color:#28405b">수면</span>
+<span style="--color:#48413b">보호 구역과 지형 구멍</span>
+</div>
+<div class="grid">
+<figure><h3>에코토프 분포</h3><a href="ecotope.png"><img loading="lazy" alt="에코토프 분포도" src="ecotope.png"></a></figure>
+<figure><h3>토양 수분 추정치</h3><a href="moisture.png"><img loading="lazy" alt="수분 분포도" src="moisture.png"></a></figure>
+</div>
+<p>남서부는 늪이 있던 호안입니다. 현재 수문과 초소가 있는 갈대물 늪은 북쪽 범람원에 자리합니다. <a href="../river-basin-swamp.md">늪 이전 기록</a></p>
+</section>
+<script>
+const shots=[
+["village","시작 마을 북서쪽",2158,1220,2.2,325,9],
+["plain","남쪽 평야",1915,775,1.4,23,9],
+["hills","서쪽 구릉지",869,1589,5,290,21],
+["river","본류 남안",1950,1612,4,36,15],
+["lake","동쪽 호숫가",2455,1004,6,97,15],
+["swamp","남서부 옛 늪지 호안",506,941,1.7,89,10],
+["flood","북부 범람원",2392,2834,3,60,10],
+["autumn","서부 가을 숲",1130,2330,2.2,185,9],
+["grove","거목 숲길 남쪽",1283,2108,2,14,7],
+["edge","서부 숲 동쪽 가장자리",1510,2235,3,279,12],
+["ridge","북서 산악 지대",1587,3120,3,10,18],
+["gorge","협곡 접근로",1840,1384,2,313,8],
+["snow","북부 설원",3280,3681,2.1,29,5],
+["desert","동부 모래분지",3690,1705,2,60,9],
+["coast","남부 해안",2820,225,5,174,16],
+["quarry","채석장 서쪽",3140,2155,19,46,27],
+["ruins","사암골 옛 취수장과 무너진 제방",3828,1150,5,160,8],
+["road","주요 도로변",2023,1234,1.25,130,8],
+["city","중앙 성채 외곽",2281,1782,7,72,9],
+["transition","동쪽 호수와 사막 경계",3418,1260,3,65,14],
+["delta","북부 갈대물 늪 조감",2030,2733,22,219,41],
+["east","동부 해안 절벽",4060,1760,3,85,12],
+["valley","중앙 계곡 풀밭",1862,2166,0.65,247,5],
+["seam","남쪽 타일 접합부",2044,660,3,54,19],
+["tps","시작 마을 · 실제 플레이"],
+["tps-plain","남쪽 평야 · 실제 플레이"]
+];
+const byId=id=>document.getElementById(id);
+let current=0;
+const buttons=shots.map(([id,label],i)=>{
+ const button=document.createElement('button');
+ button.innerHTML='<img loading="lazy" alt="" src="'+id+'-after.jpg"><span>'+label+'</span>';
+ button.onclick=()=>show(i);
+ byId('locations').append(button);
+ byId('list').add(new Option(label,i));
+ return button;
+});
+function show(i){
+ current=(i+shots.length)%shots.length;
+ const [id,label,x,z,h,yaw,pitch]=shots[current];
+ byId('name').textContent=label;
+ byId('index').textContent=String(current+1).padStart(2,'0')+' / '+shots.length;
+ byId('meta').textContent=id==='tps-plain'?'Unity Play · 같은 위치에서 식생 표시 끔 / 켬':id==='tps'?'Unity Play · 3인칭 플레이어 카메라':'X '+x+' · Z '+z+'　지면 위 '+h+' m　방위각 '+yaw+'° · 하향 '+pitch+'° · 화각 54°';
+ byId('list').value=current;
+ byId('status').textContent='';
+ for(const key of ['before','after']){
+   const img=byId(key);
+   img.onerror=()=>byId('status').textContent='비교 사진이 준비되지 않았습니다.';
+   img.src=id+'-'+key+'.jpg';
+   byId(key==='before'?'originalA':'originalB').href=img.src;
+ }
+ buttons.forEach((button,n)=>button.setAttribute('aria-current',n===current));
+ const b=buttons[current],panel=byId('locations');
+ if(b.offsetTop-panel.offsetTop<panel.scrollTop||b.offsetTop-panel.offsetTop+b.offsetHeight>panel.scrollTop+panel.clientHeight)
+  panel.scrollTop=b.offsetTop-panel.offsetTop-panel.clientHeight/2;
+ history.replaceState(null,'','#'+id);
+}
+byId('list').onchange=e=>show(Number(e.target.value));
+byId('prev').onclick=()=>show(current-1);
+byId('next').onclick=()=>show(current+1);
+byId('split').oninput=e=>{
+ const v=Number(e.target.value);
+ byId('compare').style.setProperty('--split',v+'%');
+ byId('left').hidden=v<17;
+ byId('right').hidden=v>83;
+};
+const first=location.hash.slice(1);
+show(Math.max(0,shots.findIndex(s=>s[0]===first)));
+if(first==='maps') byId('maps').scrollIntoView();
+</script>
+</html>

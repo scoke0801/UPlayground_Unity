@@ -1,0 +1,144 @@
+// Unity MCP execute_code. 씬 변경 없이 수면 높이와 보호 영역을 남서쪽부터 1m 간격으로 기록한다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬 필요");
+const int n=4096;
+var water=new float[n*n];
+for(int i=0;i<water.Length;i++) water[i]=-9999;
+var protect=new byte[n*n];
+var roots=scene.GetRootGameObjects();
+var scripts=roots.SelectMany(r=>r.GetComponentsInChildren<MonoBehaviour>(true)).Where(b=>b).ToArray();
+var surfaces=new HashSet<MeshFilter>();
+int npc=0,spawn=0,encounter=0,roads=0;
+// 수면과 도로는 월드 좌표 삼각형을 투영한다. 경사진 물은 무게중심 좌표로 높이를 복원한다.
+Action<MeshFilter,Mesh,bool> raster=(filter,mesh,wet)=>{
+    var verts=mesh.vertices;
+    var matrix=filter.transform.localToWorldMatrix;
+    for(int i=0;i<verts.Length;i++) verts[i]=matrix.MultiplyPoint3x4(verts[i]);
+    var indices=mesh.triangles;
+    for(int i=0;i<indices.Length;i+=3){
+        var a=verts[indices[i]];var b=verts[indices[i+1]];var c=verts[indices[i+2]];
+        var ab=b-a;var ac=c-a;
+        float det=ab.x*ac.z-ab.z*ac.x;
+        if(Math.Abs(det)<.000001f)continue;
+        int x0=Math.Max(0,(int)Math.Min(a.x,Math.Min(b.x,c.x)));
+        int z0=Math.Max(0,(int)Math.Min(a.z,Math.Min(b.z,c.z)));
+        int x1=Math.Min(n-1,(int)Math.Max(a.x,Math.Max(b.x,c.x)));
+        int z1=Math.Min(n-1,(int)Math.Max(a.z,Math.Max(b.z,c.z)));
+        for(int z=z0;z<=z1;z++)for(int x=x0;x<=x1;x++){
+            float dx=x+.5f-a.x,dz=z+.5f-a.z;
+            float u=(dx*ac.z-dz*ac.x)/det,v=(dz*ab.x-dx*ab.z)/det;
+            if(u<-.00001f || v<-.00001f || u+v>1.00001f)continue;
+            int k=z*n+x;
+            if(wet)water[k]=Math.Max(water[k],a.y+u*ab.y+v*ac.y);
+            else protect[k]=1;
+        }
+    }
+};
+Action<Vector3,Vector3,float> segment=(a,b,r)=>{
+    float dx=b.x-a.x,dz=b.z-a.z,sq=Math.Max(.0001f,dx*dx+dz*dz);
+    int x0=Math.Max(0,(int)(Math.Min(a.x,b.x)-r)),x1=Math.Min(n-1,(int)(Math.Max(a.x,b.x)+r));
+    int z0=Math.Max(0,(int)(Math.Min(a.z,b.z)-r)),z1=Math.Min(n-1,(int)(Math.Max(a.z,b.z)+r));
+    for(int z=z0;z<=z1;z++)for(int x=x0;x<=x1;x++){
+        float px=x+.5f-a.x,pz=z+.5f-a.z,t=Mathf.Clamp01((px*dx+pz*dz)/sq);
+        px-=dx*t;pz-=dz*t;
+        if(px*px+pz*pz<=r*r)protect[z*n+x]=1;
+    }
+};
+Action<Bounds,float> box=(bounds,pad)=>{
+    int x0=Math.Max(0,(int)(bounds.min.x-pad)),x1=Math.Min(n-1,(int)(bounds.max.x+pad));
+    int z0=Math.Max(0,(int)(bounds.min.z-pad)),z1=Math.Min(n-1,(int)(bounds.max.z+pad));
+    for(int z=z0;z<=z1;z++)for(int x=x0;x<=x1;x++)protect[z*n+x]=1;
+};
+foreach(var script in scripts){
+    string type=script.GetType().Name;
+    var pos=script.transform.position;
+    if(type=="FootstepWaterSurface" || type=="UnderwaterRegion"){
+        var so=new SerializedObject(script);
+        var mf=so.FindProperty(type=="UnderwaterRegion"?"_visualOnlyMesh":"surfaceMesh").objectReferenceValue as MeshFilter;
+        if(!mf || !mf.sharedMesh)continue;
+        surfaces.Add(mf);
+        if(type=="FootstepWaterSurface"){
+            var query=so.FindProperty("queryMesh").objectReferenceValue as Mesh;
+            if(query && query!=mf.sharedMesh)raster(mf,query,true);
+        }
+    }else if(type=="NpcRoutine"){
+        var steps=new SerializedObject(script).FindProperty("_steps");
+        var path=new List<Vector3>();
+        for(int i=0;i<steps.arraySize;i++){
+            var step=steps.GetArrayElementAtIndex(i);
+            var points=step.FindPropertyRelative("waypoints");
+            for(int j=0;j<points.arraySize;j++){
+                var point=points.GetArrayElementAtIndex(j).objectReferenceValue as Transform;
+                if(point)path.Add(point.position);
+            }
+            var dest=step.FindPropertyRelative("point").objectReferenceValue as Component;
+            if(dest)path.Add(dest.transform.position);
+        }
+        for(int i=0;i<path.Count;i++)segment(path[i],path[(i+1)%path.Count],1.65f);
+        npc++;
+    }else if(type=="RuntimePlacementLoader"){
+        var data=new SerializedObject(script).FindProperty("_placementData").objectReferenceValue;
+        if(!data)continue;
+        var records=new SerializedObject(data).FindProperty("_records");
+        bool boss=script.name.Contains("Boss") || data.name.Contains("Boss");
+        for(int i=0;i<records.arraySize;i++){
+            var p=records.GetArrayElementAtIndex(i).FindPropertyRelative("position").vector3Value;
+            segment(p,p,boss?22:4);spawn++;
+        }
+    }else if(type=="DungeonBossEncounter"){
+        var arena=new SerializedObject(script).FindProperty("_arena").objectReferenceValue as Collider;
+        if(arena && arena.enabled && arena.gameObject.activeInHierarchy)box(arena.bounds,2);
+        else segment(pos,pos,16);
+        encounter++;
+    }else if(type.Contains("Interactable") || type.Contains("Puzzle") || type.Contains("Marker") ||
+             type.Contains("ArrivalPoint") || type.Contains("NpcWorkPoint") || type.Contains("TriggerVolume") ||
+             type.Contains("GatheringActor") || type.Contains("DropItemActor") || type.Contains("PortalActor"))
+        segment(pos,pos,type.Contains("Puzzle")?7:2.5f);
+}
+foreach(var mf in surfaces)raster(mf,mf.sharedMesh,true);
+var infrastructure=new System.Text.RegularExpressions.Regex("Road|Trail|Path|Bridge|Stair|Dock|Plaza|Street|Pavement|Cave|Pier|Farm|Floor|House|Building|길|노견|계단|진입|도로|선착장|다리|교량|부두|마당|동굴|갱구|광장|포장|농경|텃밭|경작|건물|입구|노면|접근로|전망|유적|폐허",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+var plants=new System.Text.RegularExpressions.Regex("Tree|Grass|Bush|Leaf|Fern|Palm|Branch|수목|나무|갈대|수관|관목|침엽|활엽|단풍",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+foreach(var root in roots){
+    foreach(var r in root.GetComponentsInChildren<MeshRenderer>()){
+        if(!r.enabled)continue;
+        var mf=r.GetComponent<MeshFilter>();
+        if(!mf || !mf.sharedMesh || surfaces.Contains(mf))continue;
+        var b=r.bounds;
+        string label=r.name+" "+mf.sharedMesh.name;
+        if(infrastructure.IsMatch(label)){
+            if(Math.Max(b.size.x,b.size.z)>24)raster(mf,mf.sharedMesh,false);
+            else box(b,1);
+            roads++;
+        }else if(!plants.IsMatch(label) && Math.Max(b.size.x,b.size.z)<38)box(b,.55f);
+    }
+    foreach(var c in root.GetComponentsInChildren<Collider>()){
+        if(!c.enabled || c is TerrainCollider || c.isTrigger || surfaces.Contains(c.GetComponent<MeshFilter>()))continue;
+        var b=c.bounds;
+        if(Math.Max(b.size.x,b.size.z)<45 && !plants.IsMatch(c.name))box(b,.65f);
+    }
+}
+// 노견을 포함해 통행 폭을 보호한다. 구간을 잇는 지점은 기존 지도 저작 자료를 따른다.
+foreach(string file in new[]{"offroute-blockout-4km.csv","exploration-map-trails.csv"}){
+    var inv=System.Globalization.CultureInfo.InvariantCulture;
+    var prev=Vector3.zero;string id="";
+    foreach(var row in System.IO.File.ReadAllLines("Tools/RiverBasinWorld/Rebuild/"+file).Skip(1)){
+        if(string.IsNullOrWhiteSpace(row))continue;
+        var fields=row.Split(',');
+        var point=new Vector3(float.Parse(fields[fields.Length-2],inv),0,float.Parse(fields[fields.Length-1],inv));
+        if(id==fields[0])segment(prev,point,fields.Length==4?float.Parse(fields[1],inv)*.5f+1.25f:2.5f);
+        prev=point;id=fields[0];
+    }
+}
+int wetCells=0,protectedCells=0;
+for(int i=0;i<water.Length;i++){
+    if(water[i]>-9999)wetCells++;
+    if(protect[i]!=0)protectedCells++;
+}
+if(surfaces.Count==0 || wetCells==0 || roads==0 || npc==0 || spawn==0)throw new Exception("수면·도로·일과·배치 누락");
+System.IO.Directory.CreateDirectory("output/basin");
+var bytes=new byte[water.Length*4];
+System.Buffer.BlockCopy(water,0,bytes,0,bytes.Length);
+System.IO.File.WriteAllBytes("output/basin/water.bin",bytes);
+System.IO.File.WriteAllBytes("output/basin/protect.bin",protect);
+return "수면 "+surfaces.Count+"개 "+wetCells+"칸, 보호 "+protectedCells+"칸, 기반시설 "+roads+"개, 일과 "+npc+"개, 스폰 "+spawn+"개, 전투 "+encounter+"개";

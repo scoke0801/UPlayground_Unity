@@ -1,0 +1,128 @@
+// Unity MCP execute_code. 초원·숲·북부 범람원 최초 적용용. 저장 전 원본 구성을 검사한다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("저장된 편집 씬 필요");
+var tiles=scene.GetRootGameObjects().SelectMany(a=>a.GetComponentsInChildren<Terrain>()).ToArray();
+
+var ids=new[]{"f81f8b42d43c6e1499e16a04f5d0f443","13e22653f5d49f344a8e80115b13cd32","cddaa2e96ac45814882e0609302c61e5"};
+var targets=ids.Select(id=>tiles.Single(t=>AssetDatabase.GetAssetPath(t.terrainData)==AssetDatabase.GUIDToAssetPath(id))).ToArray();
+var data=targets.Select(t=>t.terrainData).ToArray();
+if(data.Any(d=>EditorUtility.IsDirty(d))||!data.Select(d=>d.detailPrototypes.Length).SequenceEqual(new[]{5,13,0})||
+   !data.Select(d=>d.detailResolution).SequenceEqual(new[]{512,1024,0}))throw new Exception("원본 식생 구성 확인 필요");
+var meadow=data[0].detailPrototypes;
+var forest=data[1].detailPrototypes;
+var ponds=new[]{new[]{2174f,2884,58.33f,33,13,-8,5.9f},new[]{2236f,2942,57.27f,37,15,77,3.1f},
+ new[]{2322f,2754,88.36f,36,17,5,2f},new[]{2416f,2849,97.38f,28,13,20,4.7f},new[]{2516f,2964,97.79f,30,13,58,1.7f}};
+Func<float,float,float,float> fade=(a,b,x)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,x));
+if(data[2].treeInstanceCount!=0)throw new Exception("수목 보존 확인 필요");
+var report=new List<string>();
+Undo.IncrementCurrentGroup();
+int group=Undo.GetCurrentGroup();
+try{
+Undo.RegisterCompleteObjectUndo(data,"에코토프별 풀 군락");
+for(int region=0;region<3;region++){
+    var d=data[region];
+    var pos=targets[region].GetPosition();
+    if(region==0)d.detailPrototypes=meadow.Concat(new[]{forest[6],forest[3]}).ToArray();
+    if(region==2){
+        d.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
+        d.SetDetailResolution(512,16);
+        d.detailPrototypes=new[]{forest[4],forest[5],forest[3],forest[7],meadow[1]};
+    }
+    int n=d.detailResolution;
+    var layers=d.detailPrototypes.Select((v,i)=>d.GetDetailLayer(0,0,n,n,i)).ToArray();
+    var trees=new float[n,n];
+    if(region==1){
+        // 수목 중심에서 멀어질수록 그늘의 기여도를 낮춘다.
+        foreach(var tree in d.treeInstances){
+            int cx=(int)(tree.position.x*n),cz=(int)(tree.position.z*n);
+            int r=Mathf.Clamp(Mathf.RoundToInt(12*tree.widthScale),5,22);
+            for(int j=Math.Max(0,cz-r);j<=Math.Min(n-1,cz+r);j++)
+            for(int i=Math.Max(0,cx-r);i<=Math.Min(n-1,cx+r);i++)
+                trees[j,i]+=Mathf.Max(0,1f-((i-cx)*(i-cx)+(j-cz)*(j-cz))/(float)(r*r));
+        }
+    }
+    var rng=new System.Random(6149+region);
+    int changed=0;
+    for(int j=0;j<n;j++)for(int i=0;i<n;i++){
+        float u=(i+.5f)/n,v=(j+.5f)/n,x=pos.x+u*d.size.x,z=pos.z+v*d.size.z;
+        float edge=1,water=0;
+        if(region==2){
+            // 기존 범람원 못의 회전, 장단축과 물가 굴곡을 동일하게 평가한다.
+            edge=0;
+            foreach(var p in ponds){
+                float dx=x-p[0],dz=z-p[1];
+                if(Mathf.Abs(dx)>86||Mathf.Abs(dz)>86)continue;
+                float b=p[5]*Mathf.Deg2Rad;
+                float l=(dx*Mathf.Cos(b)+dz*Mathf.Sin(b))/p[3],k=(-dx*Mathf.Sin(b)+dz*Mathf.Cos(b))/p[4];
+                float a=Mathf.Atan2(k,l);
+                float radius=Mathf.Sqrt(l*l+k*k)/(1+.16f*Mathf.Sin(3*a+p[6])+.09f*Mathf.Sin(5*a-p[6])+.07f*Mathf.Cos(2*a+p[6]));
+                if(radius<1){edge=0;break;}
+                float w=1-fade(1.25f,1.78f,radius);
+                if(w>edge){edge=w;water=p[2];}
+            }
+            edge*=fade(0,9,Mathf.Min(i,n-1-i,j,n-1-j));
+        }else{
+            if(region==0 && layers[0][j,i]+layers[1][j,i]+layers[4][j,i]==0)continue;
+            if(region==1 && layers[0][j,i]+layers[1][j,i]+layers[2][j,i]+layers[4][j,i]+layers[5][j,i]+layers[11][j,i]==0)continue;
+            edge=region==0?fade(0,14,Mathf.Min(x-2048,2350-x,z-1038,1490-z)):
+                fade(0,28,Mathf.Min(x-1024,1450-x,z-2048,2560-z));
+        }
+        if(edge<=0||rng.NextDouble()>edge)continue;
+        float h=d.GetInterpolatedHeight(u,v)+pos.y,slope=d.GetSteepness(u,v);
+        float noise=Mathf.PerlinNoise(x*.071f,z*.071f)*.7f+Mathf.PerlinNoise(x*.24f,z*.24f)*.3f;
+        float patch=fade(.32f,.67f,noise);
+        if(region==2){
+            float dh=h-water;
+            if(dh<.13f||dh>4||slope>28||rng.NextDouble()>fade(4,1,dh)*(.48f+.52f*patch))continue;
+            float wet=fade(2,.25f,dh);
+            layers[wet>.55f?1:4][j,i]=1+(int)(patch*3);
+            if(patch>.22f)layers[0][j,i]=1+(int)(wet*patch*3);
+            if(wet>.35f&&patch>.48f)layers[2][j,i]=1+(int)(2*patch);
+            if(wet>.55f&&patch>.73f&&rng.NextDouble()<.24)layers[3][j,i]=1;
+        }else{
+            // 8m 간격의 국소 지형 높이 차로 골과 마루를 구분한다.
+            float o=8/d.size.x;
+            float basin=(d.GetInterpolatedHeight(u-o,v)+d.GetInterpolatedHeight(u+o,v)+
+                d.GetInterpolatedHeight(u,v-o)+d.GetInterpolatedHeight(u,v+o))*.25f+pos.y-h;
+            float moisture=fade(-.55f,.55f,basin)+.35f*(patch-.5f)-.4f*fade(10,32,slope);
+            if(region==0){
+                if(moisture<.28f&&patch>.35f)layers[5][j,i]=1;
+                else if(moisture>.55f&&patch>.55f)layers[6][j,i]=1;
+                else if(patch>.38f)layers[4][j,i]=Math.Min(16,layers[4][j,i]+1);
+                else continue;
+            }else{
+                if(rng.NextDouble()>.55f)continue;
+                int dest=trees[j,i]>.52f?5:moisture<.22f?6:moisture>.65f?4:11;
+                int src=layers[0][j,i]>0?0:layers[1][j,i]>0?1:layers[2][j,i]>0?2:11;
+                if(src==dest||layers[src][j,i]==0||layers[dest][j,i]>=16)continue;
+                layers[src][j,i]--;layers[dest][j,i]++;
+            }
+        }
+        changed++;
+    }
+    // 초원에서는 숲의 긴 풀이 짙은 띠로 이어지지 않도록 높이와 밀도을 줄인다.
+    if(region==0){
+        var prototypes=d.detailPrototypes;
+        prototypes[6].minHeight=.26f;
+        prototypes[6].maxHeight=.42f;
+        prototypes[6].minWidth*=.8f;
+        prototypes[6].maxWidth*=.8f;
+        d.detailPrototypes=prototypes;
+        var spacing=new System.Random(572);
+        for(int row=0;row<n;row++)for(int col=0;col<n;col++)
+            if(layers[6][row,col]>0&&spacing.NextDouble()>.47)layers[6][row,col]=0;
+    }
+    if(changed==0)throw new Exception("변경 구역 없음");
+    for(int l=0;l<layers.Length;l++)d.SetDetailLayer(0,0,l,layers[l]);
+    targets[region].Flush();
+    report.Add(d.name+" "+changed+"칸 "+string.Join(",",layers.Select(m=>m.Cast<int>().Sum().ToString()).ToArray()));
+    EditorUtility.SetDirty(d);
+}
+foreach(var d in data)AssetDatabase.SaveAssetIfDirty(d);
+Undo.CollapseUndoOperations(group);
+return string.Join("\n",report.ToArray());
+}catch{
+    Undo.RevertAllDownToGroup(group);
+    foreach(var d in data)AssetDatabase.SaveAssetIfDirty(d);
+    throw;
+}

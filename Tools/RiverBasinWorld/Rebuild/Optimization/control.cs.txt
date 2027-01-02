@@ -1,0 +1,68 @@
+// 시작 마을의 식생 표시 비용만 보기 위한 대조군이다. 주 측정과 별개로 실행한다.
+if(!Application.isPlaying||Terrain.activeTerrains.Length!=64)throw new Exception("격리 유역 Play 확인");
+var dir="docs/work-status/river-basin-ecotope-optimization/";
+var sites=new[]{"village"};
+var points=new Dictionary<string,Vector2>{
+ {"village",new Vector2(2317.4f,958.8233f)},{"plain",new Vector2(1915,775)},{"valley",new Vector2(1862,2166)},
+ {"river",new Vector2(1950,1612)},{"delta",new Vector2(2030,2733)},{"edge",new Vector2(1510,2235)},{"road",new Vector2(2023,1234)}
+};
+var tiles=Terrain.activeTerrains.OrderBy(t=>t.transform.position.z*10+t.transform.position.x).ToArray();
+var nearTiles=tiles.Where(t=>{var o=t.GetPosition();return Math.Abs(o.x+256-2317.4)<360&&Math.Abs(o.z+256-958.8233)<360;}).ToArray();
+var distances=nearTiles.Select(t=>t.detailObjectDistance).ToArray();
+var rig=UPlayGround.Manager.CameraManager.Instance;
+var cam=Camera.main;var actor=UPlayGround.Manager.PartyManager.Instance.ActiveCharacter;
+var lease=rig.AcquireInputLock();
+var order=new[]{0,1,1,0,0,1};
+var lines=new List<string>{"site,run,version,frame,ms,cpu,gpu,triangles,batches,draws,gcBytes,cx,cy,cz,pitch,yaw,fov"};
+int site=0,step=0,k=-55,last=Time.frameCount;
+var timings=new FrameTiming[1];
+var gc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
+var values=new double[300,14];
+EditorApplication.CallbackFunction sample=null;
+Action finish=()=>{
+ EditorApplication.update-=sample;lease.Dispose();gc.Dispose();
+ for(int i=0;i<nearTiles.Length;i++)if(nearTiles[i])nearTiles[i].detailObjectDistance=distances[i];
+};
+sample=()=>{
+ try{
+  if(!Application.isPlaying||!cam){finish();return;}
+  if(Time.frameCount==last)return;
+  last=Time.frameCount;FrameTimingManager.CaptureFrameTimings();
+  var key=sites[site];
+  if(k==-55){
+   if(step==0){
+    var dest=points[key];
+    var t=tiles[(int)dest.x/512+8*((int)dest.y/512)];
+    var pos=new Vector3(dest.x,0,dest.y);
+    pos.y=t.SampleHeight(pos)+t.GetPosition().y+.15f;
+    actor.ActorController.Motor.SetPosition(pos);
+    bool near=key!="village"&&key!="plain"&&key!="valley";
+    rig.SetRotation(near?-187.6f:5.2f,near?1.2f:18.6f);
+    rig.SetDistance(near?1.35f:(key=="valley"?5:5.05f));
+   }
+   for(int i=0;i<nearTiles.Length;i++)nearTiles[i].detailObjectDistance=order[step]==0?distances[i]:0;
+  }
+  if(k>=0){
+   var ok=FrameTimingManager.GetLatestTimings(1,timings)>0;
+   values[k,0]=last;values[k,1]=Time.unscaledDeltaTime*1000;values[k,2]=ok?timings[0].cpuFrameTime:0;values[k,3]=ok?timings[0].gpuFrameTime:0;
+   values[k,4]=UnityStats.triangles;values[k,5]=UnityStats.batches;values[k,6]=UnityStats.drawCalls;values[k,7]=gc.Valid?gc.LastValue:-1;
+   var pt=cam.transform.position;var rot=cam.transform.eulerAngles;
+   values[k,8]=pt.x;values[k,9]=pt.y;values[k,10]=pt.z;values[k,11]=rot.x;values[k,12]=rot.y;values[k,13]=cam.fieldOfView;
+  }
+  if(++k<300)return;
+  for(int i=0;i<300;i++){
+   var line=key+","+(1+step/2)+","+(order[step]==0?"on":"off");
+   for(int j=0;j<14;j++)line+=","+values[i,j].ToString(System.Globalization.CultureInfo.InvariantCulture);
+   lines.Add(line);
+  }
+  k=-55;
+  if(++step==6){
+   System.IO.File.WriteAllLines(dir+"control-"+key+".csv",lines.ToArray());
+   lines.RemoveRange(1,lines.Count-1);
+   step=0;
+   if(++site==sites.Length)finish();
+  }
+ }catch(Exception ex){finish();Debug.LogException(ex);}
+};
+EditorApplication.update+=sample;
+return "마을 표시 대조 "+nearTiles.Length;

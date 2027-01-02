@@ -1,0 +1,47 @@
+// 렌더러 제출 전의 거리·시야 후보를 Unity 배치 결과로 센다.
+const string stage="before";
+var dir="docs/work-status/river-basin-ecotope-optimization/";
+var conditions=System.IO.File.ReadAllLines(dir+stage+"-conditions.csv").Skip(1).ToList();
+if(stage=="before"){
+ conditions.RemoveAll(s=>s.StartsWith("valley,"));
+ conditions.AddRange(System.IO.File.ReadAllLines(dir+stage+"-valley-conditions.csv").Skip(1));
+}
+var rows=new List<string>{"site,seed,rootsInFrustum,withinFadeEnd,trianglesPerInstance,estimatedTriangles"};
+var tiles=Terrain.activeTerrains;
+foreach(var line in conditions){
+ var f=line.Split(',');if(f[1]!="-20"||f[0]=="off")continue;
+ var eye=new Vector3(float.Parse(f[5]),float.Parse(f[6]),float.Parse(f[7]));
+ var inv=Quaternion.Inverse(Quaternion.Euler(float.Parse(f[8]),float.Parse(f[9]),0));
+ var tangent=Mathf.Tan(float.Parse(f[10])*Mathf.Deg2Rad*.5f);
+ var sums=new Dictionary<string,int[]>();
+ foreach(var t in tiles){
+  var d=t.terrainData;var pos=t.GetPosition();var local=eye-pos;
+  float limit=t.detailObjectDistance;
+  if(local.x< -limit||local.z< -limit||local.x>512+limit||local.z>512+limit)continue;
+  var ps=d.detailPrototypes;int patches=d.detailResolution/d.detailResolutionPerPatch;
+  int span=512/patches;
+  for(int l=0;l<ps.Length;l++){
+   var proto=ps[l];var mesh=proto.prototype.GetComponentInChildren<MeshFilter>().sharedMesh;
+   var mat=proto.prototype.GetComponentInChildren<Renderer>().sharedMaterial;
+   string key=proto.noiseSeed==0?proto.prototype.name:proto.noiseSeed.ToString();
+   if(sums.ContainsKey(key)&&sums[key][2]!=(int)mesh.GetIndexCount(0)/3)key+="_"+mesh.name;
+   if(!sums.ContainsKey(key))sums[key]=new[]{0,0,(int)mesh.GetIndexCount(0)/3};
+   float end=mat.HasProperty("_DetailDistanceFade")?mat.GetVector("_DetailDistanceFade").y:limit;
+   if(end<=0)end=limit;
+   for(int z=0;z<patches;z++)for(int x=0;x<patches;x++){
+    if(Math.Abs(x*span+span*.5f-local.x)>limit+span||Math.Abs(z*span+span*.5f-local.z)>limit+span)continue;
+    Bounds bounds;
+    var instances=d.ComputeDetailInstanceTransforms(x,z,l,t.detailObjectDensity,out bounds);
+    foreach(var a in instances){
+     var offset=new Vector3(a.posX,a.posY,a.posZ)-local;
+     var b=inv*offset;
+     if(offset.sqrMagnitude>limit*limit||b.z<=0||Math.Abs(b.y)>b.z*tangent||Math.Abs(b.x)>b.z*tangent*16/9)continue;
+     sums[key][0]++;if(offset.sqrMagnitude<end*end)sums[key][1]++;
+    }
+   }
+  }
+ }
+ foreach(var pair in sums){var v=pair.Value;rows.Add(f[0]+","+pair.Key+","+v[0]+","+v[1]+","+v[2]+","+v[0]*v[2]);}
+}
+System.IO.File.WriteAllLines(dir+stage+"-frustum.csv",rows.ToArray());
+return string.Join("\n",rows.Where(a=>a.StartsWith("plain,")).ToArray());

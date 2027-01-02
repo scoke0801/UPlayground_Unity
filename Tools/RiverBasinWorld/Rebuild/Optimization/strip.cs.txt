@@ -1,0 +1,82 @@
+// edge-trial.cs.txt에서 복제본을 만든 뒤 시간 측정 대신 실제 지면을 촬영한다.
+if(!Application.isPlaying||Terrain.activeTerrains.Length!=64)throw new Exception("격리 유역 Play 확인");
+var dir="docs/work-status/river-basin-ecotope-optimization/";
+var clock=UPlayGround.Manager.GameTimeManager.Instance;
+clock.SetTotalGameMinutes(720);clock.WorldClockMultiplier=0;
+var tiles=Terrain.activeTerrains.OrderBy(t=>t.transform.position.z*10+t.transform.position.x).ToArray();
+var terrain=tiles[35];var active=terrain.terrainData;
+var original=tiles[20].terrainData.detailPrototypes.Where(q=>q.noiseSeed>=810100&&q.noiseSeed<=810109).OrderBy(q=>q.noiseSeed).ToArray();
+if(original.Length!=10||active.detailResolution!=512||active.detailPrototypes.Length!=10||!active.detailPrototypes.Select(p=>p.noiseSeed).SequenceEqual(Enumerable.Range(810100,10)))throw new Exception("35번 구성");
+var raw=System.IO.File.ReadAllBytes("output/basin-opt/original/35new");
+if(raw.Length!=10*512*512)throw new Exception("기준 분포");
+var variants=new[]{UnityEngine.Object.Instantiate(active),UnityEngine.Object.Instantiate(active),UnityEngine.Object.Instantiate(active)};
+var labels=new[]{"before","after","thin"};
+variants[0].detailPrototypes=original;
+int removed=0;
+for(int l=0;l<10;l++){
+ var cells=new int[512,512];
+ for(int z=0;z<512;z++)for(int x=0;x<512;x++)cells[z,x]=raw[l*262144+z*512+x];
+ variants[0].SetDetailLayer(0,0,l,cells);
+ if(l>=3)continue;
+ // 승인 타일과 맞닿은 첫 4m는 유지하고, 서쪽의 세 주력종을 12~55m 사이에서 반으로 줄인다.
+ var random=new System.Random(6149+l);
+ var band=active.GetDetailLayer(0,0,512,512,l);
+ for(int z=0;z<512;z++)for(int x=4;x<80;x++){
+  var gain=.5f*Mathf.Min(Mathf.Clamp01((x-4)/8f),Mathf.Clamp01((80-x)/25f));
+  var n=band[z,x];
+  for(int b=0;b<n;b++)if(random.NextDouble()<gain){band[z,x]--;removed++;}
+ }
+ variants[2].SetDetailLayer(0,0,l,band);
+}
+var go=new GameObject("35번 서쪽 식생 비교 카메라");
+var cam=go.AddComponent<Camera>();cam.enabled=false;
+cam.CopyFrom(Camera.main);cam.enabled=false;
+cam.fieldOfView=54;cam.nearClipPlane=.1f;
+go.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderPostProcessing=true;
+var rt=RenderTexture.GetTemporary(1440,810,24);
+var tex=new Texture2D(1440,810,TextureFormat.RGB24,false);
+var target=RenderTexture.active;var dist=terrain.detailObjectDistance;
+var lines=new List<string>{"x,z,version,ground"};
+Func<Color32[]> sample=()=>{
+ cam.Render();RenderTexture.active=rt;
+ tex.ReadPixels(new Rect(0,0,1440,810),0,0);tex.Apply();
+ return tex.GetPixels32();
+};
+try{
+ cam.targetTexture=rt;
+ foreach(int z in new[]{2171,2235,2299}){
+  var pos=new Vector3(1568,0,z);
+  pos.y=terrain.SampleHeight(pos)+terrain.GetPosition().y;
+  cam.transform.SetPositionAndRotation(pos+Vector3.up*25,Quaternion.Euler(90,0,0));
+  cam.orthographic=true;cam.orthographicSize=6;
+  terrain.detailObjectDistance=0;
+  sample();var bare=sample();
+  terrain.detailObjectDistance=dist;
+  for(int j=0;j<3;j++){
+   terrain.terrainData=variants[j];terrain.Flush();
+   sample();var view=sample();
+   int hits=0;
+   for(int k=0;k<view.Length;k+=4){
+    var a=view[k];var b=bare[k];
+    if(Math.Abs(a.r-b.r)+Math.Abs(a.g-b.g)+Math.Abs(a.b-b.b)>24)hits++;
+   }
+   lines.Add("1568,"+z+","+labels[j]+","+(hits*400f/view.Length).ToString(System.Globalization.CultureInfo.InvariantCulture));
+   if(z==2235)System.IO.File.WriteAllBytes(dir+"strip-top-"+labels[j]+".jpg",tex.EncodeToJPG(92));
+  }
+  if(z==2235){
+   cam.orthographic=false;
+   cam.transform.SetPositionAndRotation(pos+Vector3.up*1.6f,Quaternion.Euler(14,5.2f,0));
+   for(int j=0;j<3;j++){
+    terrain.terrainData=variants[j];terrain.Flush();sample();sample();
+    System.IO.File.WriteAllBytes(dir+"strip-"+labels[j]+".jpg",tex.EncodeToJPG(92));
+   }
+  }
+ }
+ System.IO.File.WriteAllLines(dir+"strip.csv",lines.ToArray());
+ return string.Join("\n",lines.ToArray());
+}finally{
+ terrain.detailObjectDistance=dist;terrain.terrainData=active;terrain.Flush();
+ foreach(var v in variants)UnityEngine.Object.Destroy(v);
+ cam.targetTexture=null;RenderTexture.active=target;RenderTexture.ReleaseTemporary(rt);
+ UnityEngine.Object.Destroy(go);UnityEngine.Object.Destroy(tex);
+}

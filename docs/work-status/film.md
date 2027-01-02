@@ -4,7 +4,14 @@
 
 ## 현재 상태
 
-**2026-12-31 Revision4 작업 중단 및 인계**
+**2027-01-01 개발 빌드 촬영 경로 변경**
+
+- 기존 Build Manager Player에서 마을부터 흑기사전까지 41장면을 새로 촬영했다. 첫 편집본은 보충 촬영 전 시험본이다. 청운 점프 공격과 단홍 창 기본 공격은 보충 촬영에서 적중을 확인했다. 첫 흑기사전은 처치했으나 오의 발동 기록이 없다. 기존 Editor 영상은 섞지 않는다.
+- 외부 편집용 파일은 로컬 `Builds/Film/Scenarios/Camera.json`과 `Devlog.json`이다. 개발 일지에는 보충 촬영 두 장면의 입력과 대형을 반영했다. 실행할 때 `Tools/Film/Record.ps1 -Scenario`로 지정한다. 전체 개발 일지는 `-TimeoutSeconds 7200`을 사용한다. 새 빌드 후에는 JSON만 바꾸면 된다.
+- GPU 비동기 읽기와 별도 전송 스레드, NVENC 시험 및 CPU 대체 경로를 추가했다. 기본 FFmpeg 9.0.2가 요구하는 NVENC API 13.1을 이 PC의 드라이버에서 지원하지 않아 촬영에만 로컬 `Builds/Film/Encoder/ffmpeg.exe` 7.1을 쓴다. 후처리는 기존 FFmpeg와 ffprobe를 쓴다.
+- 개발 Player와 Editor 조건으로 C# 컴파일, QHD NVENC 90프레임, 완료 순서를 바꾼 모의 입력 59프레임의 GPU·CPU 인코딩, 두 JSON 사전 검사와 Test-Film.ps1을 통과했다. Player 재빌드와 새 코드의 실제 게임 촬영은 미수행이다. 새 개발 빌드에서 Camera.json으로 방향, 색, 속도, 소리 동기와 독점 모드를 확인한다. 화면·청취 품질은 사용자 테스트 대기다.
+
+### 2026-12-31 Revision4 작업 중단 및 인계
 
 - 사용자 요청으로 흑기사전 U 촬영 중 중단했다. 격리 Play 종료, Game View QHD와 Editor 음소거 복원, Unity 사용권 반환을 확인했다. 추가 작업은 재개 요청이 있을 때 진행한다. Revision3와 기존 촬영 원본은 보존했다. Revision4 최종 납품본은 아직 없다.
 - 새 작업 폴더는 `output/DevlogR4/`다. 각 촬영의 `plan.json` 및 `parts/순번/` 아래 `video.mp4`, `mix.f32`, `combat.tsv`를 함께 보관한다. 새 장면은 1920×1080, 30fps다. 아래 식별자는 폴더와 순번이다. 앞선 A~G의 음소거 녹화분을 쓰지 않는다.

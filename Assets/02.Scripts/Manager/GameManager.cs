@@ -102,7 +102,11 @@ namespace UPlayGround.Manager
             int height = PlayerPrefs.GetInt("ResHeight", 1440);
             FullScreenMode mode = (FullScreenMode)PlayerPrefs.GetInt("FullscreenMode", (int)FullScreenMode.FullScreenWindow);
 
-            Screen.SetResolution(width, height, mode);
+#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            // 촬영 실행기의 독점 전체화면과 해상도를 저장된 창 설정으로 덮어쓰지 않는다.
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-filmPlan") < 0)
+#endif
+                Screen.SetResolution(width, height, mode);
             
             Debug.Log("[GameManager] 매니저 초기화 시작");
 

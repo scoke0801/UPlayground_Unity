@@ -4,6 +4,18 @@ $dir = Join-Path ([IO.Path]::GetTempPath()) ('UPG-Film-' + [guid]::NewGuid().ToS
 New-Item -ItemType Directory -Path $dir | Out-Null
 try {
     $plan = Join-Path $dir 'plan.json'
+    $external = Join-Path $dir 'camera plan.json'
+    $camera = Get-Content "$PSScriptRoot/Camera.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    $camera.shots[1].frames = 61
+    $camera | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $external -Encoding UTF8
+    $summary = & "$PSScriptRoot/Record.ps1" -Scenario $external -CheckOnly
+    if ($summary -ne '1 shots, 61 frames, 30 fps') { throw 'External camera plan was not used' }
+    $camera.shots[1].look = @(1,2)
+    $camera | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $external -Encoding UTF8
+    $rejected = $false
+    try { & "$PSScriptRoot/Record.ps1" -Scenario $external -CheckOnly }
+    catch { $rejected = $_.Exception.Message -like 'Expected XYZ*' }
+    if (!$rejected) { throw 'Invalid external camera path accepted' }
     $flight = & "$PSScriptRoot/CheckPlan.ps1" -Scenario "$PSScriptRoot/FreeCamera.json"
     foreach ($invalid in @(@{teleport=@(10,10,10)},@{inputs=@()},@{action='guild'},@{orbit=360})) {
         $sample = $flight | ConvertTo-Json -Depth 12 | ConvertFrom-Json

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UPlayground 에디터 화면 녹화"
+  short_description: "Unity Recorder로 격리 Play의 Game View를 MP4로 녹화하고 결과 확인"
+  default_prompt: "$uplayground-recorder로 요청한 플레이 장면을 Unity Recorder로 녹화하고 결과를 확인해줘."

@@ -22,7 +22,6 @@ using UPlayGround.Gameplay.World.LivingWorld;
 using UPlayGround.Manager;
 using UPlayGround.Manager.World;
 using UPlayGround.UI;
-using Process = System.Diagnostics.Process;
 
 namespace UPlayGround.Tool
 {
@@ -88,9 +87,9 @@ namespace UPlayGround.Tool
         private Gamepad _pad;
         private int _frame;
         private string _folder;
-        private Process _encoder;
-        private Texture2D _texture;
-        private byte[] _pixels, _audioBytes;
+        private string _codec;
+        private byte[][] _videoBuffers;
+        private byte[] _audioBytes;
         private FileStream _sound;
         private bool _recording;
         private int _channels;
@@ -136,7 +135,6 @@ namespace UPlayGround.Tool
                 PlayerActor.IsTrainingInvincible = invincible;
                 foreach (var pair in levels) if (pair.Key) pair.Key.SetFloat("BGMVolume", pair.Value);
                 if (_pad != null) InputSystem.RemoveDevice(_pad);
-                if (_texture) Destroy(_texture);
                 Destroy(gameObject);
             }
         }
@@ -226,7 +224,6 @@ namespace UPlayGround.Tool
                 SetFilmObserver(null);
                 if (_recording) AudioRenderer.Stop();
                 _sound?.Dispose();
-                _encoder?.Dispose();
                 Application.Quit(code);
             }
         }
@@ -257,8 +254,10 @@ namespace UPlayGround.Tool
 
         private async UniTask<bool> CaptureFilmSequence()
         {
-            _texture = new Texture2D(_plan.width, _plan.height, TextureFormat.RGB24, false);
-            _pixels = new byte[_plan.width * _plan.height * 3];
+            _filmEncoder ??= Environment.GetEnvironmentVariable("UPLAY_FILM_FFMPEG") ?? "ffmpeg.exe";
+            _codec = FilmVideoWriter.SelectCodec(_filmEncoder, _plan.width, _plan.height, _plan.fps);
+            _videoBuffers = FilmVideoWriter.AllocateBuffers(_plan.width, _plan.height);
+            Debug.Log($"[Film] 인코더={_codec} GPU 비동기 읽기={SystemInfo.supportsAsyncGPUReadback}");
             _placements = FindObjectsByType<RuntimePlacementLoader>(FindObjectsSortMode.None);
             _environments = FindObjectsByType<EnvironmentController>(FindObjectsSortMode.None);
             _channels = AudioSettings.speakerMode == AudioSpeakerMode.Mono ? 1 : 2;
@@ -348,7 +347,7 @@ namespace UPlayGround.Tool
             var actor = PartyManager.Instance.ActiveCharacter;
             var scene = new FilmQhdSequence(this, shot, actor);
             Canvas[] hidden = Array.Empty<Canvas>();
-            int w = _plan.width, h = _plan.height;
+            using var video = new FilmVideoWriter(_filmEncoder, _codec, work, _plan.width, _plan.height, _plan.fps, _videoBuffers);
             try
             {
                 _shot = shot;
@@ -362,13 +361,6 @@ namespace UPlayGround.Tool
                     hidden = Array.FindAll(FindObjectsByType<Canvas>(FindObjectsSortMode.None), c => c.enabled && c.isRootCanvas);
                     foreach (var canvas in hidden) canvas.enabled = false;
                 }
-                _encoder = Process.Start(new System.Diagnostics.ProcessStartInfo
-                {
-                    FileName = _filmEncoder ?? Environment.GetEnvironmentVariable("UPLAY_FILM_FFMPEG") ?? "ffmpeg.exe",
-                    WorkingDirectory = work, UseShellExecute = false, CreateNoWindow = true,
-                    RedirectStandardInput = true,
-                    Arguments = $"-nostdin -loglevel error -n -f rawvideo -pixel_format rgb24 -video_size {w}x{h} -framerate {_plan.fps} -i pipe:0 -vf vflip -c:v libx264 -preset veryfast -crf 15 -pix_fmt yuv420p video.mp4"
-                });
                 _sound = new FileStream(Path.Combine(work, "mix.f32"), FileMode.CreateNew, FileAccess.Write);
                 _recording = AudioRenderer.Start();
                 if (!_recording) throw new InvalidOperationException("오디오 녹음 시작 실패");
@@ -383,9 +375,7 @@ namespace UPlayGround.Tool
                     if (_frame < 0) continue;
                     if (!HasFilmDisplay() || !_camera)
                         throw new InvalidOperationException($"촬영 중 화면 변경 {shot.name} {_frame} {Screen.fullScreenMode} {Screen.width}x{Screen.height}");
-                    _texture.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);
-                    _texture.GetRawTextureData<byte>().CopyTo(_pixels);
-                    _encoder.StandardInput.BaseStream.Write(_pixels, 0, _pixels.Length);
+                    video.Capture();
                     if (scene.DuelEnded)
                     {
                         File.WriteAllText(Path.Combine(work, "frames.txt"), (_frame + 1).ToString());
@@ -420,18 +410,6 @@ namespace UPlayGround.Tool
                     _recording = false;
                     _sound?.Dispose();
                     _sound = null;
-                    using var encoder = _encoder;
-                    _encoder = null;
-                    if (encoder != null)
-                    {
-                        encoder.StandardInput.Close();
-                        if (!encoder.WaitForExit(60000))
-                        {
-                            encoder.Kill();
-                            throw new IOException("FFmpeg 응답 시간 초과");
-                        }
-                        if (encoder.ExitCode != 0) throw new IOException("FFmpeg 인코딩 실패");
-                    }
                 }
             }
             await UniTask.DelayFrame(2);

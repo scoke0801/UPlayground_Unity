@@ -36,7 +36,24 @@ if ($p.width%2 -or $p.height%2 -or !$p.shots -or $p.shots -isnot [array] -or
 $names = @{}
 foreach ($s in $p.shots) {
     if ($s.name -eq '_preroll' -and ($names.Count -gt 0 -or $p.shots.Count -lt 2)) { throw 'Invalid preroll' }
-    Assert-FilmFields $s @('name','frames','settle','hideUI','teleport','from','to','look','endLook','fov','inputs','action','subject','orbit','choice','prerequisite','startMinute','endMinute','freeCamera','manual','party','section','clearRadius','lead','skills','distance','flanks','flankSubjects','chain','companionSkills','useBaseLevel','requireSwap','arenaFlag','formation','partyLevel','showcase','patrolOnly','daylight')
+    Assert-FilmFields $s @('name','frames','settle','hideUI','teleport','from','to','look','endLook','fov','inputs','action','subject','orbit','choice','prerequisite','startMinute','endMinute','freeCamera','manual','party','section','clearRadius','lead','skills','distance','flanks','flankSubjects','chain','companionSkills','useBaseLevel','requireSwap','arenaFlag','formation','partyLevel','showcase','patrolOnly','daylight','audit','guardDemo','startHealth','targetHealth','tailFrames','approach')
+    foreach ($key in 'audit','guardDemo','hideUI') {
+        if ($null -ne $s.$key -and $s.$key -isnot [bool]) { throw "Invalid $key" }
+    }
+    if ($s.guardDemo -and ($s.action -ne 'demo' -or $s.patrolOnly)) { throw 'Invalid guard demo' }
+    foreach ($key in 'startHealth','targetHealth') {
+        $value = $s.$key
+        if ($null -eq $value) { continue }
+        if ($s.action -ne 'demo' -or $value -isnot [ValueType] -or $value -is [bool] -or
+            $value -le 0 -or ($key -eq 'startHealth' -and $value -gt 1)) { throw "Invalid $key" }
+    }
+    if ($null -ne $s.tailFrames) { Assert-FilmInteger $s.tailFrames 0 $s.frames 'tailFrames' }
+    if ($null -ne $s.approach) {
+        if (!$s.showcase -or $s.approach -isnot [array] -or $s.approach.Count -ne 6) { throw 'Invalid approach' }
+        foreach ($distance in $s.approach) {
+            if ($distance -isnot [ValueType] -or $distance -is [bool] -or $distance -lt 0 -or $distance -gt 25) { throw 'Invalid approach distance' }
+        }
+    }
     if ($null -ne $s.partyLevel) {
         if ($s.action -ne 'duel') { throw 'Unexpected party level' }
         Assert-FilmInteger $s.partyLevel 1 999 'party level'
@@ -47,7 +64,7 @@ foreach ($s in $p.shots) {
             if ($PlayerPath -and !$metadata.Contains("BeginArenaDuel`0")) { throw 'Rebuild Development Player for arena duel' }
         }
         if ($PlayerPath -and !$metadata.Contains("FilmArena`0")) { throw 'Rebuild Development Player for arena recording' }
-        if (!$s.arenaFlag -or $s.teleport -or $s.formation -isnot [array] -or $s.formation.Count -notin (1..8)) {
+        if (!$s.arenaFlag -or $s.teleport -or $s.formation -isnot [array] -or $s.formation.Count -notin (1..10)) {
             throw "Invalid arena setup: $($s.name)"
         }
         foreach ($point in $s.formation) {
@@ -55,7 +72,7 @@ foreach ($s in $p.shots) {
             foreach ($v in $point) {
                 if ($v -isnot [ValueType] -or $v -is [bool] -or [math]::Abs([double]$v) -gt 15) { throw 'Invalid formation offset' }
             }
-            if ($point[1] -lt 1) { throw 'Spawn behind player' }
+            if ($point[1] -lt 1 -and !($s.showcase -and $point[1] -le -1)) { throw 'Spawn behind player' }
         }
     } elseif ($s.arenaFlag -or $s.formation) { throw 'Arena requires demo or duel' }
     if ($s.flanks -and ($s.flanks -isnot [bool] -or $s.action -ne 'auto')) { throw 'Invalid extra opponents' }
@@ -80,7 +97,7 @@ foreach ($s in $p.shots) {
         if ($null -ne $s.$key -and $s.$key -isnot [bool]) { throw "Invalid $key" }
     }
     if (($s.showcase -or $s.patrolOnly) -and $s.action -ne 'demo') { throw 'Expected weapon demo' }
-    if ($s.showcase -and ($s.skills.Count -ne 6 -or $s.inputs)) { throw 'Expected six ordered skills without manual input' }
+    if ($s.showcase -and $s.skills.Count -ne 6) { throw 'Expected six ordered skills' }
     if ($null -ne $s.skills) {
         if ($s.action -cnotin 'demo','duel' -or $s.skills -isnot [array] -or $s.skills.Count -lt 1 -or
             (!$s.showcase -and $s.skills.Count -gt 4) -or @($s.skills | Sort-Object -Unique).Count -ne $s.skills.Count) { throw 'Invalid film skills' }
@@ -135,7 +152,11 @@ foreach ($s in $p.shots) {
     if (($s.from -and !$s.look) -or (!$s.from -and ($s.to -or $s.look -or $s.endLook -or $s.fov))) { throw 'Incomplete camera path' }
     if ($null -ne $s.fov -and ($s.fov -lt 1 -or $s.fov -gt 179)) { throw 'Invalid FOV' }
     foreach ($cue in $s.inputs) {
-        Assert-FilmFields $cue @('start','frames','x','y','pan','tilt','button')
+        Assert-FilmFields $cue @('start','frames','x','y','pan','tilt','button','afterSkill')
+        if ($null -ne $cue.afterSkill) {
+            if (!$s.showcase) { throw 'Unexpected afterSkill' }
+            Assert-FilmInteger $cue.afterSkill 1 6 'afterSkill'
+        } elseif ($s.showcase) { throw 'Expected afterSkill' }
         Assert-FilmInteger $cue.start (-[int]$s.settle) ($s.frames-1) 'input start'
         Assert-FilmInteger $cue.frames 1 ($s.frames-$cue.start) 'input frames'
         foreach ($k in 'x','y','pan','tilt') {

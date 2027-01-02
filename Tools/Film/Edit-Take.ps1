@@ -26,7 +26,7 @@ for ($i=0; $i -lt $Plan.shots.Count; $i++) {
     if ($s.name -eq '_preroll') { continue }
     $id = $i.ToString('D3')
     $dir = "$Take/parts/$id"
-    if (($s.action -eq 'duel' -or $s.showcase) -and (Test-Path "$dir/frames.txt")) {
+    if (($s.action -eq 'duel' -or $s.showcase -or $s.guardDemo) -and (Test-Path "$dir/frames.txt")) {
         $actual = [int](Get-Content "$dir/frames.txt" -Raw)
         if ($actual -lt 1 -or $actual -gt $s.frames) { throw "Invalid fight length $actual" }
         $s.frames = $actual

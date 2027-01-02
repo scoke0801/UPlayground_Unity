@@ -95,21 +95,30 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/Film/Record-QHD.ps
 4. 촬영은 별도 저장 폴더의 새 게임으로 시작한다. 월드 준비 후 게임 화면과 Unity 오디오를 수집한다. 시스템 소리와 마이크는 수집하지 않는다.
 5. `Builds/Film/<실행 ID>/Take-<ID>/status.txt`가 `Complete`이면 `master.mp4`와 장면별 MP4를 확인한다. 실패하면 같은 폴더의 `Player.log`, `plan.json`, `parts`의 실패 기록을 확인한다.
 
-## 시나리오만 바꿔 재촬영
+## 빌드 후 외부 JSON으로 촬영하기
 
-런처에서 다른 JSON을 선택하거나 프로젝트 루트에서 다음 명령을 실행한다. 명령행에서는 매니저가 만든 실행 파일의 경로를 직접 지정한다.
+Windows Mono 개발 빌드에서 동작한다. 촬영 코드 변경을 적용하려면 Player를 한 번 다시 빌드한다. 카메라 경로, 시야각, 장면 순서, 시간, 입력은 JSON만 고치고 다시 실행한다. [자동 카메라 예시](Camera.json)는 시작 마을을 5초간 촬영한다. 파일을 원하는 폴더에 복사해서 편집할 수 있다.
 
 ```powershell
-$root = New-Item -ItemType Directory -Path ("Builds/Film/" + [guid]::NewGuid().ToString('N'))
 $exe = 'C:\UsingProject\UnityProject\BuildOuptut_BuildManager\UPlayground.exe'
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/Film/Record.ps1 -Root $root.FullName -PlayerPath $exe -Scenario Tools/Film/RiverBasin.json
+$plan = 'C:\UsingProject\UnityProject\UPlayground\Builds\Film\Scenarios\Camera.json'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/Film/Record.ps1 -Scenario $plan -PlayerPath $exe -CheckOnly
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/Film/Record.ps1 -Scenario $plan -PlayerPath $exe
 ```
 
-인코더를 찾지 못하면 `-FFmpeg "전체 경로\ffmpeg.exe"`를 추가한다. 기본 Player 제한 시간은 실제 1200초다. 긴 촬영은 `-TimeoutSeconds`를 늘린다.
+프로젝트 루트에서 실행한다. 첫 명령은 검사만 하고 두 번째가 녹화한다. `-Scenario`는 프로젝트 밖의 절대 경로도 받는다. `-Root`를 생략하면 `Builds/Film/External/Take-*/`에 계획 사본과 원본, 로그, `master.mp4`가 남는다. 실행기는 계획을 복사한 뒤 사본의 절대 경로를 Player의 `-filmPlan`에 넘긴다. 실행 중 수정은 다음 촬영부터 적용된다. JSON 파일을 빌드에 넣거나 Addressables로 등록할 필요가 없다.
+
+개발 일지도 `Record-Devlog.ps1 -Scenario <경로> -PlayerPath <실행파일> -Only 'Village_*'`로 같은 JSON에서 장면을 선택할 수 있다. 기본 제한 시간은 Record.ps1에서 1200초, 개발 일지에서는 7200초다. 긴 촬영은 `-TimeoutSeconds`를 조정한다.
+
+### 녹화 성능과 호환성
+
+- FFmpeg와 ffprobe가 같은 폴더에 있어야 한다. PATH에서 찾지 못하면 `-FFmpeg "전체 경로\ffmpeg.exe"`를 지정한다. 실시간 녹화용 인코더만 따로 지정하려면 `-CaptureFFmpeg`를 쓴다. 생략하면 `Builds/Film/Encoder/ffmpeg.exe`가 있을 때 이 파일을 사용하고 없으면 후처리용 FFmpeg를 사용한다.
+- 시작 시 QHD 한 프레임으로 NVENC를 시험한다. 드라이버와 맞지 않거나 사용할 수 없으면 libx264로 전환한다. 실제 선택은 Player.log의 `[Film] 인코더=`에서 확인한다. 이 PC에서는 imageio-ffmpeg 0.6.0의 Windows용 FFmpeg 7.1로 NVENC를 확인했다. 로컬 인코더는 Git에 포함되지 않는다.
+- GPU 비동기 읽기가 지원되면 화면을 최대 4프레임까지 대기시키고 별도 스레드가 순서대로 전송한다. 밀리면 빈 버퍼가 생길 때까지 기다린다. 비동기 읽기를 지원하지 않는 장치에서는 동기 읽기를 사용한다. 녹화 파일의 fps와 실제 촬영 속도는 다를 수 있다.
 
 ## 장면 작성
 
-첫 장면 이름이 `_preroll`이면 도입 연출을 기다리는 준비 구간으로 처리하고 최종 영상과 음원에서 제외한다. RiverBasin 예시는 도입부가 끝나고 HUD가 켜진 뒤 첫 전경 촬영을 시작한다. 실제 게임 출력은 1920×1080, 30fps 기준이다.
+첫 장면 이름이 `_preroll`이면 도입 연출을 기다리는 준비 구간으로 처리하고 최종 영상과 음원에서 제외한다. RiverBasin 예시는 도입부가 끝나고 HUD가 켜진 뒤 첫 전경 촬영을 시작한다. 실제 게임 출력은 2560×1440, 30fps 기준이다.
 
 - 최상위 `character`는 CharacterActorType 이름이다. `width`는 2560, `height`는 1440으로 고정한다. `fps`는 1~120이다. 스테레오 또는 모노 출력을 사용한다.
 - `shots`의 순서대로 같은 게임에서 진행한다. 각 `name`은 중복 없는 영문·숫자·밑줄·하이픈으로 쓴다. `frames`는 녹화 길이, `settle`은 녹화 전 준비 프레임이다. 30fps에서 150프레임은 5초다.

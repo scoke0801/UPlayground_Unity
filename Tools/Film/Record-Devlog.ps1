@@ -3,15 +3,15 @@ param(
     [string]$Only = '*',
     [switch]$CheckOnly,
     [string]$FFmpeg = 'ffmpeg.exe',
-    [string]$Root = (Join-Path $PSScriptRoot '../../Builds/Film/Devlog')
+    [string]$Root = (Join-Path $PSScriptRoot '../../Builds/Film/Devlog'),
+    [string]$Scenario = (Join-Path $PSScriptRoot 'Devlog-20261230.json')
 )
 $ErrorActionPreference = 'Stop'
-$source = Join-Path $PSScriptRoot 'Devlog-20261230.json'
-$plan = & "$PSScriptRoot/CheckPlan.ps1" -Scenario $source -PlayerPath $PlayerPath
+$plan = & "$PSScriptRoot/CheckPlan.ps1" -Scenario $Scenario -PlayerPath $PlayerPath
 $selected = @($plan.shots | Where-Object { $_.name -ne '_preroll' -and $_.name -like $Only })
 if (!$selected.Count) { throw "No matching shots: $Only" }
 if (!$CheckOnly -and !$PlayerPath) { throw 'Specify -PlayerPath' }
-$plan.shots = @($plan.shots[0]) + $selected
+$plan.shots = @($plan.shots | Where-Object name -eq '_preroll') + $selected
 $seconds = ($selected | Measure-Object frames -Sum).Sum / $plan.fps
 Write-Host ("{0} shots, maximum {1:F1} s" -f $selected.Count, $seconds)
 if ($CheckOnly) { return }

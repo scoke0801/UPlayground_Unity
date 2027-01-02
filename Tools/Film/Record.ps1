@@ -1,12 +1,25 @@
 param(
-    [Parameter(Mandatory)][string]$Root,
+    [string]$Root = (Join-Path $PSScriptRoot '../../Builds/Film/External'),
     [string]$PlayerPath,
     [string]$FFmpeg = 'ffmpeg.exe',
     [string]$Scenario,
     [string]$EncodeTake,
-    [int]$TimeoutSeconds = 1200
+    [int]$TimeoutSeconds = 1200,
+    [switch]$CheckOnly,
+    [string]$CaptureFFmpeg
 )
 $ErrorActionPreference = 'Stop'
+if (!$Scenario) { $Scenario = Join-Path $Root 'scenario.json' }
+if ($CheckOnly) {
+    $p = & "$PSScriptRoot/CheckPlan.ps1" -Scenario $Scenario -PlayerPath $PlayerPath
+    $shots = @($p.shots | Where-Object name -ne '_preroll')
+    Write-Output ("{0} shots, {1} frames, {2} fps" -f $shots.Count, ($shots | Measure-Object frames -Sum).Sum, $p.fps)
+    return
+}
+if (!$EncodeTake -and !(Test-Path -LiteralPath $Root)) {
+    [IO.Directory]::CreateDirectory($Root) | Out-Null
+}
+if ($EncodeTake) { $Root = $EncodeTake }
 $Root = (Resolve-Path -LiteralPath $Root).Path
 $take = Join-Path $Root ('Take-' + [guid]::NewGuid().ToString('N'))
 if ($EncodeTake) {
@@ -19,19 +32,28 @@ try {
     $FFmpeg = (Get-Command $FFmpeg -CommandType Application).Source
     $probe = Join-Path (Split-Path $FFmpeg) 'ffprobe.exe'
     if (!(Test-Path -LiteralPath $probe)) { throw 'ffprobe.exe missing' }
-    if (!$Scenario) { $Scenario = Join-Path $Root 'scenario.json' }
     $plan = Join-Path $take 'plan.json'
     if (!$EncodeTake) { Copy-Item -LiteralPath $Scenario -Destination $plan }
     if (!$EncodeTake -and !$PlayerPath) { throw 'Specify the Build Manager executable with -PlayerPath' }
     $p = & "$PSScriptRoot/CheckPlan.ps1" -Scenario $plan -PlayerPath $PlayerPath
     $total = [int]($p.shots | Measure-Object -Property frames -Sum).Sum
     if (!$EncodeTake) {
-        $env:UPLAY_FILM_FFMPEG = $FFmpeg
+        $localEncoder = Join-Path $PSScriptRoot '../../Builds/Film/Encoder/ffmpeg.exe'
+        if (!$CaptureFFmpeg) {
+            $CaptureFFmpeg = if (Test-Path -LiteralPath $localEncoder -PathType Leaf) { $localEncoder } else { $FFmpeg }
+        }
+        $encoder = (Get-Command $CaptureFFmpeg -CommandType Application).Source
         'Recording' | Set-Content $status
         $exe = (Get-Item -LiteralPath $PlayerPath).FullName
         $arguments = "-force-d3d11 -window-mode exclusive -screen-fullscreen 1 -screen-width $($p.width) -screen-height $($p.height) -filmPlan ""$plan"" -logFile ""$take\Player.log"""
         $watch = [Diagnostics.Stopwatch]::StartNew()
-        $player = Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -ArgumentList $arguments -PassThru -WindowStyle Normal
+        $previous = $env:UPLAY_FILM_FFMPEG
+        try {
+            $env:UPLAY_FILM_FFMPEG = $encoder
+            $player = Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -ArgumentList $arguments -PassThru -WindowStyle Normal
+        } finally {
+            $env:UPLAY_FILM_FFMPEG = $previous
+        }
         while (!$player.WaitForExit(3000)) {
             if ($watch.Elapsed.TotalSeconds -ge $TimeoutSeconds) {
                 $player.Kill()

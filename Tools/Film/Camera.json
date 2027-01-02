@@ -1,0 +1,22 @@
+{
+  "character": "Cheongun",
+  "width": 2560,
+  "height": 1440,
+  "fps": 30,
+  "shots": [
+    { "name": "_preroll", "settle": 450, "frames": 30 },
+    {
+      "name": "Village_Roofs",
+      "freeCamera": true,
+      "hideUI": true,
+      "daylight": true,
+      "settle": 125,
+      "frames": 150,
+      "from": [2300, 58, 935],
+      "to": [2312, 52, 942],
+      "look": [2327, 39, 975],
+      "endLook": [2331, 39, 978],
+      "fov": 52
+    }
+  ]
+}

@@ -957,6 +957,8 @@ Assets/04.Images/Environment/*
 !/Assets/04.Images/UI/
 /Assets/04.Images/UI/*
 !/Assets/04.Images/UI/CombatTelegraph/
+!/Assets/04.Images/UI/CompanionLink.meta
+!/Assets/04.Images/UI/CompanionLink/
 !/Assets/04.Images/UI/WeaponResource.meta
 !/Assets/04.Images/UI/WeaponResource/
 !/Assets/04.Images/UI/WeaponResource/*.png*
@@ -968,6 +970,7 @@ Assets/04.Images/Environment/*
 !/Assets/04.Images/ItemAtlas.spriteatlasv2.meta
 !/Assets/04.Images/UI/Img_RevivalRing.png*
 !/Assets/04.Images/UI/HudInkCircle.png*
+!/Assets/04.Images/UI/HudStaminaJade.png*
 !/Assets/04.Images/UI/UltimateRail.meta
 !/Assets/04.Images/UI/UltimateRail/
 /Assets/04.Images/UI/UltimateRail/*
@@ -1402,6 +1405,16 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/03.Prefabs/Effects.meta
 !/Assets/03.Prefabs/Effects/
 /Assets/03.Prefabs/Effects/*
+!/Assets/03.Prefabs/Effects/ImpactRefraction.prefab*
+!/Assets/03.Prefabs/Effects/ImpactRefraction.mat*
+# 골렘의 풍압, 투사체, 지면 파쇄
+!/Assets/03.Prefabs/Effects/Golem.meta
+!/Assets/03.Prefabs/Effects/Golem/
+/Assets/03.Prefabs/Effects/Golem/*
+!/Assets/03.Prefabs/Effects/Golem/*.prefab*
+!/Assets/03.Prefabs/Effects/Golem/*.asset*
+!/Assets/03.Prefabs/Effects/Golem/*.mat*
+!/Assets/03.Prefabs/Effects/Golem/*.shader*
 # 명중 파티클과 전용 메시·재질
 !/Assets/03.Prefabs/Effects/ImpactLab.meta
 !/Assets/03.Prefabs/Effects/ImpactLab/
@@ -1418,6 +1431,8 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/
 /Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/Griffin_Gust*
+# 일반 그리핀만 쓰는 공격 모션 설정(타이밍 데이터). 클립은 포함하지 않는다.
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/Griffin_Normal_Attack_*.asset*
 
 # 연쇄 궁극기 초상 띠
 !/Assets/03.Prefabs/UI/Common.meta
@@ -1740,6 +1755,7 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Geumhwi_Idle.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Geumhwi_PlayerMotions.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Geumhwi_Unarmed.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Geumhwi_Walk.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lili_Idle.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lili_PlayerMotions.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lili_Unarmed.asset*
@@ -1876,3 +1892,53 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 *.aiff.meta
 *.m4a
 *.m4a.meta
+
+# 출전 프리팹이 직접 참조하는 캐릭터별 헤어 가중치
+!/Assets/08.Models/Characters/Runtime/Player/Eunseol/Eunseol_Flow.asset*
+!/Assets/08.Models/Characters/Runtime/Player/Mukhwa/Mukhwa_Flow.asset*
+!/Assets/08.Models/Characters/Runtime/Player/Yawol/Yawol_Drape.asset*
+!/Assets/08.Models/Characters/Runtime/Player/Geumhwi/Geumhwi_Drape.asset*
+!/Assets/08.Models/Characters/Runtime/Player/Mukhwa/Mukhwa_Drape.asset*
+!/Assets/08.Models/Characters/Runtime/Player/Eunseol/Eunseol_Drape.asset*
+!/Assets/08.Models/Characters/Runtime/Player/Danhong/Danhong_Drape.asset*
+
+# 일반·시련 흑기사가 함께 쓰는 장갑, 검과 허리 천
+!/Assets/08.Models/Characters/Runtime/Monster/
+/Assets/08.Models/Characters/Runtime/Monster/*
+!/Assets/08.Models/Characters/Runtime/Monster/DarkKnight.meta
+!/Assets/08.Models/Characters/Runtime/Monster/DarkKnight/
+!/Assets/08.Models/Characters/Runtime/Monster/DarkKnight/DarkKnight_*.asset*
+!/docs/work-status/evidence/dark-knight/locomotion.mp4
+
+# 몬스터 계열별 전투 전략·무리 전술과 퍼글린·임프의 행동·Ability·모션 설정만 보존한다. 텍스처·재질·클립은 제외한다.
+!/Assets/10.Datas/Actor/Enemy/BehaviorData/Strategy/CombatStrategy_*.asset
+!/Assets/10.Datas/Actor/Enemy/BehaviorData/Strategy/CombatStrategy_*.asset.meta
+!/Assets/10.Datas/Actor/Enemy/BehaviorData/Tactics.meta
+!/Assets/10.Datas/Actor/Enemy/BehaviorData/Tactics/
+!/Assets/10.Datas/Actor/Enemy/BehaviorData/Tactics/*.asset
+!/Assets/10.Datas/Actor/Enemy/BehaviorData/Tactics/*.asset.meta
+!/Assets/10.Datas/Actor/Enemy/RottenDemon.meta
+!/Assets/10.Datas/Actor/Enemy/RottenDemon/
+/Assets/10.Datas/Actor/Enemy/RottenDemon/*
+!/Assets/10.Datas/Actor/Enemy/RottenDemon/*.asset
+!/Assets/10.Datas/Actor/Enemy/RottenDemon/*.asset.meta
+!/Assets/10.Datas/Actor/Enemy/Puglin.meta
+!/Assets/10.Datas/Actor/Enemy/Puglin/
+/Assets/10.Datas/Actor/Enemy/Puglin/*
+!/Assets/10.Datas/Actor/Enemy/Puglin/*.asset
+!/Assets/10.Datas/Actor/Enemy/Puglin/*.asset.meta
+!/Assets/10.Datas/Actor/Enemy/Puglin/Ability.meta
+!/Assets/10.Datas/Actor/Enemy/Puglin/Ability/
+!/Assets/10.Datas/Actor/Enemy/Puglin/Motion.meta
+!/Assets/10.Datas/Actor/Enemy/Puglin/Motion/
+/Assets/10.Datas/Actor/Enemy/Puglin/Motion/*
+!/Assets/10.Datas/Actor/Enemy/Puglin/Motion/*.asset
+!/Assets/10.Datas/Actor/Enemy/Puglin/Motion/*.asset.meta
+!/Assets/10.Datas/Actor/Enemy/Imp.meta
+!/Assets/10.Datas/Actor/Enemy/Imp/*.asset
+!/Assets/10.Datas/Actor/Enemy/Imp/*.asset.meta
+!/Assets/10.Datas/Actor/Enemy/Imp/Ability.meta
+!/Assets/10.Datas/Actor/Enemy/Imp/Ability/
+!/Assets/10.Datas/Actor/Enemy/Imp/Motion.meta
+!/Assets/10.Datas/Actor/Enemy/Imp/Motion/*.asset
+!/Assets/10.Datas/Actor/Enemy/Imp/Motion/*.asset.meta

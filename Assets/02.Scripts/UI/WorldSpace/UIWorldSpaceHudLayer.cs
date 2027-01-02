@@ -127,7 +127,7 @@ namespace UPlayGround.UI
             var input = Svc.Input;
             if (party == null || input == null || input.IsPlayerActionInputSuppressed ||
                 input.CurrentLayer != InputDefine.InputLayer.Level_0 ||
-                !party.TryGetBreakLink(out var enemy, out var ally))
+                !party.TryGetCompanionLink(out var enemy, out var ally, out float remaining))
             {
                 HideLinkPrompt();
                 return;
@@ -140,7 +140,7 @@ namespace UPlayGround.UI
             if (!_linkPrompt) return;
             _linkEnemy = enemy;
             _linkPlayer = party.ActiveCharacter;
-            _linkPrompt.SetCallPortrait(face);
+            _linkPrompt.SetCallPortrait(face, ally.LinkIcon, remaining);
             _linkPlayer.SetBreakLinkPrompt(enemy, ally);
         }
 

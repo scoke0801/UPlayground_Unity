@@ -16,7 +16,7 @@ namespace UPlayGround.UI.HUD.Notification
     /// </summary>
     public class UI_Scene_Notification : UI_Base
     {
-        private static readonly Color SystemAccent = new Color(0.35f, 0.75f, 0.95f, 1f);
+        private static readonly Color SystemAccent = Color.clear;
         private static readonly Color QuestAccent = new Color(1f, 0.68f, 0.22f, 1f);
         private static readonly Color PartyAccent = new Color(0.55f, 0.9f, 0.55f, 1f);
 

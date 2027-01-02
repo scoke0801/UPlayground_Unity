@@ -183,6 +183,15 @@ namespace UPlayGround.UI.Tests
         }
 
         [Test]
+        public void 경고선_양쪽에서_색이_연속으로_변한다()
+        {
+            Call("SetStaminaImmediate", 19.9f, 100f);
+            float below = Get<Color>("_staminaTint").g;
+            Call("SetStaminaImmediate", 20.1f, 100f);
+            Assert.That(Get<Color>("_staminaTint").g - below, Is.InRange(.0001f, .02f));
+        }
+
+        [Test]
         public void 곡선_게이지의_잔량별_렌더링을_기록한다()
         {
             var importer = typeof(UnityEditor.AssetImporters.ScriptedImporter).Assembly;
@@ -231,7 +240,9 @@ namespace UPlayGround.UI.Tests
                     var fill = panel.Find("StaminaFill").GetComponent<Image>();
                     var material = new Material(fill.material);
                     previewMaterials.Add(material);
+                    Call("SetStaminaImmediate", ratios[i] * 100f, 100f);
                     material.SetFloat("_Resource", ratios[i]);
+                    material.SetColor("_EnergyTint", Get<Color>("_staminaTint"));
                     fill.material = material;
                 }
                 Canvas.ForceUpdateCanvases();
@@ -240,20 +251,32 @@ namespace UPlayGround.UI.Tests
                 capture.ReadPixels(new Rect(0, 0, 640, 240), 0, 0);
                 capture.Apply();
                 Color32[] pixels = capture.GetPixels32();
-                int[] goldPixels = new int[4];
-                for (int y = 0; y < 240; y++)
-                    for (int x = 0; x < 640; x++)
-                    {
-                        Color32 pixel = pixels[y * 640 + x];
-                        if (pixel.r > 150 && pixel.r > pixel.b * 1.5f) goldPixels[x / 160]++;
-                    }
                 System.IO.Directory.CreateDirectory("Logs/StaminaHud");
                 System.IO.File.WriteAllBytes("Logs/StaminaHud/FillStates.png", capture.EncodeToPNG());
-                Assert.That(goldPixels[0], Is.GreaterThan(100), "채움이 실제로 렌더링되어야 합니다.");
-                Assert.That(goldPixels[0], Is.GreaterThan(goldPixels[1]));
-                Assert.That(goldPixels[1], Is.GreaterThan(goldPixels[2]));
-                Assert.That(goldPixels[2], Is.GreaterThan(goldPixels[3]));
-                Assert.That(goldPixels[3], Is.Zero, "빈 프레임에 채움의 끝점이 남지 않아야 합니다.");
+                foreach (var material in previewMaterials) material.SetFloat("_UnscaledTime", 1f);
+                camera.Render();
+                RenderTexture.active = target;
+                capture.ReadPixels(new Rect(0, 0, 640, 240), 0, 0);
+                capture.Apply();
+                Color32[] later = capture.GetPixels32();
+                int[] filled = new int[3];
+                int[] moving = new int[4];
+                int emptyHighlights = 0;
+                for (int i = 0; i < pixels.Length; i++)
+                {
+                    int column = i % 640 / 160;
+                    if (column == 3 && pixels[i].g > 165 && pixels[i].b > 125) emptyHighlights++;
+                    if (column < 3 && pixels[i].g > pixels[i + (3 - column) * 160].g + 30)
+                        filled[column]++;
+                    if (Mathf.Abs(pixels[i].g - later[i].g) > 3) moving[column]++;
+                }
+                Assert.That(filled[0], Is.GreaterThan(100));
+                Assert.That(filled[0], Is.GreaterThan(filled[1]));
+                Assert.That(filled[1], Is.GreaterThan(filled[2]));
+                Assert.That(filled[2], Is.GreaterThan(0));
+                Assert.That(moving[0], Is.GreaterThan(30));
+                Assert.That(emptyHighlights, Is.LessThan(4), "빈 게이지에는 밝은 채움이 남으면 안 됩니다.");
+                Assert.That(moving[3], Is.Zero, "빈 먹선은 움직이지 않아야 합니다.");
             }
             finally
             {

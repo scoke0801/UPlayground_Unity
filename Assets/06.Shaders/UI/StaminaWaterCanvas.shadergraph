@@ -1782,9 +1782,9 @@
     "m_Guid": {
         "m_GuidSerialized": "c671e9c8-a483-41a6-979f-7878cc7f7d1e"
     },
-    "m_Name": "반지름 · 반각 · 프레임 반폭 · 채움 반폭",
+    "m_Name": "붓결 영역 UV · 시작점과 크기",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "반지름 · 반각 · 프레임 반폭 · 채움 반폭",
+    "m_RefNameGeneratedByDisplayName": "붓결 영역 UV · 시작점과 크기",
     "m_DefaultReferenceName": "_ArcShape",
     "m_OverrideReferenceName": "_ArcShape",
     "m_GeneratePropertyBlock": true,
@@ -1796,10 +1796,10 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "x": 0.67,
-        "y": 0.55,
-        "z": 0.045,
-        "w": 0.026
+        "x": 0.145,
+        "y": 0.22,
+        "z": 0.63,
+        "w": 0.56
     },
     "m_PerRendererData": false
 }

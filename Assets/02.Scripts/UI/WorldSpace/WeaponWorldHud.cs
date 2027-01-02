@@ -199,12 +199,20 @@ namespace UPlayGround.UI
                 Activation = activation;
                 _previous = 0;
                 _boss = enemy.Grade == MonsterActorGrade.Boss;
-                _socket = enemy.GetSocket(_boss ? ActorSocketType.Center : ActorSocketType.UI_HpBar);
+                _socket = enemy.GetSocket(ActorSocketType.UI_HpBar);
                 _body = _boss && !_socket ? enemy.ActorController?.Motor?.Capsule : null;
             }
 
-            internal Vector3 Position(WeaponResourceStyleSO style) => _socket ? _socket.position :
-                _body ? _body.bounds.center : Target.transform.position + Vector3.up * style.fallbackHeight;
+            internal Vector3 Position(WeaponResourceStyleSO style)
+            {
+                if (_socket) return _socket.position;
+                if (_body)
+                {
+                    var bounds = _body.bounds;
+                    return bounds.center + Vector3.up * bounds.extents.y;
+                }
+                return Target.transform.position + Vector3.up * style.fallbackHeight;
+            }
 
             internal void Release()
             {

@@ -162,11 +162,11 @@ namespace UPlayGround.UI
         private bool _hasStaminaSnapshot;
         private bool _hasStaminaDeficit;
         private bool _quietBowRecovery;
-        private bool _isStaminaLow;
+        private float _warningBlend;
+        private float _warningVelocity;
         private bool _hasStaminaPanelBaseScale;
         private Vector3 _staminaPanelBaseScale = Vector3.one;
         private Tween _staminaSpendTween;
-        private Tween _staminaColorTween;
 
         private bool _isInCombat = false;
         private bool _hasReducedMotion;
@@ -303,7 +303,6 @@ namespace UPlayGround.UI
             {
                 _isFallWarning = isWarning;
                 _nextFallWarningPulse = 0f;
-                TweenStaminaColor();
             }
             if (!isWarning || Time.unscaledTime < _nextFallWarningPulse) return;
             _nextFallWarningPulse = Time.unscaledTime + _fallWarningPulseInterval;
@@ -465,7 +464,6 @@ namespace UPlayGround.UI
             {
                 _hasStaminaSnapshot = true;
                 _lastStamina = stamina;
-                _isStaminaLow = isLow;
                 SetStaminaColorImmediate();
             }
             else
@@ -487,11 +485,6 @@ namespace UPlayGround.UI
                     if (!_hasStaminaDeficit) _quietBowRecovery = false;
                 }
                 _lastStamina = stamina;
-                if (_isStaminaLow != isLow)
-                {
-                    _isStaminaLow = isLow;
-                    TweenStaminaColor();
-                }
             }
             UpdateStaminaText(stamina, maximum);
         }
@@ -525,6 +518,13 @@ namespace UPlayGround.UI
         {
             if (_staminaWaterMaterial == null) return;
             float clock = reduceMotion ? 0f : Time.unscaledTime;
+            if (reduceMotion) SetStaminaColorImmediate();
+            else
+            {
+                _warningBlend = Mathf.SmoothDamp(_warningBlend, StaminaWarningWeight(_staminaDisplayedRatio),
+                    ref _warningVelocity, _staminaFadeInDuration, Mathf.Infinity, Time.unscaledDeltaTime);
+                _staminaTint = Color.Lerp(_staminaNormalColor, _staminaLowColor, _warningBlend);
+            }
             ApplyStaminaMaterial(_staminaWaterMaterial, clock);
             Material rendered = _staminaFill.materialForRendering;
             if (rendered != null && rendered != _staminaWaterMaterial)
@@ -692,32 +692,20 @@ namespace UPlayGround.UI
                 .SetUpdate(true);
         }
 
-        private void TweenStaminaColor()
+        // 경고선 전후에서 색을 연속으로 섞고 큰 소모에도 색이 튀지 않게 한다.
+        private float StaminaWarningWeight(float ratio)
         {
-            if (_staminaFill == null) return;
-            _staminaColorTween?.Kill();
-            if (_settings != null && _settings.reduceHudMotion)
-            {
-                SetStaminaColorImmediate();
-                return;
-            }
-            _staminaColorTween = DOTween.To(
-                    () => _staminaTint,
-                    value => _staminaTint = value,
-                    GetStaminaColor(),
-                    0.12f)
-                .SetEase(Ease.OutQuad)
-                .SetUpdate(true);
+            if (_isFallWarning) return 1f;
+            return Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(
+                _staminaLowRatio * .5f, _staminaLowRatio * 1.75f, ratio));
         }
 
         private void SetStaminaColorImmediate()
         {
-            if (_staminaFill != null)
-                _staminaTint = GetStaminaColor();
+            _warningVelocity = 0f;
+            _warningBlend = StaminaWarningWeight(_staminaTargetRatio);
+            _staminaTint = Color.Lerp(_staminaNormalColor, _staminaLowColor, _warningBlend);
         }
-
-        private Color GetStaminaColor() =>
-            _isStaminaLow || _isFallWarning ? _staminaLowColor : _staminaNormalColor;
 
         private void EnsureStaminaPanelBaseScale()
         {
@@ -729,9 +717,7 @@ namespace UPlayGround.UI
         private void KillStaminaTweens()
         {
             _staminaSpendTween?.Kill();
-            _staminaColorTween?.Kill();
             _staminaSpendTween = null;
-            _staminaColorTween = null;
             if (_staminaPanel == null) return;
             EnsureStaminaPanelBaseScale();
             _staminaPanel.localScale = _staminaPanelBaseScale;

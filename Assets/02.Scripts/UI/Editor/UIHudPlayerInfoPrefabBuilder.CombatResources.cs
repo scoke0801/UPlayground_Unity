@@ -35,7 +35,7 @@ namespace UPlayGround.UI.HUD.EditorTools
             foreach (var image in panel.GetComponentsInChildren<Image>(true))
                 image.gameObject.SetActive(image == fill);
             // 프레임과 잔량을 한 쿼드에서 그려 끝부분이 잘리지 않게 한다.
-            fill.sprite = LoadSprite(LayerLabSkin + "Frame/BorderFrame_Circle.png");
+            fill.sprite = LoadSprite("Assets/04.Images/UI/HudStaminaJade.png");
             fill.type = Image.Type.Simple;
             fill.material = water;
             fill.color = Color.white;

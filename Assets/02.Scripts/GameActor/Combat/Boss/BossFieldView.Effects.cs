@@ -143,9 +143,10 @@ namespace UPlayGround.Combat
             _spinTick=_time;
         }
 
-        public void Blade(Vector3 from,Vector3 to,float progress)
+        /// <summary>공중검을 배치하고 실제 가드 위치를 돌려줘 잔광의 끝을 맞춘다.</summary>
+        public Vector3 Blade(Vector3 from,Vector3 to,float progress)
         {
-            if(!Fx || _swordCount>=_swords.Length)return;
+            if(!Fx || _swordCount>=_swords.Length)return from;
             var obj=_swords[_swordCount];
             if(!obj)obj=_swords[_swordCount]=Part("AstralEdge",Fx.sword,Fx.steel);
             _swordCount++;
@@ -166,6 +167,7 @@ namespace UPlayGround.Combat
                 var pos=point+axis*(k*1.62f)+obj.right*Mathf.Sin(i*3.7f+_time*2)*.16f;
                 Mote(pos,.045f+.074f*k,new Color(.86f,.52f,1),Mathf.Sin(k*Mathf.PI));
             }
+            return point;
         }
 
         public void Focus(Vector3 point,float progress)
@@ -193,6 +195,8 @@ namespace UPlayGround.Combat
             if(_dust)_dust.SetParticles(_motes,_alive);
             Hide(_swords,_swordCount);
             Hide(_imprints,_decalCount);
+            for(int i=_orbCount;i<_orbs.Length && _orbs[i];i++)
+                if(_orbs[i].gameObject.activeSelf)_orbs[i].gameObject.SetActive(false);
             if(!_spinning && _twister && _twister.gameObject.activeSelf)
             {
                 _twister.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);

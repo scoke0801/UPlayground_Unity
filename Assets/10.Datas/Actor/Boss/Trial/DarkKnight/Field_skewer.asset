@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Field_skewer
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.BossPatternSO
   rule: 0
+  duel: 7
+  commit: 0.48
+  contactWindow: 0.12
+  bladeRadius: 0.54
+  counterWindow: 1.35
+  pressureHits: 0
   jet:
     upper: 
     lower: 
@@ -54,12 +60,12 @@ MonoBehaviour:
   required: 1
   decay: 0
   offset: 3.5
-  limit: 0.83
+  limit: 1.15
   returnTime: 0
-  launchHeight: 0
+  launchHeight: 1.25
   arcRise: 0
   arcFall: 0
-  recovery: 0.45
+  recovery: 0.36
   opening: 0.68
   flinch: 0
   exposure: 1.15
@@ -87,7 +93,7 @@ MonoBehaviour:
   misses: 0
   need: 0
   heatRequired: 0
-  first: 0
+  first: 1
   beyond: 0
   within: 0
   rearSpace: 0

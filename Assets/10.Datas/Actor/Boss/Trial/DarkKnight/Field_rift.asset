@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Field_rift
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.BossPatternSO
   rule: 0
+  duel: 9
+  commit: 0
+  contactWindow: 0.12
+  bladeRadius: 0.54
+  counterWindow: 1.35
+  pressureHits: 0
   jet:
     upper: 
     lower: 
@@ -82,7 +88,7 @@ MonoBehaviour:
   arcRise: 0
   arcFall: 0
   recovery: 0.84
-  opening: 2.1
+  opening: 1.85
   flinch: 0
   exposure: 1.15
   heal: 0

@@ -15,15 +15,15 @@ MonoBehaviour:
   fallbackMotionSet: {fileID: 0}
   faceTravel: 0
   walkStride:
-    speed: 1.94
-    stance: {x: 0.71875, y: 0.447916667}
-    leftStance: {x: 0.21875, y: 0.447916667}
+    speed: 1.56
+    stance: {x: 0.785, y: 0.425}
+    leftStance: {x: 0.285, y: 0.425}
     cycles: 1
     extra: []
   runStride:
-    speed: 3.86
-    stance: {x: 0.8125, y: 0.3125}
-    leftStance: {x: 0.322916667, y: 0.302083333}
+    speed: 3.9
+    stance: {x: 0.89, y: 0.215}
+    leftStance: {x: 0.39, y: 0.215}
     cycles: 1
     extra: []
   runOverride: {fileID: 0}
@@ -36,19 +36,48 @@ MonoBehaviour:
     clip: {fileID: 7400000, guid: d7af3deef7da5bf388d2ff7be7cbb857, type: 2}
     stride:
       speed: 5.72
-      stance: {x: 0.833333333, y: 0.270833333}
-      leftStance: {x: 0.333333333, y: 0.270833333}
+      stance: {x: 0.912, y: 0.176}
+      leftStance: {x: 0.412, y: 0.176}
+      cycles: 1
+      extra: []
+  - slot:
+      _tagName: Motion.Locomotion.Walk.B
+    clip: {fileID: 7400000, guid: 1c90033a5e9b54d4492eaa3c42dd54fc, type: 2}
+    stride:
+      speed: 1.39
+      stance: {x: 0.795, y: 0.41}
+      leftStance: {x: 0.295, y: 0.41}
+      cycles: 1
+      extra: []
+  - slot:
+      _tagName: Motion.Locomotion.Walk.F.L90
+    clip: {fileID: 7400000, guid: cd039f86f79fb204db881f3e030b00a2, type: 2}
+    stride:
+      speed: 1.31
+      stance: {x: 0.795, y: 0.41}
+      leftStance: {x: 0.295, y: 0.41}
+      cycles: 1
+      extra: []
+  - slot:
+      _tagName: Motion.Locomotion.Walk.F.R90
+    clip: {fileID: 7400000, guid: dd54541f19675db42bc7a432e2bd470b, type: 2}
+    stride:
+      speed: 1.31
+      stance: {x: 0.795, y: 0.41}
+      leftStance: {x: 0.295, y: 0.41}
       cycles: 1
       extra: []
   rigStrides: []
   referenceLegLength: 0
   sprintSpeed: 5.72
-  sprintThresholds: {x: 0, y: 0}
-  maxStrideRate: 1.49
-  gaitThresholds: {x: 0, y: 0}
-  strideAcceleration: 0
-  strideBraking: 0
-  maxPlantCorrection: 0
+  sprintThresholds: {x: 3.92, y: 4.4}
+  maxStrideRate: 1.14
+  gaitThresholds: {x: 1.49, y: 1.76}
+  strideAcceleration: 14
+  strideBraking: 21
+  leftToePath: root/pelvis/thigh_l/calf_l/foot_l/ball_l
+  rightToePath: root/pelvis/thigh_r/calf_r/foot_r/ball_r
+  maxPlantCorrection: 0.035
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:

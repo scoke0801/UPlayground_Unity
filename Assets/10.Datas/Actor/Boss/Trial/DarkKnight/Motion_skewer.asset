@@ -16,7 +16,7 @@ MonoBehaviour:
     schemaVersion: 1
     motionSetName: Trial.DarkKnight.Skewer
     sections:
-    - id: section_788f0161b8db4e39b1f43c6cda1a649a
+    - id: section_502908067ab0418c87495c597c4051f8
       displayName: Main
       startTime: 0
       defaultNextId: 
@@ -37,11 +37,11 @@ MonoBehaviour:
     motions:
     - id: attack
       motionName: "\uAFF0\uB6AB\uAE30"
-      motionClip: {fileID: 8993902097722301239, guid: e4a5ef6cadb5b0b4a9bf1294be2bf3ed, type: 3}
+      motionClip: {fileID: 7400000, guid: dd9a0c89e72835c42b9c7216ff30ed3a, type: 2}
       markers: []
       clipStartTime: -1
       clipEndTime: -1
-      playbackSpeed: 2.8273094
+      playbackSpeed: 1
       events: []
     internalBlendDuration: 0.1
     baseLayerIndex: 0
@@ -49,7 +49,14 @@ MonoBehaviour:
     layers: []
   cues:
   - start: 0
-    warn: 0.83
+    warn: 1.15
+  forwardTravel:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  swordSeals: 1
   fatigue: {fileID: 11400000, guid: 50bc5ae347c41d746bcc9dab529bea67, type: 2}
   call: {fileID: 8300000, guid: 7405294b42bae7b4b9ba129d8795f273, type: 3}
   impact: {fileID: 8300000, guid: aa26184f236358f469c7ea28b6636394, type: 3}
@@ -58,14 +65,14 @@ MonoBehaviour:
   stoneImpact: 0
   hand: 
   release: 0
-  flight: 0
+  flight: 0.32
   jetSound: {fileID: 0}
   jetForm: 0
   jetWindow: {x: 0, y: 0}
   jetMuzzle: {x: 0, y: 0}
   jetVolume: 0
   jetWidth: 0
-  fieldMaterial: {fileID: 2100000, guid: 1d97e9b4080f2b3448b03fcb66b2ccc3, type: 2}
+  fieldMaterial: {fileID: 2100000, guid: 76a97173fe6975d48ac36c5036d5ed4a, type: 2}
   stoneMaterial: {fileID: 2100000, guid: e3afc0c2ff87d4b408909bf3c985bf35, type: 2}
   stone: {fileID: 4300000, guid: dec449388d986cb4585de658cf8fc561, type: 2}
   accent: {r: 1.1796079, g: 0.8031373, b: 1.6, a: 1.6}

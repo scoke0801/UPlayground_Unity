@@ -37,7 +37,7 @@ MonoBehaviour:
     motions:
     - id: c6f6cea031ed4572b4b10f7d6abe6311
       motionName: DK_Sweep
-      motionClip: {fileID: 8993902097722301239, guid: e4a5ef6cadb5b0b4a9bf1294be2bf3ed, type: 3}
+      motionClip: {fileID: 7400000, guid: d24e2465e1df0e44fba67ad4255add5e, type: 2}
       markers: []
       clipStartTime: 1.2
       clipEndTime: 3.4
@@ -55,8 +55,8 @@ MonoBehaviour:
     - rid: 1001
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 1
-        endTime: 1.1666666666666667
+        startTime: 1.0666667
+        endTime: 1.2333333
         timeLink:
           enabled: 0
           mode: 0
@@ -90,10 +90,10 @@ MonoBehaviour:
           capsuleHeight: 4
           worldPosition: {x: 0, y: 0, z: 0}
     - rid: 1002
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      type: {class: BladeWakeEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 0.8666666666666667
-        endTime: 1.3666666666666667
+        startTime: 0.8666667
+        endTime: 1.3666667
         timeLink:
           enabled: 0
           mode: 0
@@ -106,14 +106,4 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 6686376882202060862, guid: 2db1519b1587c1447a7e1b346152c86c, type: 3}
-        preparedWindup:
-          rid: -2
-        spawnPointName: Blade_Wake
-        offset: {x: 0, y: 0, z: 0}
-        rotationOffset: {x: 0, y: 0, z: 0}
-        attachToTarget: 1
-        useSpawnRotation: 1
-        destroyOnFinish: 1
-    - rid: -2
-      type: {class: , ns: , asm: }
+        profile: {fileID: 11400000, guid: 30fa2b76c5895664cba3e5b857863b45, type: 2}

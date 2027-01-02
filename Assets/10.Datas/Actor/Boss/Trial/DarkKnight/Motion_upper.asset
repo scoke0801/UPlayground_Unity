@@ -16,7 +16,7 @@ MonoBehaviour:
     schemaVersion: 1
     motionSetName: Trial.DarkKnight.Upper
     sections:
-    - id: section_647c1daea442493880141906ba4472ff
+    - id: section_98e567f257044d0e947fb8de70d8556c
       displayName: Main
       startTime: 0
       defaultNextId: 
@@ -37,19 +37,27 @@ MonoBehaviour:
     motions:
     - id: attack
       motionName: "\uC62C\uB824\uBCA0\uAE30"
-      motionClip: {fileID: 8993902097722301239, guid: a854eee385eabee479bcf700fc74e779, type: 3}
+      motionClip: {fileID: 7400000, guid: a18dfd4e081488b4b900de50a5741996, type: 2}
       markers: []
-      clipStartTime: -1
-      clipEndTime: -1
-      playbackSpeed: 3
+      clipStartTime: 1.7666667
+      clipEndTime: 4.4333334
+      playbackSpeed: 1.4981273
       events: []
     internalBlendDuration: 0.1
     baseLayerIndex: 0
-    globalEvents: []
+    globalEvents:
+    - rid: 958012201807380651
     layers: []
   cues:
   - start: 0
     warn: 0.89
+  forwardTravel:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  swordSeals: 1
   fatigue: {fileID: 11400000, guid: 50bc5ae347c41d746bcc9dab529bea67, type: 2}
   call: {fileID: 8300000, guid: 7405294b42bae7b4b9ba129d8795f273, type: 3}
   impact: {fileID: 8300000, guid: aa26184f236358f469c7ea28b6636394, type: 3}
@@ -65,7 +73,7 @@ MonoBehaviour:
   jetMuzzle: {x: 0, y: 0}
   jetVolume: 0
   jetWidth: 0
-  fieldMaterial: {fileID: 2100000, guid: 1d97e9b4080f2b3448b03fcb66b2ccc3, type: 2}
+  fieldMaterial: {fileID: 2100000, guid: 76a97173fe6975d48ac36c5036d5ed4a, type: 2}
   stoneMaterial: {fileID: 2100000, guid: e3afc0c2ff87d4b408909bf3c985bf35, type: 2}
   stone: {fileID: 4300000, guid: dec449388d986cb4585de658cf8fc561, type: 2}
   accent: {r: 1.1796079, g: 0.8031373, b: 1.6, a: 1.6}
@@ -74,4 +82,22 @@ MonoBehaviour:
   effect: 
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 958012201807380651
+      type: {class: BladeWakeEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.7565
+        endTime: 1.09025
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        profile: {fileID: 11400000, guid: 30fa2b76c5895664cba3e5b857863b45, type: 2}

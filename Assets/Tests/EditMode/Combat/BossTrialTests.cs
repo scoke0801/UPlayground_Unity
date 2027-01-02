@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 using UPlayGround.Data.Combat;
 
 namespace UPlayGround.Combat.Tests
@@ -200,6 +202,261 @@ namespace UPlayGround.Combat.Tests
                 Assert.AreEqual(1ul,gauge.ExposureSequence);
             }
             finally { Object.DestroyImmediate(go); }
+        }
+
+        const string DuelFolder="Assets/10.Datas/Actor/Boss/Trial/DarkKnight/";
+        static BossPatternMotion Timeline(string id) =>
+            AssetDatabase.LoadAssetAtPath<BossPatternMotion>(DuelFolder+"Motion_"+id+".asset");
+
+        [TestCase("intercept2",2)]
+        [TestCase("intercept3",3)]
+        public void OneClenchReleasesBeforeFirstShot(string id,int count)
+        {
+            var p=Field("DarkKnight",id);
+            var m=Timeline(id);
+            var clip=m.motionSet.motions[0].motionClip;
+            Assert.AreEqual(DuelMove.Intercept,p.duel);
+            Assert.AreEqual(count,p.count);
+            Assert.AreEqual(0,m.forwardTravel.length);
+            Assert.AreEqual(p.commit,m.cues[0].start-p.required,.001f);
+            Assert.Greater(p.commit,.4f);
+            Assert.AreEqual(p.commit+p.recovery,clip.length,.02f);
+            Assert.Less(clip.length,m.cues[0].start);
+            foreach(string finger in new[]{"Thumb","Index","Middle","Ring","Little"})
+            {
+                var curve=AnimationUtility.GetEditorCurve(clip,EditorCurveBinding.FloatCurve("",typeof(Animator),
+                    "LeftHand."+finger+".2 Stretched"));
+                Assert.NotNull(curve);
+                Assert.Less(curve.Evaluate(p.commit),-.5f);
+                Assert.Greater(curve.Evaluate(p.commit*.5f),.45f);
+                Assert.AreEqual(curve.Evaluate(0),curve.Evaluate(clip.length),.01f);
+            }
+        }
+
+        [TestCase("volley")]
+        [TestCase("intercept2")]
+        [TestCase("intercept3")]
+        public void CastWalkOnlyMovesLegs(string id)
+        {
+            var p=Field("DarkKnight",id);
+            var map=AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet>(DuelFolder+"Motions.asset");
+            var walk=map.actionWalk;
+            Assert.Greater(p.reach,walk.minSpeed);
+            Assert.Greater(p.speed,0);
+            Assert.AreEqual(8,walk.steps.Length);
+            foreach(var step in walk.steps)
+            {
+                Assert.IsTrue(step.clip.isLooping && step.clip.isHumanMotion);
+                Assert.Greater(step.Distance,0);
+            }
+            foreach(var part in new[]{AvatarMaskBodyPart.LeftLeg,AvatarMaskBodyPart.RightLeg})
+                Assert.IsTrue(walk.mask.GetHumanoidBodyPartActive(part));
+            foreach(var part in new[]{AvatarMaskBodyPart.Root,AvatarMaskBodyPart.Body,AvatarMaskBodyPart.Head,
+                AvatarMaskBodyPart.LeftArm,AvatarMaskBodyPart.RightArm,AvatarMaskBodyPart.LeftFingers,AvatarMaskBodyPart.RightFingers})
+                Assert.IsFalse(walk.mask.GetHumanoidBodyPartActive(part));
+        }
+
+        [TestCase("intercept3")]
+        [TestCase("volley")]
+        public void ForwardStepKeepsCastPose(string id)
+        {
+            var motion=Timeline(id);
+            var map=AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet>(DuelFolder+"Motions.asset");
+            var walk=map.actionWalk;
+            var step=walk.steps[0];
+            var actor=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/03.Prefabs/Actor/Monster/Trials/Trial_DarkKnight.prefab"));
+            var graph=PlayableGraph.Create("시전과 옆걸음 분리 검사");
+            try
+            {
+                var animator=actor.GetComponentInChildren<Animator>();
+                animator.applyRootMotion=false;
+                animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+                var hand=animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                var foot=animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+                var right=animator.GetBoneTransform(HumanBodyBones.RightFoot);
+                var blade=System.Array.Find(animator.GetComponentsInChildren<Transform>(true),t=>t.name=="Blade_Tip");
+                graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                var cast=AnimationClipPlayable.Create(graph,motion.motionSet.motions[0].motionClip);
+                var legs=AnimationClipPlayable.Create(graph,step.clip);
+                legs.SetApplyFootIK(true);
+                var mixer=AnimationLayerMixerPlayable.Create(graph,2);
+                mixer.ConnectInput(0,cast,0,1);
+                mixer.ConnectInput(1,legs,0,0);
+                mixer.SetLayerMaskFromAvatarMask(1,walk.mask);
+                AnimationPlayableOutput.Create(graph,"시전",animator).SetSourcePlayable(mixer);
+                graph.Play();
+                graph.Evaluate(0);
+                cast.SetTime(id=="volley"?motion.cues[0].Impact-motion.flight:Field("DarkKnight",id).commit);
+                graph.Evaluate(0);
+                var tip=blade.position;
+                var fist=hand.position;
+                mixer.SetInputWeight(1,1);
+                float stride=0;
+                var start=Vector3.zero;
+                for(int i=0;i<12;i++)
+                {
+                    legs.SetTime(step.SampleTime(i/12f)*step.clip.length);
+                    graph.Evaluate(0);
+                    if(i==0) start=foot.position;
+                    stride=Mathf.Max(stride,Vector3.Distance(start,foot.position));
+                    Assert.Greater(Vector3.Dot(right.position-foot.position,actor.transform.right),0f);
+                    Assert.Less(Vector3.Distance(tip,blade.position),.01f);
+                    Assert.Less(Vector3.Distance(fist,hand.position),.01f);
+                }
+                Assert.Greater(stride,.1f);
+            }
+            finally
+            {
+                graph.Destroy();
+                Object.DestroyImmediate(actor);
+            }
+        }
+
+        // SampleAnimation과 제자리 재생의 루트 회전 처리 차이까지 검사한다.
+        [TestCase("volley")]
+        [TestCase("skewer")]
+        public void CommandBladeFacesTheLockedLane(string id)
+        {
+            var m=Timeline(id);
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Actor/Monster/Trials/Trial_DarkKnight.prefab");
+            var actor=Object.Instantiate(prefab);
+            var graph=PlayableGraph.Create("검끝 방향 검사");
+            try
+            {
+                var animator=actor.GetComponentInChildren<Animator>();
+                animator.applyRootMotion=false;
+                animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+                var bones=animator.GetComponentsInChildren<Transform>(true);
+                var tip=System.Array.Find(bones,t=>t.name=="Blade_Tip");
+                var guard=System.Array.Find(bones,t=>t.name=="Blade_Base");
+                graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                var clip=AnimationClipPlayable.Create(graph,m.motionSet.motions[0].motionClip);
+                AnimationPlayableOutput.Create(graph,"지휘",animator).SetSourcePlayable(clip);
+                graph.Play();
+                graph.Evaluate(0);
+                foreach(var cue in m.cues)
+                {
+                    clip.SetTime(cue.Impact-m.flight);
+                    graph.Evaluate(0);
+                    var axis=actor.transform.InverseTransformDirection(tip.position-guard.position).normalized;
+                    Assert.Less(Vector3.Angle(axis,Vector3.forward),9f,axis.ToString("F3"));
+                    if(id=="volley")
+                    {
+                        var shoulder=animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
+                        var elbow=animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
+                        var hand=animator.GetBoneTransform(HumanBodyBones.RightHand);
+                        Assert.Less(Mathf.Abs(hand.position.y-shoulder.position.y),.08f);
+                        Assert.Less(Mathf.Abs(elbow.position.y-shoulder.position.y),.09f);
+                        Assert.Greater(Vector3.Dot(hand.position-shoulder.position,actor.transform.forward),.45f);
+                    }
+                }
+            }
+            finally
+            {
+                graph.Destroy();
+                Object.DestroyImmediate(actor);
+            }
+        }
+
+        [TestCase("volley")]
+        [TestCase("skewer")]
+        public void FlightHasNoEarlyHitOrDamagePastTheMark(string id)
+        {
+            var f=Field("DarkKnight",id).fields[0];
+            var axis=Vector3.forward;
+            Assert.IsFalse(f.CrossesLane(axis*4.01f,axis,3,4));
+            Assert.IsFalse(f.CrossesLane(axis*2.99f,axis,3,4));
+            Assert.IsTrue(f.CrossesLane(axis*3.5f+Vector3.right*(f.radius-.01f),axis,3,4));
+            Assert.IsFalse(f.CrossesLane(axis*3.5f+Vector3.right*f.radius,axis,3,4));
+            Assert.IsFalse(f.CrossesLane(axis*f.length,axis,0,f.length+1));
+        }
+
+        [Test] public void VolleyLaunchMatchesPointAndEachSwordHasItsOwnFlight()
+        {
+            var p=Field("DarkKnight","volley");
+            var m=Timeline("volley");
+            Assert.AreEqual(DuelMove.Volley,p.duel);
+            Assert.AreEqual(.24f,m.cues[0].Impact-m.flight-p.commit,.001f);
+            Assert.AreEqual(0,m.forwardTravel.length);
+            var clip=m.motionSet.motions[0].motionClip;
+            Assert.AreNotSame(clip,Timeline("intercept2").motionSet.motions[0].motionClip);
+            Assert.That(clip.length,Is.GreaterThanOrEqualTo(p.limit));
+            Assert.IsTrue(clip.isHumanMotion);
+            for(int i=0;i<m.cues.Length;i++)
+            {
+                Assert.Greater(m.cues[i].warn,m.flight);
+                if(i>0) Assert.Greater(m.cues[i].Impact,m.cues[i-1].Impact);
+                Assert.AreEqual(FieldShape.Line,p.fields[i].shape);
+            }
+        }
+
+        [Test] public void ChargePlantsOneFootWhileTheOtherStepsBack()
+        {
+            var m=Timeline("muster");
+            var clip=m.motionSet.motions[0].motionClip;
+            float duration=m.cues[0].Impact;
+            Assert.Less(m.forwardTravel.Evaluate(duration),-.5f);
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Actor/Monster/Trials/Trial_DarkKnight.prefab");
+            var actor=Object.Instantiate(prefab);
+            var graph=PlayableGraph.Create("충전 발 접지 검사");
+            try
+            {
+                var animator=actor.GetComponentInChildren<Animator>();
+                animator.applyRootMotion=false;
+                animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+                graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                var step=AnimationClipPlayable.Create(graph,clip);
+                step.SetApplyFootIK(true);
+                AnimationPlayableOutput.Create(graph,"후퇴",animator).SetSourcePlayable(step);
+                graph.Play();
+                graph.Evaluate(0);
+                var left=animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+                var right=animator.GetBoneTransform(HumanBodyBones.RightFoot);
+                Vector3 Sample(Transform foot,float t)
+                {
+                    step.SetTime(t);
+                    graph.Evaluate(0);
+                    return actor.transform.InverseTransformPoint(foot.position)+Vector3.forward*m.forwardTravel.Evaluate(t);
+                }
+                Vector3 back=Sample(left,duration),front=Sample(right,0);
+                for(int i=0;i<=30;i++)
+                {
+                    float t=i*duration/30;
+                    float slip=i<15?Vector3.Distance(Sample(right,t),front):Vector3.Distance(Sample(left,t),back);
+                    Assert.Less(slip,.018f,$"지지발 이동 {t:F3}초");
+                }
+                Assert.Greater(Sample(left,duration*.26f).y-back.y,.08f);
+                Assert.Greater(Sample(right,duration*.74f).y-front.y,.08f);
+            }
+            finally
+            {
+                graph.Destroy();
+                Object.DestroyImmediate(actor);
+            }
+        }
+
+        [Test] public void DuelCommitmentsHaveDistinctRecoveryAndReach()
+        {
+            var data=AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Enemy.EnemyBehaviorSO>(DuelFolder+"Behavior.asset");
+            var sweep=Field("DarkKnight","sweep");
+            Assert.IsTrue(sweep.UsesBlade);
+            Assert.LessOrEqual(sweep.opening+data.actionDelayMax+data.missActionDelayPenaltyMax,.8f);
+            Assert.GreaterOrEqual(Field("DarkKnight","judge").opening,1.6f);
+            Assert.AreEqual(3,Field("DarkKnight","palm").pressureHits);
+            Assert.LessOrEqual(Field("DarkKnight","muster").recovery+data.actionDelayMax,.3f);
+            foreach(string move in new[]{"dash","blast"})
+            {
+                var m=Timeline(move);
+                var p=Field("DarkKnight",move);
+                float travel=m.forwardTravel.Evaluate(m.cues[0].Impact);
+                Assert.Greater(travel,3f);
+                Assert.Less(p.beyond,p.within);
+            }
+            var field=Timeline("swordField");
+            Assert.AreEqual(field.cues[0].Impact,field.cues[1].Impact);
+            Assert.AreEqual(field.cues[2].Impact,field.cues[3].Impact);
+            Assert.Less(field.cues[4].Impact,field.cues[5].start);
         }
 
         [Test] public void GroundFieldsHaveMatchingStrikeCues()

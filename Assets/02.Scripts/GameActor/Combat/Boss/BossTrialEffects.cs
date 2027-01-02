@@ -15,5 +15,17 @@ namespace UPlayGround.Combat
         public Vector3 palm=new(0,.23f,.53f);
         public float counterSize=.54f, counterOffset=1.08f;
         public float flightHeight=2.12f, silhouetteRadius=.86f;
+
+        [Header("연속 요격")]
+        [ColorUsage(false,true)] public Color seeking=new(2.3f,.61f,.09f), linked=new(.07f,1.85f,1.21f);
+        [ColorUsage(false,true)] public Color rupture=new(2.4f,.075f,.21f);
+        [Min(.01f)] public float coreHeight=.98f, coreExtent=.83f, shatterTime=.38f;
+        public GameObject coreShatter, groundBurst;
+        [Min(.01f)] public float shatterScale=.93f, burstScale=1.52f;
+        [Min(1)] public int impactCapacity=12;
+        public Mesh sphere;
+        public Material plasma, refraction;
+        [Min(.01f)] public float waveRadius=1.56f;
+        [Range(0,.35f)] public float refractionStrength=.16f;
     }
 }

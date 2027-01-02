@@ -4,6 +4,12 @@ using UnityEngine;
 namespace UPlayGround.Data.Combat
 {
     public enum FieldShape { Circle, Ring, Line, Fan }
+    /// <summary>검술과 공중검의 접촉·이동 방식을 정한다. 일반 전장 기술은 None이다.</summary>
+    public enum DuelMove
+    {
+        None, Sweep, Lift, Palm, Combo, Chase, Landing, Thrust, Judgment,
+        Split, Drop, Crown, Eclipse, Charge, Volley, Recall, Intercept
+    }
     public enum FieldAnchor { Caster, Target, Plate, Shelter, Trail, Mirror, Flank, Jaw }
     public enum CounterRule
     {
@@ -20,6 +26,13 @@ namespace UPlayGround.Data.Combat
         public FieldAnchor anchor;
         public float radius, inner, length, angle, yaw, side, forward, height;
         public int phase;
+        // 직선 예고의 양 끝을 넘지 않도록 이번 틱에 검끝이 통과한 길이만 검사한다.
+        public bool CrossesLane(Vector3 delta,Vector3 direction,float from,float to)
+        {
+            float along=Vector3.Dot(delta,direction);
+            return along>=from && along<=to && Contains(delta,direction);
+        }
+
         public bool Contains(Vector3 delta, Vector3 direction)
         {
             if (delta.y >= height) return false;
@@ -37,6 +50,11 @@ namespace UPlayGround.Data.Combat
     public sealed class BossPatternSO : ScriptableObject
     {
         public CounterRule rule;
+        public DuelMove duel;
+        public float commit, contactWindow, bladeRadius, counterWindow;
+        public int pressureHits;
+        public bool IsDuel => duel != DuelMove.None;
+        public bool UsesBlade => duel is DuelMove.Sweep or DuelMove.Lift or DuelMove.Combo or DuelMove.Chase;
         public BreathSettings jet;
         public Vector2 coreStart, coreEnd;
         public StrikeField[] fields;

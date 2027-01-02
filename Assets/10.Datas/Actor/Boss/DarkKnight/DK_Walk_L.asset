@@ -37,7 +37,7 @@ MonoBehaviour:
     motions:
     - id: 4d557873b1cf40369dc8573678d6ba4f
       motionName: DK_Walk_L
-      motionClip: {fileID: 8993902097722301239, guid: 58c2a688744f0b84c8fd5e5056520184, type: 3}
+      motionClip: {fileID: 7400000, guid: cd039f86f79fb204db881f3e030b00a2, type: 2}
       markers: []
       clipStartTime: -1
       clipEndTime: -1

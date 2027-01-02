@@ -16,7 +16,7 @@ MonoBehaviour:
     schemaVersion: 1
     motionSetName: Trial.DarkKnight.Palm
     sections:
-    - id: section_d9fad874d0734f92b53571cb868ded44
+    - id: section_d73527dc534143dabbb9c8a483aa9fc7
       displayName: Main
       startTime: 0
       defaultNextId: 
@@ -37,11 +37,11 @@ MonoBehaviour:
     motions:
     - id: attack
       motionName: "\uC7A5\uD0C0"
-      motionClip: {fileID: 8993902097722301239, guid: e4a5ef6cadb5b0b4a9bf1294be2bf3ed, type: 3}
+      motionClip: {fileID: 8993902097722301239, guid: 8058eba25be0f53458dfc04d89e8848b, type: 3}
       markers: []
-      clipStartTime: -1
-      clipEndTime: -1
-      playbackSpeed: 3
+      clipStartTime: 1.4333333
+      clipEndTime: 2.7
+      playbackSpeed: 1.6410257
       events: []
     internalBlendDuration: 0.1
     baseLayerIndex: 0
@@ -49,7 +49,41 @@ MonoBehaviour:
     layers: []
   cues:
   - start: 0
-    warn: 0.68
+    warn: 0.65
+  forwardTravel:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.4355
+      value: 0
+      inSlope: 0.6293707
+      outSlope: 0.6293707
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.65
+      value: 0.27
+      inSlope: 1.2587414
+      outSlope: 1.2587414
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  swordSeals: 1
   fatigue: {fileID: 11400000, guid: 50bc5ae347c41d746bcc9dab529bea67, type: 2}
   call: {fileID: 8300000, guid: 7405294b42bae7b4b9ba129d8795f273, type: 3}
   impact: {fileID: 8300000, guid: aa26184f236358f469c7ea28b6636394, type: 3}
@@ -65,7 +99,7 @@ MonoBehaviour:
   jetMuzzle: {x: 0, y: 0}
   jetVolume: 0
   jetWidth: 0
-  fieldMaterial: {fileID: 2100000, guid: 1d97e9b4080f2b3448b03fcb66b2ccc3, type: 2}
+  fieldMaterial: {fileID: 2100000, guid: 76a97173fe6975d48ac36c5036d5ed4a, type: 2}
   stoneMaterial: {fileID: 2100000, guid: e3afc0c2ff87d4b408909bf3c985bf35, type: 2}
   stone: {fileID: 4300000, guid: dec449388d986cb4585de658cf8fc561, type: 2}
   accent: {r: 1.1796079, g: 0.8031373, b: 1.6, a: 1.6}

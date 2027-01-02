@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Field_palm
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.BossPatternSO
   rule: 0
+  duel: 3
+  commit: 0
+  contactWindow: 0.12
+  bladeRadius: 0.54
+  counterWindow: 1.35
+  pressureHits: 3
   jet:
     upper: 
     lower: 
@@ -40,7 +46,7 @@ MonoBehaviour:
   fields:
   - shape: 3
     anchor: 0
-    radius: 3.3
+    radius: 2.35
     inner: 0
     length: 0
     angle: 102
@@ -54,13 +60,13 @@ MonoBehaviour:
   required: 1
   decay: 0
   offset: 3.5
-  limit: 0.68
+  limit: 0.65
   returnTime: 0
   launchHeight: 0
   arcRise: 0
   arcFall: 0
-  recovery: 0.45
-  opening: 0.68
+  recovery: 0.36
+  opening: 1.6
   flinch: 0
   exposure: 1.15
   heal: 0
@@ -80,7 +86,7 @@ MonoBehaviour:
   after: 
   helper: {fileID: 0}
   spread: 0
-  priority: 0
+  priority: 100
   brood: 0
   hatch: 0
   capacity: 6
@@ -89,6 +95,6 @@ MonoBehaviour:
   heatRequired: 0
   first: 0
   beyond: 0
-  within: 0
+  within: 2.35
   rearSpace: 0
   late: 0.3

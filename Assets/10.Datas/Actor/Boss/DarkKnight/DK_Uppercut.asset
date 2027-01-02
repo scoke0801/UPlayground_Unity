@@ -37,9 +37,9 @@ MonoBehaviour:
     motions:
     - id: 77d43bc023174f68be1ccb2807cb8087
       motionName: DK_Uppercut
-      motionClip: {fileID: 8993902097722301239, guid: a854eee385eabee479bcf700fc74e779, type: 3}
+      motionClip: {fileID: 7400000, guid: a18dfd4e081488b4b900de50a5741996, type: 2}
       markers: []
-      clipStartTime: 1.6666666666666667
+      clipStartTime: 1.6666666
       clipEndTime: 4.5
       playbackSpeed: 1
       events: []
@@ -55,8 +55,8 @@ MonoBehaviour:
     - rid: 1001
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 1.3666666666666667
-        endTime: 1.5333333333333334
+        startTime: 1.4333333
+        endTime: 1.6
         timeLink:
           enabled: 0
           mode: 0
@@ -85,15 +85,15 @@ MonoBehaviour:
           direction: 0
           localOffset: {x: 0, y: 1.05, z: 1.25}
           localEulerAngles: {x: 0, y: 0, z: 0}
-          radius: 1.10
+          radius: 1.1
           boxSize: {x: 10, y: 3, z: 10}
           capsuleHeight: 4
           worldPosition: {x: 0, y: 0, z: 0}
     - rid: 1002
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      type: {class: BladeWakeEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 1.2333333333333334
-        endTime: 1.7333333333333334
+        startTime: 1.2333333
+        endTime: 1.7333333
         timeLink:
           enabled: 0
           mode: 0
@@ -106,14 +106,4 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 6686376882202060862, guid: 2db1519b1587c1447a7e1b346152c86c, type: 3}
-        preparedWindup:
-          rid: -2
-        spawnPointName: Blade_Wake
-        offset: {x: 0, y: 0, z: 0}
-        rotationOffset: {x: 0, y: 0, z: 0}
-        attachToTarget: 1
-        useSpawnRotation: 1
-        destroyOnFinish: 1
-    - rid: -2
-      type: {class: , ns: , asm: }
+        profile: {fileID: 11400000, guid: 30fa2b76c5895664cba3e5b857863b45, type: 2}

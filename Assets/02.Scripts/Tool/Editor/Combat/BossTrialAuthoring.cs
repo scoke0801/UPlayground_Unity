@@ -48,6 +48,7 @@ namespace UPlayGround.Tool.Editor.Combat
         {
             public string name,id,spec;
             public int clip,style;
+            public DuelMove duel;
             public float cd,weight,min,max;
             public bool major,follow;
             public Beat[] fields;
@@ -183,6 +184,17 @@ namespace UPlayGround.Tool.Editor.Combat
             behavior.combatMovement.territoryRadius=36f;
             behavior.actionDelayMin=.42f;
             behavior.actionDelayMax=.82f;
+            if(e.list.Any(m=>m.duel!=DuelMove.None))
+            {
+                // 대련 검술은 패턴 회복에 반격 시간을 이미 포함한다.
+                behavior.actionDelayMin=.04f;
+                behavior.actionDelayMax=.08f;
+                behavior.missActionDelayPenaltyMin=behavior.missActionDelayPenaltyMax=0;
+                behavior.comboPressureDelayMin=.04f;
+                behavior.comboPressureDelayMax=.08f;
+                behavior.optimalCombatDistance=2.2f;
+                behavior.circleDuration=.8f;
+            }
             behavior.phases=new[] {
                 new BehaviorPhase {phaseName="Final", hpThreshold=e.phases[1]},
                 new BehaviorPhase {phaseName="Shift", hpThreshold=e.phases[0]},
@@ -329,6 +341,18 @@ namespace UPlayGround.Tool.Editor.Combat
                 phase.damage=b.dmg*.025f;
                 phase.poiseDamage=move.major?38:20;
                 phase.reactionType=b.dmg>=1300?AttackReactionType.Knockdown:AttackReactionType.Heavy;
+                if(pattern.IsDuel)
+                {
+                    var reactionData=phase.reactionProfile;
+                    reactionData.useManualOverride=true;
+                    var feedback=reactionData.manualOverride;
+                    feedback.overrideHitStop=true;
+                    feedback.hitStopDuration=pattern.major?.052f:.033f;
+                    feedback.hitStopScale=.12f;
+                    feedback.overrideCamera=true;
+                    feedback.cameraShakeAmplitude=pattern.major?.28f:.15f;
+                    feedback.cameraShakeDuration=pattern.major?.16f:.09f;
+                }
                 phase.targetingRange=pattern.fields[i].radius;
                 phase.impactOffset=Vector3.zero;
                 phase.projectileDefinition=null;
@@ -337,7 +361,8 @@ namespace UPlayGround.Tool.Editor.Combat
             var timeline=Produce(folder+"Motion_"+move.id+".asset",ScriptableObject.CreateInstance<BossPatternMotion>);
             timeline.fatigue=reaction;
             timeline.cues=move.fields.Select(b=>new StrikeCue{start=b.start,warn=b.warn}).ToArray();
-            timeline.fieldMaterial=field;
+            timeline.fieldMaterial=pattern.rule==CounterRule.Intercept
+                ? Load<Material>(Looks+"EclipseIntercept.mat") : field;
             timeline.stone=mesh;
             timeline.stoneMaterial=stone;
             timeline.call=Load<AudioClip>(Audio+(move.major?e.key:"Snap")+".ogg");
@@ -355,10 +380,16 @@ namespace UPlayGround.Tool.Editor.Combat
             if(pattern.rule==CounterRule.Breath) BindBreath(timeline,e.key);
             ColorUtility.TryParseHtmlString("#"+e.color,out var accent);
             timeline.accent=accent*1.6f;
+            if(pattern.IsDuel)
+            {
+                AuthorDuel(timeline,pattern,map,folder,key,move.name,source,Load<ActorDefinitionSO>(e.source).prefab);
+                map.SetAbilityMotionAsset(info.motionKey,timeline);
+                return ability;
+            }
             bool pose=Pose(e.key,move.id)!=null;
-            var clip=e.key=="DarkKnight"?source:_polish && !toss && !pose && timeline.motionSet?.motions?.Count>0?
+            var clip=_polish && !toss && !pose && timeline.motionSet?.motions?.Count>0?
                 timeline.motionSet.motions[0].motionClip:BakeClip(folder,source,move.style);
-            if(e.key!="DarkKnight") PolishPose(e.key,clip,move.id,null,0,clip.length);
+            PolishPose(e.key,clip,move.id,null,0,clip.length);
             if(toss)clip=Plant(folder,clip,pose);
             if(pattern.rule==CounterRule.Lure)RaiseFlight(clip,source);
             var profile=_bake.profiles[move.style];

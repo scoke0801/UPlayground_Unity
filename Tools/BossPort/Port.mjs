@@ -131,34 +131,34 @@ put('stormGrid',multi(18,i=>disk(2,1.38,(Math.floor(i/9)+(i%2))%2*1.39,4,(i%3-1)
 put('shortCircuit',[line(2.55,17,1.01,0,90,-8.5,0,4),line(2.3,18,.82,1.07,0,0,-9,4)]);
 put('sparkCross',[line(2.44,18,1.06,0,45,-6,-6,4),line(2.44,18,.68,.78,-45,6,-6,4)]);
 put('lightningRod',[disk(1.65,.91),disk(1.91,.8,1.09,4),disk(2.15,.74,1.95)]);
-put('skewer',[line(1.85,9,.83)]);
+put('skewer',[line(1.85,9,1.15)],'Avoid',{commit:.48,first:true,launchHeight:1.25});
 put('rift',[line(2.75,16,1.33),...split(3.15,1.75)]);
-put('knight.plunge',[disk(3.95,1.85)]);
-put('crown',multi(6,i=>line(1.25,12,1.46,.18*i,60*i,0,0,4)),'Avoid',{radius:1.4,opening:2.85});
-put('eclipse',[ring(2,12,1.81),disk(4,.9,1.86,0)],'Avoid',{radius:1.3,opening:3});
-put('volley',multi(6,i=>line(1.65,19,.76,.48+i*.45,i%2?12:-12,i%2?-2.3:2.3)),'Volley');
-put('sweep',[fan(143,4.9,.79)],'Avoid',{clip:0});
-put('upper',[fan(70,5.1,.89)],'Avoid',{clip:1});
-put('judge',[disk(4.4,1.23,0,0)],'Avoid',{clip:2});
-put('palm',[fan(102,3.3,.68)]);
-put('dash',[line(2.2,14,.81)]);
-put('blast',[line(3.1,12,1.03),disk(4.1,.79,1.11,4)]);
-put('fury',[fan(203,6,.9),fan(203,6,.71,.83,40),disk(7,1,1.58,0)]);
+put('knight.plunge',[disk(3.95,1.38,.35)],'Avoid',{launchHeight:5});
+put('crown',multi(6,i=>line(1.25,12,1.46,.18*i,60*i,0,0,4)),'Avoid',{radius:1.4,offset:1,launchHeight:4.6,opening:1.95});
+put('eclipse',[ring(2,12,1.81),disk(4,.9,1.86,0)],'Avoid',{radius:1.3,opening:2.05,priority:90});
+put('volley',multi(6,i=>line(1.34,16,1.26,i*.44,0,(i%2?1:-1)*(1+i/2*.18),.32)),'Volley',{commit:.54,launchHeight:1.58,opening:.64});
+put('sweep',[fan(143,2.5,.79)],'Avoid',{clip:0});
+put('upper',[fan(70,2.55,.89)],'Avoid',{clip:1});
+put('judge',[disk(4.4,1.23,0,0,0,1.45)],'Avoid',{clip:2,opening:1.6,major:true});
+put('palm',[fan(102,2.35,.65)],'Avoid',{pressureHits:3,priority:100,opening:1.6,within:2.35});
+put('dash',[fan(98,6,1.16)],'Avoid',{beyond:3.55,within:6,after:'skewer'});
+put('blast',[disk(3.25,1.38,0,0,0,1.25)],'Avoid',{beyond:4,within:7,major:true,opening:1.75});
+put('fury',[fan(102,2.5,.8),fan(165,2.8,.51,.8),fan(160,2.8,.76,1.31)],'Avoid',{major:true,opening:1.65,maxHp:.6});
 const arc=[0,4,1,3,2].map((p,i)=>{
  const a=(57+61.5*p)*Math.PI/180;
- return disk(1.38,1.61,.36+.12*i,4,3.7*Math.sin(a),3.7*Math.cos(a),640);
+ return disk(1.38,[1.10,1.10,1.58,1.58,2.06][i],0,4,3.7*Math.sin(a),-3.7*Math.cos(a),640);
 });
-put('swordField',[...arc,disk(1.95,1.87,1.08,1,0,0,1080)],'Recall',
+put('swordField',[...arc,disk(1.95,.70,2.35,1,0,0,1080)],'Recall',
  {radius:regalia.pickup,required:regalia.active,returnTime:regalia.carried,flinch:.15,exposure:regalia.stagger,opening:.9,recovery:.9,clip:2});
 for(const wave of regalia.interceptions){
  const {lock,overlap,hp,count}=wave;
- const gap=lock+.84-overlap;
- const rays=multi(count,k=>({...line(1.16,18,.84,k*gap+lock),dmg:920}));
- const bombs=multi(count,k=>({...disk(2.6,.85,k*gap+lock+.84,0,0,0,850),height:.55}));
+ const gap=lock+.84-overlap,clench=.65;
+ const rays=multi(count,k=>({...line(1.16,18,.84,clench+k*gap+lock),dmg:920}));
+ const bombs=multi(count,k=>({...disk(2.6,.85,clench+k*gap+lock+.84,0,0,0,850),height:.55}));
  put('intercept'+count,[...rays,...bombs],'Intercept',{count,required:lock,once:true,maxHp:hp,opening:.55,recovery:.55,
-  speed:2.7,reach:1.7,radius:.49,offset:5,coreStart:{x:2.25,y:3.6},coreEnd:{x:1.45,y:1.45},clip:2});
+  commit:clench,speed:0,reach:0,radius:.49,offset:5,coreStart:{x:2.25,y:3.6},coreEnd:{x:1.45,y:1.45},clip:2});
 }
-put('muster',[disk(1,.75,0,0,0,0,0),disk(1,.68,.75,0,0,0,0),disk(1,.70,1.43,0,0,0,0)],'Muster',{reach:5.2,offset:6.4,count:2,speed:7,clip:2});
+put('muster',[disk(1,.75,0,0,0,0,0),disk(1,.68,.75,0,0,0,0),disk(1,.70,1.43,0,0,0,0)],'Muster',{reach:0,offset:0,count:2,speed:0,clip:2,recovery:.14});
 for(let key of ['dive','silkRush'])Object.assign(written[key],{speed:16,offset:3.4,reach:13,realStun:true,returnTime:1.15,limit:5.2});
 Object.assign(written.twinBloom,{recovery:3,speed:11,returnTime:1.4});
 Object.assign(written.silkRoad,{radius:2.4,offset:3.6,reach:10.5});
@@ -235,6 +235,26 @@ for(const [id,[key,name,path,color,down,hold,clips]] of Object.entries(roster)){
       limit:Math.max(...fields.map(z=>z.start+z.warn)),exposure:1.15,arenaRadius:16,...x,code:m.id,late:phases[1],...decision(id,m,phases)};
  });
  for(const move of list){
+    if(id==='knight'){
+      const order=['','sweep','upper','palm','fury','dash','blast','skewer','judge','rift','plunge','crown','eclipse','muster','volley','swordField','intercept'];
+      move.duel=order.indexOf(move.id.replace(/intercept[23]/,'intercept'));
+      if(move.duel<=0)throw Error(move.id);
+      if(move.id==='volley'||move.id.startsWith('intercept')){
+        move.speed=3.2;
+        move.reach=move.id==='volley'?1.25:1.05;
+      }
+      move.contactWindow=move.id==='upper'?.16:.12;
+      move.bladeRadius=.54;
+      move.counterWindow=1.35;
+      if(move.duel<=5 && move.id!=='palm')move.limit+=move.contactWindow;
+      if(move.id==='palm')move.cd=8;
+      if(move.id==='sweep')move.after='skewer';
+      if(move.id==='dash')move.min=3.55;
+      if(move.id==='upper')move.after='sweep';
+      if(move.id==='swordField')move.recovery=1.1;
+      if(move.opening===2.1)move.opening=1.85;
+      if(!move.major && move.recovery===.45)move.recovery=.36;
+    }
     move.fields.forEach((field,i)=>field.phase=i);
     move.spec=JSON.stringify(move);
  }
@@ -248,7 +268,7 @@ for(const [id,[key,name,path,color,down,hold,clips]] of Object.entries(roster)){
    {name:'접근',priority:820,when:[{condition:'DistanceGreater',value:'optimalCombatDistance'}],do:[{action:'RequestAction',intent:'Chase'}]},
    {name:'거리 확보',priority:815,when:[{condition:'DistanceLessOrEqual',value:'minCombatDistance'}],do:[{action:'RequestAction',intent:'Retreat'}]},
    {name:'횡이동',priority:800,do:[{action:'RequestAction',intent:'KeepDistance'}]}];
- const bt={...base,blackboard:{...base.blackboard,optimalCombatDistance:4.2,minCombatDistance:1.4},id:tree,displayName:name+' 대련',sourceBehaviorSo:root+'Actor/Boss/Trial/'+key+'/Behavior.asset',
+ const bt={...base,blackboard:{...base.blackboard,optimalCombatDistance:id==='knight'?2.2:4.2,minCombatDistance:id==='knight'?1:1.4},id:tree,displayName:name+' 대련',sourceBehaviorSo:root+'Actor/Boss/Trial/'+key+'/Behavior.asset',
    groups:[{...base.groups[0],rules:base.groups[0].rules.filter(r=>!r.name.startsWith('Defy'))},{name:'대련',priority:900,rules}]};
  const file=behavior+tree+'.json';
  if(!fs.existsSync(file)||JSON.stringify(JSON.parse(fs.readFileSync(file)))!==JSON.stringify(bt))fs.writeFileSync(file,JSON.stringify(bt,null,2)+'\n');

@@ -372,6 +372,7 @@ namespace UPlayGround.Tool.Editor.Combat
                 Replace("GA_griffin_03_Attack_3", melee[2]),
                 Remove("GA_griffin_04_Fly_Move"),
                 Remove("GA_griffin_05_Fly_Bolt"),
+                Remove("GA_griffin_06_WingSpin"),
             };
             set.additionalAbilities = new List<GameplayAbilitySO> { rush };
             set.editorMemo = "그리핀 보스. GriffinBossAuthoring으로 재생성한다. 돌풍은 정예 Set에서 상속한다.";

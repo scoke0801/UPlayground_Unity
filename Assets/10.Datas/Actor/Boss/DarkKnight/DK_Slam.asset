@@ -37,10 +37,10 @@ MonoBehaviour:
     motions:
     - id: 0c609d82458d44d0842edad84129d3a1
       motionName: DK_Slam
-      motionClip: {fileID: 8993902097722301239, guid: 4d155ee7d5da4964484abd268ca6817c, type: 3}
+      motionClip: {fileID: 7400000, guid: b68636c0d0c082f40b7be8cf90d2bc4b, type: 2}
       markers: []
-      clipStartTime: 0.6666666666666666
-      clipEndTime: 5.466666666666667
+      clipStartTime: 0.6666667
+      clipEndTime: 5.4666667
       playbackSpeed: 1
       events: []
     internalBlendDuration: 0.1
@@ -57,8 +57,8 @@ MonoBehaviour:
     - rid: 1001
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 1.1
-        endTime: 1.2666666666666666
+        startTime: 1.1666666
+        endTime: 1.3333334
         timeLink:
           enabled: 0
           mode: 0
@@ -87,15 +87,15 @@ MonoBehaviour:
           direction: 0
           localOffset: {x: 0, y: 1.05, z: 1.25}
           localEulerAngles: {x: 0, y: 0, z: 0}
-          radius: 1.40
+          radius: 1.4
           boxSize: {x: 10, y: 3, z: 10}
           capsuleHeight: 4
           worldPosition: {x: 0, y: 0, z: 0}
     - rid: 1002
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      type: {class: BladeWakeEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 0.9666666666666667
-        endTime: 1.4666666666666666
+        startTime: 0.96666664
+        endTime: 1.4666667
         timeLink:
           enabled: 0
           mode: 0
@@ -108,20 +108,12 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 6686376882202060862, guid: 2db1519b1587c1447a7e1b346152c86c, type: 3}
-        preparedWindup:
-          rid: -2
-        spawnPointName: Blade_Wake
-        offset: {x: 0, y: 0, z: 0}
-        rotationOffset: {x: 0, y: 0, z: 0}
-        attachToTarget: 1
-        useSpawnRotation: 1
-        destroyOnFinish: 1
+        profile: {fileID: 11400000, guid: 30fa2b76c5895664cba3e5b857863b45, type: 2}
     - rid: 1003
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 3.2666666666666666
-        endTime: 3.433333333333333
+        startTime: 3.4
+        endTime: 3.5666666
         timeLink:
           enabled: 0
           mode: 0
@@ -148,17 +140,17 @@ MonoBehaviour:
           anchorSampling: 0
           evaluation: 1
           direction: 0
-          localOffset: {x: -0.26, y: 1.05, z: 1.25}
+          localOffset: {x: 0.07, y: 1.05, z: 1.25}
           localEulerAngles: {x: 0, y: 0, z: 0}
-          radius: 1.40
+          radius: 1.4
           boxSize: {x: 10, y: 3, z: 10}
           capsuleHeight: 4
           worldPosition: {x: 0, y: 0, z: 0}
     - rid: 1004
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      type: {class: BladeWakeEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 3.1333333333333333
-        endTime: 3.6333333333333333
+        startTime: 3.1333334
+        endTime: 3.6333334
         timeLink:
           enabled: 0
           mode: 0
@@ -171,14 +163,4 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 6686376882202060862, guid: 2db1519b1587c1447a7e1b346152c86c, type: 3}
-        preparedWindup:
-          rid: -2
-        spawnPointName: Blade_Wake
-        offset: {x: 0, y: 0, z: 0}
-        rotationOffset: {x: 0, y: 0, z: 0}
-        attachToTarget: 1
-        useSpawnRotation: 1
-        destroyOnFinish: 1
-    - rid: -2
-      type: {class: , ns: , asm: }
+        profile: {fileID: 11400000, guid: 30fa2b76c5895664cba3e5b857863b45, type: 2}

@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Field_swordField
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.BossPatternSO
   rule: 19
+  duel: 15
+  commit: 0
+  contactWindow: 0.12
+  bladeRadius: 0.54
+  counterWindow: 1.35
+  pressureHits: 0
   jet:
     upper: 
     lower: 
@@ -46,7 +52,7 @@ MonoBehaviour:
     angle: 0
     yaw: 0
     side: 3.103081
-    forward: 2.0151644
+    forward: -2.0151644
     height: 3
     phase: 0
   - shape: 0
@@ -57,7 +63,7 @@ MonoBehaviour:
     angle: 0
     yaw: 0
     side: -3.103081
-    forward: 2.0151644
+    forward: -2.0151644
     height: 3
     phase: 1
   - shape: 0
@@ -68,7 +74,7 @@ MonoBehaviour:
     angle: 0
     yaw: 0
     side: 3.2516234
-    forward: -1.7654874
+    forward: 1.7654874
     height: 3
     phase: 2
   - shape: 0
@@ -79,7 +85,7 @@ MonoBehaviour:
     angle: 0
     yaw: 0
     side: -3.2516234
-    forward: -1.7654874
+    forward: 1.7654874
     height: 3
     phase: 3
   - shape: 0
@@ -90,7 +96,7 @@ MonoBehaviour:
     angle: 0
     yaw: 0
     side: 4.531193e-16
-    forward: -3.7
+    forward: 3.7
     height: 3
     phase: 4
   - shape: 0
@@ -109,12 +115,12 @@ MonoBehaviour:
   required: 3
   decay: 0
   offset: 3.5
-  limit: 2.95
+  limit: 3.05
   returnTime: 4
   launchHeight: 0
   arcRise: 0
   arcFall: 0
-  recovery: 0.9
+  recovery: 1.1
   opening: 0.9
   flinch: 0.15
   exposure: 0.35

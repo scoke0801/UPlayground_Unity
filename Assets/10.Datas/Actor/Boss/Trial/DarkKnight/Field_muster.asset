@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Field_muster
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.BossPatternSO
   rule: 21
+  duel: 13
+  commit: 0
+  contactWindow: 0.12
+  bladeRadius: 0.54
+  counterWindow: 1.35
+  pressureHits: 0
   jet:
     upper: 
     lower: 
@@ -75,20 +81,20 @@ MonoBehaviour:
   height: 0
   required: 1
   decay: 0
-  offset: 6.4
+  offset: 0
   limit: 2.13
   returnTime: 0
   launchHeight: 0
   arcRise: 0
   arcFall: 0
-  recovery: 0.45
+  recovery: 0.14
   opening: 0.68
   flinch: 0
   exposure: 1.15
   heal: 0
   wallStun: 0
-  speed: 7
-  reach: 5.2
+  speed: 0
+  reach: 0
   acceleration: 0
   arenaRadius: 16
   count: 2

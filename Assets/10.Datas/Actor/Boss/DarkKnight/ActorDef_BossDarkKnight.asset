@@ -34,7 +34,7 @@ MonoBehaviour:
   elementalAdvantageMultiplier: 1.25
   abilitySet: {fileID: 11400000, guid: 2707c86e947d47dc84601bc0bbde14df, type: 2}
   combatDefensePolicy: {fileID: 0}
-  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  combatReactionPolicy: {fileID: 11400000, guid: a2dd28f89f46be84cbf06fc4ea197b9e, type: 2}
   behaviorData: {fileID: 11400000, guid: 11725f7061ba4733b2dd3bbfcd3a9517, type: 2}
   npcData: {fileID: 0}
   dropTable: {fileID: 0}

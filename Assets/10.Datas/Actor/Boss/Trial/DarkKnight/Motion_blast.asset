@@ -16,7 +16,7 @@ MonoBehaviour:
     schemaVersion: 1
     motionSetName: Trial.DarkKnight.Blast
     sections:
-    - id: section_05cae254c3b944c98667bf8e6369a48f
+    - id: section_487871daf6284b77ba8172cef1700f9a
       displayName: Main
       startTime: 0
       defaultNextId: 
@@ -37,27 +37,78 @@ MonoBehaviour:
     motions:
     - id: attack
       motionName: "\uB3CC\uC9C4 \uD3ED\uBC1C"
-      motionClip: {fileID: 8993902097722301239, guid: e4a5ef6cadb5b0b4a9bf1294be2bf3ed, type: 3}
+      motionClip: {fileID: 8993902097722301239, guid: b364617cbf733704cbeb821403dc6e35, type: 3}
       markers: []
-      clipStartTime: -1
-      clipEndTime: -1
-      playbackSpeed: 2.2783172
+      clipStartTime: 0
+      clipEndTime: 3.3333333
+      playbackSpeed: 1.4009662
       events: []
     internalBlendDuration: 0.1
     baseLayerIndex: 0
-    globalEvents: []
+    globalEvents:
+    - rid: 958012201807380653
     layers: []
   cues:
   - start: 0
-    warn: 1.03
-  - start: 1.11
-    warn: 0.79
+    warn: 1.38
+  forwardTravel:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 3.488372
+      outSlope: 3.488372
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.5934
+      value: 2.07
+      inSlope: 3.2387514
+      outSlope: 3.2387514
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.035
+      value: 3.39
+      inSlope: 2.233696
+      outSlope: 2.233696
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.38
+      value: 3.9
+      inSlope: 1.3641299
+      outSlope: 1.3641299
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.54
+      value: 4.1
+      inSlope: 1.249999
+      outSlope: 1.249999
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  swordSeals: 1
   fatigue: {fileID: 11400000, guid: 50bc5ae347c41d746bcc9dab529bea67, type: 2}
-  call: {fileID: 8300000, guid: 7405294b42bae7b4b9ba129d8795f273, type: 3}
+  call: {fileID: 8300000, guid: dae54f1773ac0ca45b5628be17f5ba15, type: 3}
   impact: {fileID: 8300000, guid: aa26184f236358f469c7ea28b6636394, type: 3}
   flinch: {fileID: 8300000, guid: 085eea7ca8cf744429d0fb5f8fe0e6f8, type: 3}
   effects: {fileID: 11400000, guid: cf8e466c9d97fc64aa21639c61fed514, type: 2}
-  stoneImpact: 0
+  stoneImpact: 1
   hand: 
   release: 0
   flight: 0
@@ -67,13 +118,31 @@ MonoBehaviour:
   jetMuzzle: {x: 0, y: 0}
   jetVolume: 0
   jetWidth: 0
-  fieldMaterial: {fileID: 2100000, guid: 1d97e9b4080f2b3448b03fcb66b2ccc3, type: 2}
+  fieldMaterial: {fileID: 2100000, guid: 76a97173fe6975d48ac36c5036d5ed4a, type: 2}
   stoneMaterial: {fileID: 2100000, guid: e3afc0c2ff87d4b408909bf3c985bf35, type: 2}
   stone: {fileID: 4300000, guid: dec449388d986cb4585de658cf8fc561, type: 2}
   accent: {r: 1.1796079, g: 0.8031373, b: 1.6, a: 1.6}
-  voiceVolume: 0.52
-  impactVolume: 0.4
+  voiceVolume: 0.85
+  impactVolume: 0.68
   effect: 
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 958012201807380653
+      type: {class: BladeWakeEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.2372414
+        endTime: 1.5941379
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        profile: {fileID: 11400000, guid: 30fa2b76c5895664cba3e5b857863b45, type: 2}

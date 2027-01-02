@@ -16,6 +16,8 @@ namespace UPlayGround.Combat
     public sealed class BossPatternMotion : MotionSetAsset
     {
         public StrikeCue[] cues;
+        public AnimationCurve forwardTravel;
+        public bool swordSeals;
         public MotionSetAsset fatigue;
         public AudioClip call, impact, flinch;
         public BossTrialEffects effects;

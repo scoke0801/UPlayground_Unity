@@ -16,16 +16,16 @@ namespace UPlayGround.Combat
         readonly float _start, _end, _down, _rise, _duration;
         bool _rising;
 
-        internal OpeningPose(MonsterActor actor, BossPatternMotion motion, float duration)
+        internal OpeningPose(MonsterActor actor, UPlayGround.Animation.MotionSetAsset pose, float duration)
         {
             _actor = actor;
             _duration = duration;
             _down = Mathf.Min(.62f, .42f*duration);
             _rise = Mathf.Min(.42f, .26f*duration);
-            var part = motion.fatigue.motionSet.motions[0];
+            var part = pose.motionSet.motions[0];
             _start = part.ClipStartTime;
             _end = part.ClipEndTime;
-            _state = actor.Animator.PlayMotionSetAsset(motion.fatigue, Mathf.Min(.16f,.2f*duration));
+            _state = actor.Animator.PlayMotionSetAsset(pose, Mathf.Min(.16f,.2f*duration));
             Tick(0);
         }
 
@@ -52,7 +52,7 @@ namespace UPlayGround.Combat
         enum Stage { Cast, Return, Flinch, Drop, Aim, Charge, Aftershock, Land, Opening, Finished }
         struct Area
         {
-            public bool locked, hit, aligned;
+            public bool locked, launched, hit, aligned;
             public Vector3 start, end, core;
             public Vector3 at, direction;
             public StrikeField shape;
@@ -61,7 +61,9 @@ namespace UPlayGround.Combat
         readonly MonsterActor _actor;
         readonly BossPatternMotion _motion;
         readonly BossPatternSO _p;
-        readonly BossFieldView _view;
+        BossFieldView _view;
+        readonly Data.AttackData[] _interceptHits;
+        float _lastFieldTime;
         readonly Area[] _areas;
         readonly Vector3[] _refuges = new Vector3[3];
         readonly Vector3 _origin, _arena, _start;
@@ -80,6 +82,8 @@ namespace UPlayGround.Combat
         PlayerActor _holder;
         float _beforeDodge,_landTime;
         public bool DidHit => _hurt;
+        internal bool IsPreparation => _p.rule==CounterRule.Muster;
+        internal bool IsOpening => _stage==Stage.Opening && _vulnerable;
         public bool IsHop => _hop && _stage==Stage.Cast && _age>=_p.jet.hopStart && _age<_p.jet.hopStart+_p.jet.hopTime;
         public float Lift => 4*_p.jet.hopHeight*(1-2*(_age-_p.jet.hopStart)/_p.jet.hopTime)/_p.jet.hopTime;
         readonly ulong _exposure;
@@ -113,6 +117,13 @@ namespace UPlayGround.Combat
             _p = pattern;
             _view = view;
             _areas = new Area[pattern.fields.Length];
+            // 다음 기술이 현재 공격 정보를 교체해도 각 핵은 원래 시전의 피해와 출처를 쓴다.
+            if(pattern.duel==DuelMove.Intercept)
+            {
+                _interceptHits=new Data.AttackData[_areas.Length];
+                foreach(var field in pattern.fields)
+                    _interceptHits[field.phase]=actor.Combat.CreateProjectileAttackData(field.phase);
+            }
             _initiator = ActorSvc.Objects.Player;
             _origin = actor.transform.position;
             _anchor = _target = _start = _previous = _initiator ? _initiator.transform.position : _origin + actor.transform.forward;
@@ -151,6 +162,7 @@ namespace UPlayGround.Combat
                     if(bone.name==motion.hand) { _hand=bone; break; }
             }
             _ammo=actor.Combat.Swords;
+            if (_p.IsDuel) PrepareDuel();
             if(_p.rule==CounterRule.Recall) ArrangeSwords();
             _view.Begin(motion);
         }
@@ -180,6 +192,12 @@ namespace UPlayGround.Combat
             var player=ActorSvc.Objects.Player;
             if (_stage!=Stage.Cast || !player || hit.Attacker!=player || _success || dealt<=0) return;
             var rule=_p.rule;
+            if (_p.duel==DuelMove.Palm && _age<_motion.cues[0].Impact &&
+                (hit.IsCounterAttack || hit.AttackKind is AttackKind.HeavyAttack or AttackKind.ChargeAttack))
+            {
+                _success=true;
+                return;
+            }
             if(rule==CounterRule.Passage && OnPath(player.transform.position))
             {
                 _damage+=Mathf.Max(0,hit.BreakDamage);
@@ -250,7 +268,7 @@ namespace UPlayGround.Combat
             _target = player.transform.position;
             bool grounded = player.ActorController.Motor.GroundingStatus.IsStableOnGround;
             _view.Frame(_elapsed);
-            if(_actor.Combat.Swords>0) _view.Rack(_actor.transform,_actor.Combat.Swords);
+            if(_actor.Combat.Swords>0 && !(_stage==Stage.Cast && _p.duel==DuelMove.Volley)) _view.Rack(_actor.transform,_actor.Combat.Swords);
             if(_stage==Stage.Land) Land(delta);
             else if(_stage is Stage.Cast or Stage.Charge or Stage.Aftershock && _p.rule is CounterRule.Lure or CounterRule.Trap)
                 Pursue(player,delta);
@@ -294,7 +312,7 @@ namespace UPlayGround.Combat
                 case Stage.Aim: AimCharge(); break;
                 case Stage.Charge: Rush(player,delta); break;
                 case Stage.Opening:
-                    _pose.Tick(_age);
+                    _pose?.Tick(_age);
                     if (_age+.00001f>=_duration) Enter(Stage.Finished);
                     break;
             }
@@ -310,7 +328,7 @@ namespace UPlayGround.Combat
                 if(_stage==Stage.Opening && _age==0) _view.Frame(_elapsed);
                 _view.Finish();
             }
-            return _stage==Stage.Finished;
+            return _stage==Stage.Finished || _interceptHits!=null && _age>=_p.commit+_p.recovery;
         }
 
         void Weigh(PlayerActor player, bool grounded, float dt)
@@ -442,13 +460,16 @@ namespace UPlayGround.Combat
             _duration = duration;
             if (duration<=0) { Enter(Stage.Finished); return; }
             Enter(Stage.Opening);
-            _pose = new OpeningPose(_actor,_motion,duration);
+            if (!_p.IsDuel || _vulnerable)
+                _pose = new OpeningPose(_actor,_motion.fatigue,duration);
+            else if (_p.duel is DuelMove.Volley or DuelMove.Charge or DuelMove.Intercept)
+                _actor.Animator.PlayMotion(MotionTags.Idle,Mathf.Min(duration,.24f));
         }
 
         void Damage(PlayerActor player,int phase,Vector3 pos)
         {
             if (_stopped || !_actor.IsAlive() || !player.CanTakeDamage()) return;
-            var data=_actor.Combat.CreateProjectileAttackData(phase);
+            var data=_interceptHits!=null?_interceptHits[phase]:_actor.Combat.CreateProjectileAttackData(phase);
             if (data==null) return;
             data.isProjectile=false;
             data.hitPoint=_target+Vector3.up;
@@ -477,8 +498,34 @@ namespace UPlayGround.Combat
         }
 
 
+        internal bool CanContinueIntercept => !_stopped && _interceptHits!=null && _areas[0].locked &&
+            _age<_p.limit && _actor.IsAlive();
+
+        internal void DetachIntercept(BossFieldView field)
+        {
+            _view.Clear();
+            _view=field;
+            _view.Begin(_motion,false);
+            _lastFieldTime=_actor.ActorTime;
+            _drive=Vector3.zero;
+        }
+
+        internal bool TickIntercept()
+        {
+            var player=ActorSvc.Objects.Player;
+            if(_stopped || !_actor.IsAlive() || !player || !player.IsAlive()) return false;
+            float now=_actor.ActorTime;
+            _age+=Mathf.Max(0,now-_lastFieldTime);
+            _lastFieldTime=now;
+            _target=player.transform.position;
+            _view.Frame(_age);
+            Intercept(player);
+            if(!_stopped) _view.Finish();
+            return !_stopped && _age<_p.limit+_p.recovery;
+        }
+
         // 이동 중인 핵에 추적선을 걸고, 발사 시점에 고정한다. 이전 폭발과 다음 조준은 동시에 존재할 수 있다.
-        void Intercept(PlayerActor player,bool expired)
+        void Intercept(PlayerActor player)
         {
             for(int i=0;i<_p.count && !_stopped;i++)
             {
@@ -489,11 +536,12 @@ namespace UPlayGround.Combat
                 if(_age<begin || blast.hit) continue;
                 if(!ray.locked)
                 {
-                    var facing=Aim(_target-_origin,_forward);
+                    var origin=_interceptHits!=null?_actor.transform.position:_origin;
+                    var facing=Aim(_target-origin,_forward);
                     var side=Vector3.Cross(Vector3.up,facing)*(i%2==0?1:-1);
                     ray.start=Clamp(_target-facing*_p.coreStart.y+side*_p.coreStart.x);
                     ray.end=Clamp(_target-facing*_p.coreEnd.y+side*_p.coreEnd.x);
-                    ray.at=Ground(_target-facing*Mathf.Clamp(Distance(_origin,_target),5.8f,13f));
+                    ray.at=Ground(_target-facing*Mathf.Clamp(Distance(origin,_target),5.8f,13f));
                     ray.shape=_p.fields[i];
                     ray.shape.length=Distance(ray.at,_target)+_p.offset;
                     ray.locked=true;
@@ -507,44 +555,39 @@ namespace UPlayGround.Combat
                     probe.radius+=_p.radius;
                     ray.aligned=probe.Contains(ray.core-ray.at,ray.direction);
                 }
-                var glow=ray.aligned?new Color(.13f,1.9f,.88f):new Color(2f,.64f,.06f);
                 if(!ray.hit)
                 {
-                    _view.Focus(ray.core+Vector3.up,progress*.8f);
-                    _view.Beam(ray.core,ray.core+Vector3.up*1.6f,.092f,glow);
-                    if(_age<shot.start)
+                    if(_age<shot.Impact)
                     {
-                        _view.Beam(ray.at+Vector3.up*.15f,ray.at+ray.direction*ray.shape.length+Vector3.up*.15f,.17f,glow);
+                        bool tracking=_age<shot.start;
+                        _view.InterceptSight(ray.at,ray.direction,ray.shape,ray.core,ray.aligned,
+                            tracking,tracking?progress:Mathf.Clamp01((_age-shot.start)/shot.warn));
                         continue;
                     }
-                    float k=Mathf.Clamp01((_age-shot.start)/shot.warn);
-                    _view.Field(ray.shape,ray.at,ray.direction,k);
-                    _view.Blade(ray.at+Vector3.up*1.1f,ray.at+ray.direction*ray.shape.length+Vector3.up,k);
-                    if(_age<shot.Impact) continue;
                     ray.hit=true;
+                    _view.InterceptImpact(ray.core,ray.direction,ray.aligned);
                     if(ray.shape.Contains(_target-ray.at,ray.direction)) Damage(player,ray.shape.phase,ray.at);
                     if(_stopped) return;
-                    _view.Flash(ray.core,ray.aligned);
                     if(ray.aligned) {blast.hit=true;continue;}
                 }
                 var bomb=_motion.cues[_p.count+i];
                 var shape=_p.fields[_p.count+i];
                 if(_age<bomb.Impact)
-                    _view.Field(shape,ray.core,ray.direction,Mathf.Clamp01((_age-bomb.start)/bomb.warn));
+                    _view.InterceptCharge(ray.core,shape.radius,Mathf.Clamp01((_age-bomb.start)/bomb.warn));
                 else
                 {
                     blast.hit=true;
+                    _view.InterceptImpact(ray.core,ray.direction,false,shape.radius);
                     if(shape.Contains(_target-ray.core,ray.direction)) Damage(player,shape.phase,ray.core);
-                    if(!_stopped) _view.Flash(ray.core);
                 }
             }
-            if(expired && !_stopped) Open(_p.recovery);
         }
 
         void Cast(PlayerActor player, bool grounded, float dt)
         {
             var rule = _p.rule;
             bool expired = _age+.00001f >= _p.limit;
+            if (_p.IsDuel && Duel(player,dt,expired)) return;
             int holes = 0;
             float progress = Mathf.Clamp01(_age/_p.limit);
             if (_p.pullSpeed!=0 && !expired)
@@ -714,7 +757,8 @@ namespace UPlayGround.Combat
                     _forward=Vector3.RotateTowards(_forward,Aim(_target-_actor.transform.position,_forward),dt*_p.speed,0);
                     _drive=Vector3.Cross(Vector3.up,_forward)*_p.reach;
                     if(Distance(_actor.transform.position+_drive,_arena)>_p.arenaRadius) _drive=-_drive;
-                    Intercept(player,expired);
+                    Intercept(player);
+                    if(expired && !_stopped) Open(_p.recovery);
                     return;
             }
             if (_success)
@@ -749,6 +793,7 @@ namespace UPlayGround.Combat
                     area.direction=Quaternion.AngleAxis(field.yaw,Vector3.up)*_forward;
                     area.at+=_side*field.side+_forward*field.forward;
                     TransformArea(i,ref area);
+                    if (_p.IsDuel) PlaceSwordField(i,ref area);
                     if (rule==CounterRule.Snap)
                         area.shape.radius=Mathf.Min(_p.reach,Distance(_start,_origin)+_p.offset);
                 }
@@ -778,6 +823,8 @@ namespace UPlayGround.Combat
                 }
                 if (_age+.00001f<cue.Impact)
                 {
+                    if (_p.duel is DuelMove.Drop or DuelMove.Crown)
+                        _view.Blade(area.at+Vector3.up*_p.launchHeight,area.at,(_age-cue.start)/cue.warn);
                     _view.Field(area.shape,area.at,area.direction,(_age-cue.start)/cue.warn);
                     continue;
                 }
@@ -794,13 +841,14 @@ namespace UPlayGround.Combat
                     _lastWave=cue.Impact;
                     Damage(player,area.shape.phase,area.at);
                 }
-                if(!_stopped) _view.Flash(area.at+(field.shape==FieldShape.Line ? area.direction*area.shape.length*.48f : Vector3.zero));
+                if(!_stopped) _view.Flash(area.at+(field.shape==FieldShape.Line && !_p.IsDuel ? area.direction*area.shape.length*.48f : Vector3.zero));
             }
             if (!expired || _stopped) return;
             if (_p.heal>0) _actor.ApplyHealingEffect(_actor.MaxHealth*_p.heal*(_hasToken?.5f:1));
             if(rule==CounterRule.Dodge) {Open(!_departed?_p.recovery:Distance(_mark,_origin)<_p.radius?_p.opening:_p.returnTime);return;}
             if(rule==CounterRule.Mirror) {Open(_split?_p.opening:_p.recovery);return;}
             if(rule==CounterRule.Volley) { Open(_p.recovery); return; }
+            _vulnerable=_p.IsDuel && _p.major && !_hurt && rule==CounterRule.Avoid;
             Open(!_hurt && rule is CounterRule.Avoid or CounterRule.Fuse or CounterRule.Shift or CounterRule.Bounce ? _p.opening : _p.recovery);
         }
     }

@@ -197,7 +197,7 @@ namespace UPlayGround.Combat
 
         void ChargeRack(float dt)
         {
-            _drive=Vector3.zero;
+            if(!_p.IsDuel)_drive=Vector3.zero;
             var root=_actor.transform.position;
             if(_step==0 && Distance(root,_target)<_p.reach)
             {

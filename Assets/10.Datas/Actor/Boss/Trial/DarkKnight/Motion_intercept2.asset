@@ -16,7 +16,7 @@ MonoBehaviour:
     schemaVersion: 1
     motionSetName: Trial.DarkKnight.Intercept2
     sections:
-    - id: section_bf50ebee52ba49488d353b05ce1ce97b
+    - id: section_27304ea3f15b452b98f4bc7873e49e7a
       displayName: Main
       startTime: 0
       defaultNextId: 
@@ -37,25 +37,32 @@ MonoBehaviour:
     motions:
     - id: attack
       motionName: "\uC5F0\uC18D \uC694\uACA9 2\uD68C"
-      motionClip: {fileID: 8993902097722301239, guid: 4d155ee7d5da4964484abd268ca6817c, type: 3}
+      motionClip: {fileID: 7400000, guid: 31639b7fa3de36f4d9dfe82fc7adcbca, type: 2}
       markers: []
       clipStartTime: -1
       clipEndTime: -1
-      playbackSpeed: 0.885965
+      playbackSpeed: 1
       events: []
     internalBlendDuration: 0.1
     baseLayerIndex: 0
     globalEvents: []
     layers: []
   cues:
-  - start: 2.2
+  - start: 2.85
     warn: 0.84
-  - start: 5.04
+  - start: 5.69
     warn: 0.84
-  - start: 3.04
+  - start: 3.69
     warn: 0.85
-  - start: 5.88
+  - start: 6.53
     warn: 0.85
+  forwardTravel:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  swordSeals: 1
   fatigue: {fileID: 11400000, guid: 50bc5ae347c41d746bcc9dab529bea67, type: 2}
   call: {fileID: 8300000, guid: 7405294b42bae7b4b9ba129d8795f273, type: 3}
   impact: {fileID: 8300000, guid: aa26184f236358f469c7ea28b6636394, type: 3}
@@ -71,7 +78,7 @@ MonoBehaviour:
   jetMuzzle: {x: 0, y: 0}
   jetVolume: 0
   jetWidth: 0
-  fieldMaterial: {fileID: 2100000, guid: 1d97e9b4080f2b3448b03fcb66b2ccc3, type: 2}
+  fieldMaterial: {fileID: 2100000, guid: 76a97173fe6975d48ac36c5036d5ed4a, type: 2}
   stoneMaterial: {fileID: 2100000, guid: e3afc0c2ff87d4b408909bf3c985bf35, type: 2}
   stone: {fileID: 4300000, guid: dec449388d986cb4585de658cf8fc561, type: 2}
   accent: {r: 1.1796079, g: 0.8031373, b: 1.6, a: 1.6}

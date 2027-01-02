@@ -51,6 +51,7 @@ namespace UPlayGround.Combat
             _renderer.sharedMaterial = motion.fieldMaterial;
             _root.SetActive(true);
             _burstTime = _soundTime = -10f;
+            _interceptRadius=0;
             if (playSound && motion.call) Sound(motion.call, motion.voiceVolume);
         }
 
@@ -66,7 +67,7 @@ namespace UPlayGround.Combat
         {
             if (!_root) return;
             EndBreath();
-            _alive=_swordCount=_decalCount=0;
+            _alive=_swordCount=_decalCount=_orbCount=0;
             _spinning=false;
             FlushEffects();
             _voice.Stop();
@@ -84,7 +85,7 @@ namespace UPlayGround.Combat
         public void Frame(float time)
         {
             _time = time;
-            _alive=_swordCount=_decalCount=0;
+            _alive=_swordCount=_decalCount=_orbCount=0;
             _spinning=false;
             _used = 0;
             _points.Clear();
@@ -99,10 +100,17 @@ namespace UPlayGround.Combat
         public void Flash(Vector3 point, bool counter = false)
         {
             if (_time - _soundTime < .09f) return;
-            _soundTime = _burstTime = _time;
+            ImpactSound(counter);
+            _burstTime = _time;
+            _interceptRadius=0;
             _burst = point;
-            Sound(counter ? _motion.flinch : _motion.impact, _motion.impactVolume);
             if (!string.IsNullOrEmpty(_motion.effect)) ActorSvc.Objects?.ShowFX(_motion.effect, point, duration: .53f);
+        }
+
+        void ImpactSound(bool counter)
+        {
+            _soundTime=_time;
+            Sound(counter ? _motion.flinch : _motion.impact, _motion.impactVolume);
         }
 
         public void Stone(Vector3 at, Vector3 scale, Quaternion rotation)
@@ -128,7 +136,8 @@ namespace UPlayGround.Combat
         public void Finish()
         {
             float t = _time - _burstTime;
-            if(t>=0 && t<.4f)
+            if(_interceptRadius>0) Shatter(t);
+            else if(t>=0 && t<.4f)
             {
                 float k=t/.4f;
                 Mote(_burst,2f+3.5f*k,_motion.accent,1-k);
@@ -185,7 +194,7 @@ namespace UPlayGround.Combat
         {
             _points.Add(_root.transform.InverseTransformPoint(p));
             _colors.Add(c);
-            _uv.Add(_danger ? new Vector4(1,0,0,0) : Vector4.zero);
+            _uv.Add(_motion.swordSeals ? new Vector4(0,0,-1,0) : _danger ? new Vector4(1,0,0,0) : Vector4.zero);
         }
 
         void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color color)
@@ -323,6 +332,11 @@ namespace UPlayGround.Combat
 
         public void Field(StrikeField f, Vector3 p, Vector3 d, float progress, bool rush=false)
         {
+            if (_motion.swordSeals && f.shape!=FieldShape.Fan)
+            {
+                SwordSeal(f,p,d,progress);
+                return;
+            }
             // 돌진 전 가시 범위는 바닥에 투영하고 양옆으로 흩어지는 입자로 방향을 알린다.
             if(rush && f.shape==FieldShape.Line && Fx && _decalCount<_imprints.Length && f.length>0 && f.radius>0)
             {

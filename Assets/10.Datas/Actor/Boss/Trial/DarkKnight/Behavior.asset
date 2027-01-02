@@ -40,7 +40,7 @@ MonoBehaviour:
   rearAngle: 120
   guardBrokenMemoryDuration: 2
   playerLowHealthThreshold: 0.3
-  optimalCombatDistance: 2
+  optimalCombatDistance: 2.2
   minCombatDistance: 0
   maintainDistance: 1
   chaseStopDistance: 1.85
@@ -50,15 +50,15 @@ MonoBehaviour:
   retreatChance: 0
   stationary: 0
   chaseSpeedMultiplier: 1.2
-  circleDuration: 2.5
+  circleDuration: 0.8
   guardDuration: 1.5
   retreatDistance: 3
-  actionDelayMin: 0.42
-  actionDelayMax: 0.82
-  missActionDelayPenaltyMin: 0.6
-  missActionDelayPenaltyMax: 1.2
-  comboPressureDelayMin: 0.12
-  comboPressureDelayMax: 0.38
+  actionDelayMin: 0.04
+  actionDelayMax: 0.08
+  missActionDelayPenaltyMin: 0
+  missActionDelayPenaltyMax: 0
+  comboPressureDelayMin: 0.04
+  comboPressureDelayMax: 0.08
   levelTendency: {fileID: 0}
   breatherDurationOverride: -1
   faceTargetWhileIdle: 1

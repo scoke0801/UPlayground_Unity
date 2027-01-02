@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Field_fury
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.BossPatternSO
   rule: 0
+  duel: 4
+  commit: 0
+  contactWindow: 0.12
+  bladeRadius: 0.54
+  counterWindow: 1.35
+  pressureHits: 0
   jet:
     upper: 
     lower: 
@@ -40,10 +46,10 @@ MonoBehaviour:
   fields:
   - shape: 3
     anchor: 0
-    radius: 6
+    radius: 2.5
     inner: 0
     length: 0
-    angle: 203
+    angle: 102
     yaw: 0
     side: 0
     forward: 0
@@ -51,21 +57,21 @@ MonoBehaviour:
     phase: 0
   - shape: 3
     anchor: 0
-    radius: 6
+    radius: 2.8
     inner: 0
     length: 0
-    angle: 203
-    yaw: 40
+    angle: 165
+    yaw: 0
     side: 0
     forward: 0
     height: 3
     phase: 1
-  - shape: 0
+  - shape: 3
     anchor: 0
-    radius: 7
+    radius: 2.8
     inner: 0
     length: 0
-    angle: 0
+    angle: 160
     yaw: 0
     side: 0
     forward: 0
@@ -76,13 +82,13 @@ MonoBehaviour:
   required: 1
   decay: 0
   offset: 3.5
-  limit: 2.58
+  limit: 2.19
   returnTime: 0
   launchHeight: 0
   arcRise: 0
   arcFall: 0
   recovery: 0.45
-  opening: 0.68
+  opening: 1.65
   flinch: 0
   exposure: 1.15
   heal: 0
@@ -93,10 +99,10 @@ MonoBehaviour:
   arenaRadius: 16
   count: 1
   realStun: 0
-  major: 0
+  major: 1
   pullSpeed: 0
   minHp: 0
-  maxHp: 1
+  maxHp: 0.6
   once: 0
   code: fury
   after: 

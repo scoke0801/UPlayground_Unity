@@ -57,6 +57,12 @@ namespace UPlayGround.Tool.Editor.Combat
             fx.decal.SetTexture("_Silk",color);
             fx.decal.SetTexture("_Relief",relief);
             fx.cyclone=Load<GameObject>("Assets/03.Prefabs/Effects/Griffin/Griffin_SmallTornado.prefab");
+            fx.coreShatter=Load<GameObject>("Assets/03.Prefabs/Effects/ImpactLab/AstralHit.prefab");
+            fx.groundBurst=Load<GameObject>("Assets/03.Prefabs/Effects/ImpactLab/EarthBreak.prefab");
+            fx.plasma=SurfaceOf("EclipsePlasma");
+            fx.refraction=SurfaceOf("EclipseRefraction");
+            fx.sphere=Resources.GetBuiltinResource<Mesh>("Sphere.fbx");
+            if(!fx.sphere)throw new InvalidOperationException("요격 구체 메시 누락");
             fx.projector=Resources.GetBuiltinResource<Mesh>("Cube.fbx");
             if(!fx.projector)throw new InvalidOperationException("데칼 투영 상자 누락");
             var model=Read<EdgeSource>("Tools/BossPort/EclipseEdge.json");

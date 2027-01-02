@@ -18,7 +18,7 @@ MonoBehaviour:
   breakGaugeData: {fileID: 11400000, guid: 47d903ab4c13437798761e36896d61d4, type: 2}
   abilitySet: {fileID: 11400000, guid: 2707c86e947d47dc84601bc0bbde14df, type: 2}
   combatDefensePolicy: {fileID: 0}
-  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  combatReactionPolicy: {fileID: 11400000, guid: a2dd28f89f46be84cbf06fc4ea197b9e, type: 2}
   behaviorData: {fileID: 11400000, guid: 11725f7061ba4733b2dd3bbfcd3a9517, type: 2}
   intro:
     clip: {fileID: 8993902097722301239, guid: 3e1648b64edb99f478697afc52ee9777, type: 3}
@@ -111,8 +111,8 @@ MonoBehaviour:
     steadyChain: spine_01/spine_02/spine_03/spine_04/spine_05/neck_01/neck_02/head
     steadyWeight: 0.86
     steadyReference: 0.54
-    gripPosition: {x: 0.049, y: -0.052, z: 0}
-    fingerCurl: {x: -26, y: -47, z: -34}
+    gripPosition: {x: 0.066, y: -0.039, z: 0}
+    fingerCurl: {x: 0, y: 0, z: 0}
     propPath: root/pelvis/spine_01/spine_02/spine_03/spine_04/spine_05/clavicle_r/upperarm_r/lowerarm_r/hand_r/DarkKnight_Sword
     contactPath: root/pelvis/spine_01/spine_02/spine_03/spine_04/spine_05/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_metacarpal_l/middle_01_l
     contactOffset: {x: 0, y: 0.061, z: -0.012}

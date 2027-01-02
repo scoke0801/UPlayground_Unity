@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad36a26e8cf8d4547af4c5f114814dd4, type: 3}
+  m_Name: BladeWake
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Particle.BladeWakeProfile
+  prefab: {fileID: 6686376882202060862, guid: 2db1519b1587c1447a7e1b346152c86c, type: 3}
+  capacity: 8
+  trailLife: 0.25
+  fadeIn: 0.11
+  fadeOut: 0.132
+  speedRange: {x: 1.65, y: 10}
+  lift: 0.09
+  particlesPerMetre: 39
+  smokeRatio: 0.45
+  particleLife: {x: 0.23, y: 0.57}
+  smokeRadius: {x: 0.105, y: 0.295}
+  ashRadius: {x: 0.009, y: 0.045}
+  drift: {x: 0.46, y: 2.76}
+  spread: {x: 1.7, y: 3.4}
+  opacity: {x: 0.45, y: 0.95}

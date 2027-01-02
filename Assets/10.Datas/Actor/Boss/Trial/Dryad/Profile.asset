@@ -18,7 +18,7 @@ MonoBehaviour:
   breakGaugeData: {fileID: 11400000, guid: 4794d427e2eda7041839f19ad00356b0, type: 2}
   abilitySet: {fileID: 11400000, guid: 258d1d650c84a90408e4d29771e07827, type: 2}
   combatDefensePolicy: {fileID: 0}
-  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  combatReactionPolicy: {fileID: 11400000, guid: a2dd28f89f46be84cbf06fc4ea197b9e, type: 2}
   behaviorData: {fileID: 11400000, guid: 1657533f0bee09943bcd0322ed221591, type: 2}
   intro:
     clip: {fileID: 7400000, guid: 8caa71d6d23b18945b42c6d4a1f10737, type: 3}

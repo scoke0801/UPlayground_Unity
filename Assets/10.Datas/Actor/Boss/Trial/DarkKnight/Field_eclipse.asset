@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Field_eclipse
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.BossPatternSO
   rule: 0
+  duel: 12
+  commit: 0
+  contactWindow: 0.12
+  bladeRadius: 0.54
+  counterWindow: 1.35
+  pressureHits: 0
   jet:
     upper: 
     lower: 
@@ -71,7 +77,7 @@ MonoBehaviour:
   arcRise: 0
   arcFall: 0
   recovery: 0.84
-  opening: 3
+  opening: 2.05
   flinch: 0
   exposure: 1.15
   heal: 0
@@ -91,7 +97,7 @@ MonoBehaviour:
   after: 
   helper: {fileID: 0}
   spread: 0
-  priority: 0
+  priority: 90
   brood: 0
   hatch: 0
   capacity: 6

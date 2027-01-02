@@ -56,7 +56,7 @@ MonoBehaviour:
         receivesImbuedHeat: 0
         imbuedHeatWeight: 0
         damage: 24
-        poiseDamage: 20
+        poiseDamage: 38
         breakDamage: 10
         projectileDefinition: {fileID: 0}
         reactionType: 3
@@ -104,16 +104,16 @@ MonoBehaviour:
             trailIntensity: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
-            overrideCamera: 0
-            cameraShakeAmplitude: 0
-            cameraShakeDuration: 0
+            overrideHitStop: 1
+            hitStopDuration: 0.052
+            hitStopScale: 0.12
+            overrideCamera: 1
+            cameraShakeAmplitude: 0.28
+            cameraShakeDuration: 0.16
             overrideFov: 0
             fovKickAmount: 0
             fovKickDuration: 0
@@ -127,7 +127,7 @@ MonoBehaviour:
     aiSelectable: 1
     skillType: 1
     attackCategory: 3
-    aiRoles: 1
+    aiRoles: 16
     requiredLevel: 1
     selectionWeight: 2.4
     useTelegraph: 0
@@ -145,7 +145,7 @@ MonoBehaviour:
     useDangerRing: 0
     dangerRingDuration: 0
     dangerRingPrefabKey: 
-    defenseType: 0
+    defenseType: 2
     parryableAtAnyGrade: 0
     isAerialSkill: 0
     isDiveAttack: 0

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흑기사 바르덴 · 보스전 개편 제안</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f1ece3;--sub:#adb3c1;--gold:#ebc88b;--line:#33353f;--bg:#101116;--panel:#171920}
+body{margin:0;background:radial-gradient(ellipse at 75% 0,#211f2b 0,transparent 850px),var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{margin:auto;width:min(1192px,92%);padding:40px 0 70px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Nanum Myeongjo",Batang,serif;font-weight:600;letter-spacing:-.05em;line-height:1.35}
+h1{font-size:clamp(34px,4vw,60px);margin:10px 0}h2{font-size:clamp(25px,3vw,38px);margin:9px 0 23px}h3{font-size:19px;letter-spacing:-.04em;margin:0 0 8px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.13em}
+.kicker:before{content:"";height:7px;width:7px;border:1px solid var(--gold);transform:rotate(45deg)}
+p{color:#c6c9d3}strong,b{color:var(--ink)}.subtitle{font-size:clamp(16px,1.4vw,19px);letter-spacing:-.02em}
+button,a,input{font:inherit}button,a{color:inherit}button{background:transparent;cursor:pointer;border:none;padding:0}a{color:var(--gold);text-underline-offset:4px}button:hover{color:#fff0c8}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{display:flex;border-bottom:1px solid var(--line);margin-top:26px;gap:30px}
+nav button{font-size:16px;font-weight:700;color:var(--sub);padding:10px 3px 14px;border-bottom:2px solid transparent}
+nav button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.demo{border:1px solid var(--line);border-top:0;display:grid;grid-template-columns:minmax(0,2.3fr) minmax(307px,1fr);background:var(--panel)}
+.arena{position:relative;background:#101218}.arena svg{display:block;width:100%;height:100%;min-height:300px;aspect-ratio:850/455}
+.shade,.badge{position:absolute;top:14px;font-size:12px;border-radius:4px;padding:4px 10px;color:#e6e5e2;background:#101116c9}
+.shade{right:14px;border:1px solid #87899a88}.badge{left:14px;pointer-events:none}
+.brief{border-left:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+.brief h2{font-size:29px;margin:0 0 13px}.brief p,.brief li{font-size:15px;line-height:1.75}
+.brief ol{padding:0;list-style:none;margin:20px 0;display:grid;gap:7px}.brief li{display:grid;grid-template-columns:54px 1fr;align-items:baseline;gap:10px;color:#aaafbc}
+.brief li button{text-align:left;font:14px/1.8 Consolas,monospace;color:var(--gold);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8b7458}
+.brief li.on{color:#fff2cf}.brief .tip{padding-top:12px;border-top:1px solid var(--line);color:#e4e1dc}
+.controls{display:flex;align-items:center;gap:18px;padding:15px 19px;background:#1d1e26;border:1px solid var(--line);border-top:0;font-size:14px}
+#play{background:var(--gold);color:#201b18;border-radius:4px;padding:6px 0;min-width:86px;font-weight:700}
+input{min-width:50px;width:100%;accent-color:var(--gold);cursor:pointer}
+output{font:14px Consolas,monospace;white-space:nowrap;color:#e6decb}#rate{min-width:48px}
+.note{font-size:13px;color:var(--sub);margin-top:11px}section{margin-top:58px;border-top:1px solid var(--line);padding-top:35px}
+.film,.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}.grid{grid-template-columns:repeat(3,1fr);gap:34px}
+.film video{width:100%;display:block;aspect-ratio:16/9;background:#131722}.film div+div{display:grid;gap:12px}
+.film button{color:var(--gold);font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:4px;margin-right:9px}
+.film p,.grid p,td{font-size:15px}.grid h3,.callout b{color:var(--gold)}
+.callout{padding:16px 20px;margin-top:24px;background:#22212a;border-left:2px solid var(--gold)}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{border-bottom:1px solid var(--line);padding:14px 14px 14px 0;vertical-align:top}th{color:var(--gold);font-size:14px}
+td{color:#c9cbd4}td:first-child{font-weight:bold;color:var(--ink);width:20%}td:nth-child(2){width:43%}
+details{margin-top:30px}summary{cursor:pointer;font-weight:bold;color:var(--gold)}details p{margin-top:12px;font-size:14px}code{font-size:.93em;color:#d6c8eb}
+footer{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding-top:18px;margin-top:36px}
+@media(max-width:950px){.demo,.film,.grid{grid-template-columns:1fr;gap:0}.grid,.film{gap:22px}.brief{border-left:0;border-top:1px solid var(--line);padding:20px}.brief ol{margin:12px 0}.arena svg{min-height:0}.film div+div{gap:18px}}
+@media(max-width:600px){main{padding:24px 0 40px}nav{justify-content:space-between;gap:0}nav button{font-size:14px}.controls{gap:10px;flex-wrap:wrap;padding:12px}.controls input{order:4;flex-basis:100%}#rate{margin-left:auto}.shade,.badge{top:6px;font-size:10px;padding:2px 5px}.shade{right:6px}.badge{left:6px}.brief h2{font-size:24px}thead{display:none}tr,td{display:block}td,td:nth-child(2),td:first-child{border:0;width:100%;padding:3px 0}tr{padding:13px 0;border-bottom:1px solid var(--line)}td:first-child{color:var(--gold)}section{margin-top:36px;padding-top:25px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">훈련장 대련　/　보스전 개편 제안</div>
+<h1>흑기사 바르덴</h1>
+<p class="subtitle">검을 보고 피한다. 빈틈을 노려 파고든다. 마지막에는 바르덴의 검을 빼앗아 갑옷을 깬다.</p>
+<p class="note"><a href="../work-status/evidence/knight-duel/Duel-TPS.mp4">훈련장 적용 영상 38초</a>　<a href="../work-status/evidence/knight-duel/Clench.jpg">요격 전조</a>　<a href="../work-status/evidence/knight-duel/Command.jpg">공중검 지휘</a>　<a href="../work-status/evidence/knight-duel/Eclipse.jpg">일식</a></p>
+<p class="note"><b>훈련장 적용본</b>　왼손을 움켜쥐면 0.65초에 요격 핵이 나타난다. 검을 앞으로 뻗으면 0.78초에 첫 공중검이 날아오고 뒤따르는 검은 0.44초 간격으로 출발한다. 발사 0.24초 전에 각 검의 방향이 고정된다. 두 동작 모두 제자리에서 시전한다.</p>
+</header>
+<nav aria-label="패턴 선택">
+<button aria-pressed="true">검진 회수</button><button aria-pressed="false">꿰뚫기</button><button aria-pressed="false">심판</button><button aria-pressed="false">근접 반격</button>
+</nav>
+<div class="demo">
+<div class="arena">
+<svg id="art" viewBox="0 0 850 455" role="img" aria-label="검의 위치와 위험 범위, 회피 동선을 보여 주는 전투 도식" preserveAspectRatio="xMidYMid meet">
+<defs>
+<radialGradient id="rock"><stop stop-color="#414454"/><stop offset=".72" stop-color="#282b37"/><stop offset="1" stop-color="#1a1c25"/></radialGradient>
+<radialGradient id="day"><stop stop-color="#e3e7ec"/><stop offset="1" stop-color="#a1a6b3"/></radialGradient>
+<radialGradient id="edge"><stop offset=".55" stop-color="#050710" stop-opacity="0"/><stop offset="1" stop-color="#050710" stop-opacity=".45"/></radialGradient>
+<linearGradient id="steel"><stop stop-color="#a492ed"/><stop offset=".15" stop-color="#ffffff"/><stop offset=".23" stop-color="#7050a5"/><stop offset=".48" stop-color="#261930"/><stop offset=".55" stop-color="#d5a8ff"/><stop offset=".8" stop-color="#8767be"/><stop offset="1" stop-color="#fff5ec"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff3c6"/><stop offset=".5" stop-color="#f1c984"/><stop offset="1" stop-color="#754526"/></linearGradient>
+<radialGradient id="heat"><stop stop-color="#ce2547" stop-opacity=".12"/><stop offset=".72" stop-color="#ee3057" stop-opacity=".23"/><stop offset="1" stop-color="#ff494c" stop-opacity=".6"/></radialGradient>
+<radialGradient id="pool"><stop stop-color="#ffce81"/><stop offset=".23" stop-color="#f96154" stop-opacity=".5"/><stop offset="1" stop-color="#ce0036" stop-opacity="0"/></radialGradient>
+<pattern id="tile" width="144" height="106" patternUnits="userSpaceOnUse"><path d="M0 0H144M0 53H144M72 0V53M0 53V106" stroke="#0f1018" stroke-width="2"/><path d="M1 2H143M1 55H143M74 1V52M2 56V105" stroke="#ffffff" stroke-opacity=".32"/></pattern>
+<filter id="halo" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="dust"><feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="blade">
+<path d="M0 0L-7-59 -4-68 0-72 4-68 7-59Z" fill="url(#steel)" stroke="#fff3f8" stroke-width=".85"/>
+<path d="M0-5V-69" stroke="#ecd8ff" stroke-width=".9"/>
+<path d="M0-70V-89" stroke="#281c38" stroke-width="6"/><path d="M0-70V-89" stroke="#edc87b" stroke-width="2.7" stroke-dasharray="3 2"/>
+<path d="M0-96L4-90 0-85 -4-90Z M-22-63L-16-73 -5-71 0-78 5-71 16-73 22-63 14-68 5-65 0-58 -5-65 -14-68Z" fill="url(#gold)" stroke="#ffe5a0" stroke-width=".65"/>
+<path d="M0-74L4-68 0-63 -4-68Z" fill="#ccb7ff" stroke="#542b64"/>
+</g>
+<g id="knight">
+<path d="M-26 6L-19-9 -8-14H8L19-9 26 6 11 17H-11Z" fill="#121320" stroke="#e1c38c" stroke-width="1.7"/>
+<path d="M-12-9L0-21 12-9 9 7 0 15 -9 7Z" fill="#393850" stroke="#f4d69a" stroke-width="1.5"/>
+<path d="M-11-14L0-8 11-14M-10-4L0 0 10-4M0 0V12" stroke="#f4d69a" stroke-width="2" fill="none"/>
+<path d="M-5 23L0 30 5 23Z" fill="#fae6ba"/>
+</g>
+<g id="hero" stroke="#142c3e" stroke-width="3" fill="#deffff"><circle r="10"/><path d="M-5-13L0-21 5-13" stroke="#7ddfea" fill="none"/></g>
+</defs>
+<rect id="ground" width="850" height="455" fill="url(#rock)"/>
+<g transform="translate(425 222) scale(1 .67)"><g transform="rotate(13)"><rect x="-700" y="-700" width="1400" height="1400" fill="url(#tile)" opacity=".32"/></g>
+<g fill="none" stroke="#c8b99d" stroke-opacity=".21"><circle r="295"/><circle r="299"/><circle r="322" stroke-dasharray="1 8" stroke-width="7"/><circle r="350"/><circle r="359" stroke-width="2"/></g></g>
+<rect width="850" height="455" opacity=".09" filter="url(#dust)"/>
+<rect id="vignette" width="850" height="455" fill="url(#edge)"/>
+<g id="scene"></g>
+</svg>
+<span class="badge">장판 시안　·　동선 예시</span><button class="shade" id="shade">밝은 바닥으로</button>
+</div>
+<div class="brief">
+<h2 id="title"></h2><p id="desc"></p><ol id="beats"></ol><p class="tip" id="tip"></p>
+</div>
+</div>
+<div class="controls">
+<button id="play">▶ 재생</button><input type="range" aria-label="패턴 재생 시각" min="0" max="4" step=".01" value=".74">
+<output id="timer"></output><button id="rate" aria-label="재생 속도 전환">1배속</button>
+</div>
+<p class="note">투구가 바르덴, 흰 점이 플레이어다. 붉은 실선은 위험 경계, 청록색 점선은 회수 가능한 검을 뜻한다. 각 시각을 누르면 해당 순간을 볼 수 있다. 아래 도식과 대련 복기는 개편 전 촬영본을 바탕으로 만든 초기 제안이다.</p>
+<section>
+<div class="kicker">01　/　대련 복기</div>
+<h2>왜 검보다 바닥을 먼저 보게 될까</h2>
+<div class="film">
+<div><video controls muted playsinline preload="metadata" src="Unity_BossEffects_TPS.mp4#t=129.7" aria-label="기존 흑기사 대련 촬영본"></video>
+<p class="note"><a href="Unity_BossEffects_TPS.mp4#t=129.7">기존 TPS 대련 영상 열기</a>　·　공중검 외형 교체 전 녹화본. 현재 작업본과 연출 차이가 있다.</p></div>
+<div>
+<p><button data-cue="129.7">02:09.7</button><b>검은 옆으로, 판정은 정면으로.</b> 꿰뚫기가 반폭 1.85m, 길이 9m의 직선을 보여 준다. 바르덴은 제자리에서 검을 어깨 뒤로 돌린다. 발사체가 지나가는 장면도, 몸이 그 끝에 닿는 장면도 없다.</p>
+<p><button data-cue="134.32">02:14.3</button><b>심판의 중심이 비어 보인다.</b> 전체 원에 옅은 색을 깔고 바깥쪽부터 안쪽으로 채운다. 진짜로 중심이 안전한 일식의 첫 타와 구별하기 어렵다. 검이 땅에 박히는 순간도 읽기 어렵다.</p>
+<p><button data-cue="139.4">02:19.4</button><b>충전과 후퇴에 같은 일격을 쓴다.</b> 검을 두 자루씩 모으는 동안 바르덴은 베고 몸을 숙인다. 거리를 다시 좁힌 플레이어가 때려도 검을 쓸 때까지 다음 위협이 늦다.</p>
+<p><button data-cue="145.55">02:25.6</button><b>가장 중요한 검이 묻힌다.</b> 비슷한 분홍 원 여러 개와 검이 한꺼번에 보인다. 외곽을 막는 다섯 자루와 피한 뒤 되찾을 한 자루를 실루엣부터 구분한다.</p>
+</div>
+</div>
+</section>
+<section>
+<div class="kicker">02　/　공격권</div>
+<h2>흑기사가 물러날 이유를 만든다</h2>
+<div class="grid">
+<div><h3>헛친 뒤에도 검은 들어 둔다</h3><p>베어 넘기기를 피하면 현재 0.68초의 빈틈이 끝난 뒤 기본 지연 0.42~0.82초와 빗나감 지연 0.6~1.2초가 더 붙는다. 다음 공격까지 계산상 <b>1.70~2.70초</b>가 비며 이동은 가능하다. 반면 대형기 낙하검은 같은 계산으로 <b>3.12~4.12초</b>다.</p></div>
+<div><h3>충전은 다음 수의 준비다</h3><p>현재 두 번 빗나가면 충전 후보가 열린다. 여섯 자루를 모아도 피해를 주지 않아 행동 지연 계산에서는 빗나감으로 넘어간다. 충전은 별도 결과로 처리하고 마지막 검이 정렬된 뒤 <b>0.3초</b> 안에 다음 수를 예고한다. 실제 공격까지의 회피 시간은 그대로 둔다.</p></div>
+<div><h3>연타를 받아칠 준비를 보인다</h3><p>현재 반격 역할은 충전·검진·연속 요격에 배정돼 있다. 평타 압박에 대응하는 분기를 따로 둔다. 정면에서 세 번 연속 맞으면 검을 세우고 뒷발을 고정한다. <b>0.65초</b> 안에 강공격으로 자세를 깨거나 옆으로 빠지면 플레이어 차례다.</p></div>
+</div>
+<p class="callout"><b>첫 시험 기준</b>　기본기 헛침은 판정 뒤 0.55~0.8초, 큰 기술을 끝까지 피하면 1.6~2.1초를 보장한다. 이 시간에 행동 지연을 포함한다. 기본기는 칼을 회수하며 한 발 물러나고, 큰 기술을 놓쳤을 때만 검을 짚는다. 기존 격파 노출 3.4초는 유지한다.</p>
+</section>
+<section>
+<div class="kicker">03　/　전투 흐름</div>
+<h2>검술을 익힌 뒤, 공중검으로 수를 바꾼다</h2>
+<div class="grid">
+<div><h3>100~60%　거리 싸움</h3><p>첫 교전은 중거리 꿰뚫기로 시작한다. 옆으로 피한 플레이어가 파고들면 바르덴이 돌아서 횡베기를 준비한다. 뒤로만 빠지면 한 번 더 발을 디뎌 따라붙는다. 기본 연계는 두 수에서 끊고 마지막 공격이 빗나가면 등을 내준다.</p></div>
+<div><h3>60~30%　퇴로 봉쇄</h3><p>첫 연속 요격 두 발로 사선을 핵에 겹치는 법을 보여 준다. 이후 바르덴의 칼을 피하면 공중검이 방금 지나온 길을 막는다. 전진 회피로 옆구리를 노릴 길은 남긴다. 요격에 성공하면 기존처럼 후속 폭발이 사라진다.</p></div>
+<div><h3>30% 이하　일식과 결투</h3><p>일식 첫 타는 바깥 고리다. 안으로 들어갔다가 검이 땅에 박힐 때 바깥으로 다시 빠진다. 기존 25%의 세 발 요격은 일식과 그 보상 시간이 끝난 뒤에만 시작한다. 마지막에는 익숙한 첫 자세에서 검진 회수 기회를 한 번 더 준다.</p></div>
+</div>
+<p class="callout"><b>검진의 보상</b>　여섯 자루 중 다섯 자루는 두 쌍과 한 자루로 나누어 떨어뜨린다. 마지막 한 자루는 따로 겨눈다. 피한 검의 회수 범위 밖에서 안으로 들어가 3초 안에 줍고, 4초 안에 새 공격을 시작해 맞히면 기존 격파치 35%를 준다. 이미 시작한 연타로는 얻을 수 없다.</p>
+</section>
+<section>
+<div class="kicker">04　/　동작과 판정</div>
+<h2>기술 17개의 역할을 다시 나눈다</h2>
+<p>개편 전에는 17개 기술이 제자리 횡베기 6개, 휘두른 뒤 내려찍기 8개, 올려베기 3개로 나뉜다. 아래 표는 기술별 설계 의도를 정리했다. 기존 검과 공중검 외형은 유지한다.</p>
+<table>
+<thead><tr><th>기술</th><th>보이는 동작과 피해 범위</th><th>플레이어가 노릴 틈</th></tr></thead>
+<tbody>
+<tr><td>베어 넘기기 · 올려베기</td><td>지금의 반경 4.9m와 5.1m 부채꼴을 걷어낸다. 실제 칼날이 쓸고 지난 구간만 맞힌다. 긴 사거리가 필요할 때만 검기와 그 경계를 별도로 그린다.</td><td>어깨를 보고 검이 출발한 쪽으로 파고든다. 올려베기를 옆으로 흘리면 등까지 들어갈 수 있다.</td></tr>
+<tr><td>장타 · 광란</td><td>장타는 짧은 손 밀치기, 광란은 손과 검이 교차하는 연격으로 구분한다. 밀치기 직전 왼팔을 가슴에 붙인다. 광란의 세 판정은 각각 다른 접촉에 맞춘다.</td><td>장타는 평타 연타에 대한 응수로 쓴다. 광란은 두 번째 칼이 지나가고 발을 바꾸는 순간에 이탈한다.</td></tr>
+<tr><td>꿰뚫기 · 돌진 베기 · 돌진 폭발</td><td>꿰뚫기는 발을 딛고 찔러 검기를 보낸다. 돌진 두 종은 실제로 달리며 벤다. 폭발은 돌진을 마치고 내려찍은 지점에서 시작한다. 벽에 막히면 도달점도 당긴다.</td><td>찌르기는 옆으로 한 걸음, 돌진은 진행선 옆에서 추격한다. 폭발형은 검을 높이 든 자세를 확인하고 두 번째 회피를 남긴다.</td></tr>
+<tr><td>심판 · 균열</td><td>심판은 내려찍기만 잘라 써서 검이 닿는 곳에서 한 번 터뜨린다. 균열은 검끝에서 정면 한 줄, 이어 양쪽 두 줄로 지면이 갈라진다.</td><td>심판은 원 밖으로 빠졌다 재진입한다. 균열은 첫 줄을 피했다가 깨진 중앙으로 되돌아온다.</td></tr>
+<tr><td>낙하검 · 검의 왕관</td><td>낙하검은 왼손을 쥐는 순간 표적 위의 한 자루가 수직 낙하한다. 왕관은 여섯 검이 방향을 잡고 차례로 바깥을 벤다. 낙하점과 사선만 표시한다.</td><td>검의 그림자가 고정되면 걸어서 이탈한다. 왕관은 이미 발사된 방향으로 이동한다.</td></tr>
+<tr><td>검 충전 · 공중검 일제 사격 · 검진 회수</td><td>충전 때만 뒤로 걷는다. 사격은 오른손에 든 검으로 플레이어를 가리키며 시작한다. 두 자루씩 정렬한 검이 사격에서는 옆으로 눕고 검진에서는 수직으로 선다. 회수할 검에만 긴 십자 가드를 밝힌다.</td><td>사격은 반대쪽 어깨를 향해 좁혀 간다. 검진은 비워 둔 출구를 통과한 뒤 마지막 한 자루 쪽으로 돌아선다.</td></tr>
+<tr><td>연속 요격 2회 · 3회</td><td>제자리에서 빈손을 들어 움켜쥐고, 다음 핵을 부를 때 손가락을 폈다가 다시 쥔다. 추적과 고정 표시를 구분하는 기존 전용 효과를 활용한다.</td><td>핵을 사선에 넣어 후속 폭발을 지우고 고정된 사선에서는 벗어난다. 핵을 맞춰도 직선 피해는 남는다.</td></tr>
+<tr><td>일식</td><td>검을 드는 동작에 바깥 고리, 내려찍는 동작에 중심 폭발을 맞춘다. 첫 타의 안쪽 반경 2m는 무늬까지 완전히 비운다. 둘째 타는 반경 4m 전체를 표시한다.</td><td>안으로 들어간 뒤 밖으로 이탈한다. 첫 타를 피하려고 들어간 플레이어가 두 번째 예고를 확인할 시간을 보장한다.</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<div class="kicker">05　/　제작 순서</div>
+<h2>먼저 한 번의 공방을 완성한다</h2>
+<div class="grid">
+<div><h3>1　꿰뚫기 → 횡베기 → 장타</h3><p>첫 패스는 세 기술과 공격 후 복귀만 바꾼다. 정면 연타에만 반격을 열고 8초 동안 재사용을 막는다. 측후방, 기술 후 보상 시간, 격파 중에는 연타를 쌓지 않는다. 강공격으로 반격 준비를 끊으면 1.6초의 빈틈을 준다.</p></div>
+<div><h3>2　후퇴와 제자리 동작</h3><p>충전은 뒷걸음으로 받치고, 요격과 일제 사격은 발을 제자리에 둔다. 고정한 발을 축으로 틀고 큰 방향 전환에는 다시 디딘다. 몸이 실제로 움직인 거리와 발이 땅에 닿은 동안의 이동량을 따로 기록한다.</p></div>
+<div><h3>3　심판 → 검진 → 일식</h3><p>고정된 외곽선 안에만 금이 번지게 한다. 위험 구역 전체를 옅게 칠하고 진행도는 외곽을 따라 모은다. 검이 닿을 때 저음과 돌 파편을 내고, 플레이어를 맞혔을 때만 짧은 타격 정지를 준다. 회수음은 금속이 울리는 높은 한 음으로 구별한다.</p></div>
+</div>
+<p class="callout"><b>통과 기준 제안</b>　30fps 영상에서 접촉·섬광·피해 시점 차이는 1프레임 이내, 한 번 디딘 발의 수평 밀림은 평지에서 5cm 이내를 목표로 둔다. 60fps로도 재검사한다. 정면 연타, 뒤로만 달리기, 측면 회피, 벽 옆 검진을 각각 시험하고, 예고의 경계 안팎에서 실제 피격 여부를 대조한다.</p>
+<details><summary>기술 검토 근거와 구현 시 주의할 점</summary>
+<p><a href="../../Assets/10.Datas/Actor/Boss/Trial/DarkKnight/">훈련장 전용 데이터</a>에서 <code>Abilities → GA_* → motionKey → Motions → Motion_*</code>와 <code>Field_*</code>를 비교했다. <a href="../../Assets/02.Scripts/Tool/Editor/Combat/BossTrialAuthoring.cs">생성기</a>는 첫 판정과 공통 접촉 비율로 클립 전체의 재생 배율을 정한다. 바르덴의 원본 클립을 유지하고 파생 구간별로 접촉 시각을 저작한다. <a href="../../Tools/BossPort/Port.mjs">패턴 생성 데이터</a>와 재생성 과정도 함께 고쳐야 한다.</p>
+<p><a href="../../Assets/02.Scripts/GameActor/State/Enemy/EnemyAttackState.cs">공격 상태</a>는 패턴 시전 중 일반 피격 전환을 제한하며 패턴의 속도와 방향을 사용한다. <a href="../../Assets/02.Scripts/GameActor/Combat/Boss/BossPatternRun.Actions.cs">충전</a>은 첫 묶음까지 근거리에서 최대 7m/s 후퇴하고 <a href="../../Assets/02.Scripts/GameActor/Combat/Boss/BossPatternRun.cs">요격</a>은 옆으로 1.7m/s 이동한다. 두 동작 모두 현재 <code>SwingAndSlam_InP</code>를 쓴다. 이는 미끄러짐의 원인 후보이며 실제 발의 변위는 아직 측정하지 않았다.</p>
+<p>구매 팩 <code>BossyEnemy</code>의 <code>HandAndSwordSwing</code>, <code>Running_Simple</code>, <code>Running_WithAOEBlow</code>와 <code>Anime Katana Combat Pack</code>의 <code>AS_Anime_KC_Thrust</code>가 첫 비교 후보다. 파일 존재만 확인했다. 리타게팅 후 손잡이, 발과 검끝을 다시 확인한다. 이동 원본에서 얻은 변위와 패턴 이동을 이중 적용하지 않는다.</p>
+<p><a href="../../Assets/10.Datas/AI/BehaviorTree/SourceJson/Boss/Boss_Trial_DarkKnight.json">행동 트리</a>와 <a href="../../Assets/02.Scripts/GameActor/Component/Enemy/EnemyCombat.Blades.cs">패턴 선택과 검 회수</a>에서 연타 대응과 검 수량 조건을 분리한다. 기존 <code>LightHitStreak</code>를 참고하되 공격 불가 구간에서 누적한 횟수를 반격에 쓰지 않는다. <a href="../../Assets/02.Scripts/GameActor/Component/Enemy/EnemyAIController.cs">공격 후 지연</a>은 바르덴에 한해 데이터로 조정한다. 기존 일반 적의 행동 시간, 다른 보스의 장판은 유지한다.</p>
+<p><a href="../../Assets/02.Scripts/GameActor/Combat/Boss/BossFieldView.cs">일반 장판</a>과 <a href="../../Assets/02.Scripts/GameActor/Combat/Boss/BossFieldView.Intercept.cs">요격 전용 효과</a>를 구분한다. 즉시 판정은 접촉 순간 전체에, 이동하는 검기는 지나가는 구간에만 판정한다. 예고와 피해에 같은 좌표·폭을 사용하고 시전이 취소되면 남은 예고를 지운다.</p>
+</details>
+</section>
+<footer>대상　Trial_DarkKnight　·　기존 녹화본과 현 작업본 기준의 설계 제안　·　신규 동작과 조작감은 사용자 테스트 대기</footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const variants=[
+ {name:"마지막 검을 돌려줘라",length:4.3,initial:.84,
+  desc:"다섯 자루가 바깥을 막는다. 바르덴 쪽 길을 남겨 두고 여섯 번째 검만 플레이어의 발밑을 겨눈다.",
+  beats:[[0,"검을 세워 출구를 알린다"],[1.1,"양옆에서 두 자루씩 내리꽂는다"],[2.06,"다섯 번째 검으로 뒤를 막는다"],[2.35,"가운데 검의 목표를 고정한다"],[3.05,"마지막 검을 피해 되돌아간다"]],
+  tip:"검이 꽂힌 뒤 청록색 고리가 열리면 검을 주워 새 공격으로 되받아친다."},
+ {name:"검끝으로 길을 긋는다",length:1.95,initial:.7,
+  desc:"칼끝을 가슴 높이에 세운다. 뒷발이 지면을 밀고 앞발이 닿을 때 찌른다. 검기는 그 순간부터 앞으로 나아간다.",
+  beats:[[0,"검을 당겨 선을 겨눈다"],[.48,"두 줄이 선명해지며 방향을 고정한다"],[.83,"앞발 착지와 동시에 검기 발사"],[1.15,"검기가 끝에 닿고 칼을 회수한다"]],
+  tip:"옆으로 피한 뒤 다시 안으로 들어간다. 지나간 자리에 피해가 남지 않는다."},
+ {name:"내려찍은 곳에서 터진다",length:3.05,initial:1.04,
+  desc:"두 손으로 검을 들어 올린다. 심판은 원 안 전체가 위험하다. 한가운데까지 옅게 칠하고 경계의 빛으로 남은 시간을 읽게 한다.",
+  beats:[[0,"검이 올라가며 낙점이 보인다"],[.7,"양쪽 테두리의 빛이 모인다"],[1.23,"검끝이 닿으며 원 전체에 한 번 판정"],[1.55,"칼을 뽑는 틈에 접근한다"]],
+  tip:"검이 땅에 닿을 때 원 밖에 있으면 된다. 폭발 후 갈라진 흔적에는 피해가 없다."},
+ {name:"세 번째 타격에 검을 세운다",length:1.8,initial:.49,
+  desc:"정면에서 연타를 받으면 바르덴이 한 발을 뒤로 빼고 칼을 세운다. 칼등을 장갑에 부딪치는 소리와 손의 빛으로 응수를 예고한다.",
+  beats:[[0,"칼을 세우고 왼손을 당긴다"],[.34,"앞발을 고정하고 어깨를 튼다"],[.65,"짧게 밀쳐 정면만 맞힌다"],[.92,"옆을 내준 채 팔을 회수한다"]],
+  tip:"옆으로 피하거나 강공격으로 자세를 깬다. 점선은 손이 닿는 범위를 설명하기 위한 표시다. 실제 바닥에는 띄우지 않는다."}
+];
+const slider=$("input"),scene=$("#scene"),tabs=[...document.querySelectorAll("nav button")];
+let mode=0,t=0,playing=false,light=false,rate=1,last=0;
+const unit=x=>Math.max(0,Math.min(1,x));
+const step=(a,b)=>unit((t-a)/(b-a));
+const ease=x=>x*x*(3-2*x);
+const go=(a,b)=>ease(step(a,b));
+const wrap=(x,y,s,content,opacity=1)=>`<g transform="translate(${x} ${y}) ${s}" opacity="${opacity}">${content}</g>`;
+const use=(id,x,y,s=1,r=0,o=1)=>wrap(x,y,`rotate(${r}) scale(${s})`,`<use href="#${id}"/>`,o);
+const round=(r,fill,stroke="none",width=1,extra="")=>`<circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
+const path=(d,stroke,w=1,fill="none",other="")=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${other}/>`;
+const point=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
+function mark(x,y,content,shade=.35){return wrap(x+5,y+9,"scale(1 .4)",round(27,"#080913","none",1,'filter="url(#halo)"'),shade)+content}
+function spark(x,y,n,k,c){
+ let s="";
+ for(let i=0;i<n;i++){
+  const a=i*2.39996,r=8+((i*41)%27)*k;
+  const u=r*Math.cos(a),v=r*Math.sin(a)*.58-k*(i%9)*4;
+  s+=path(`M${u} ${v}l${Math.cos(a)*2} ${-3-k*4}`,c,1+i%2);
+ }
+ return wrap(x,y,"",s,1-k);
+}
+function cracks(r,progress){
+ let s="";
+ for(let i=0;i<10;i++){
+  const a=i*.6283+.12*Math.sin(i*5);
+  const dots=[.1,.31,.41,.63,.76,.91].map((k,j)=>point(k*r*(.86+.1*Math.cos(2*i))*progress,a+Math.sin(j*8+i*17)*.082));
+  const d="M"+dots.join("L")+"M"+dots[3]+"L"+point(r*.75*progress,a+.19);
+  s+=path(d,"#28131c",3)+path(d,"#ffad85",1.15);
+ }
+ return s;
+}
+function seal(x,y,r,p,kind=0){
+ const bright=light?"#ab1235":"#ff5768",lip=light?"#fff1cd":"#ffe7a7";
+ let s=round(r,"#320e21",bright,8,'opacity=".34" filter="url(#halo)"');
+ s+=round(r,"url(#heat)","#401626",5)+round(r,"none",bright,2.8);
+ s+=round(r-5,"none",bright,1,'opacity=".55"');
+ const count=kind===1?3:kind===2?6:1;
+ for(let i=0;i<2*count;i++){
+  const a=i*180/count;
+  s+=wrap(0,0,`rotate(${a}) translate(0 ${-r})`,path("M-8 0L0 -4 8 0 0 12Z","#48142a",1,bright)+path("M-3 0H3",lip,1.6));
+ }
+ if(p>.01){
+  const edge=round(r-2,"none",lip,3.5,`pathLength="100" stroke-dasharray="${p*50} 100"`);
+  s+=wrap(0,0,"rotate(90)",edge+wrap(0,0,"scale(1 -1)",edge));
+ }
+ if(kind===2)s+=cracks(r,.24+.69*p);
+ else s+=path("M0 -22L7 0 0 22 -7 0Z M-17 0H17",bright,2);
+ return wrap(x,y,"scale(1 .60)",s);
+}
+function impact(x,y,r,u){
+ if(u<0||u>.42)return "";
+ const k=u/.42;
+ const stone=wrap(x,y,"scale(1 .6)",cracks(r,1)+round(r,"url(#pool)","#ff8662",3),1-k);
+ return stone+wrap(x,y,"scale(1 .35)",round(r*.7,"#ffe1ad","none",1,'filter="url(#halo)"'),Math.max(0,1-6*k))+spark(x,y,26,k,"#ffcc92");
+}
+function sword(x,y,s=1,angle=0,lit=false){
+ return wrap(x,y,`rotate(${angle}) scale(${s})`,path("M0 0V-80",lit?"#6cffda":"#be87ff",12,"none",'filter="url(#halo)" opacity=".68"')+use("blade",0,0)+(lit?path("M-24 -68H24M0 -85V-51","#c7fff5",2):""));
+}
+function rack(){
+ let floor="",air="";
+ const points=[[-207,-69,1.1],[207,-69,1.1],[-145,88,1.58],[145,88,1.58],[0,154,2.06],[0,0,3.05]];
+ for(const [i,[x,y,at]] of points.entries()){
+  const X=425+x,Y=230+y,final=i===5,R=final?91:69;
+  const from=final?2.35:0,p=unit((t-from)/(at-from)),u=t-at;
+  if(t>=from&&t<at)floor+=seal(X,Y,R,p,final?1:0);
+  if(t>=at)floor+=impact(X,Y,R,u);
+  if(final&&u>=.15)floor+=wrap(X,Y,"scale(1 .6)",round(53,"#22716c66","#113337",6)+round(53,"none","#63ffdb",3,'stroke-dasharray="15 5"')+round(45,"none","#9ffff1",1));
+  if(!final&&u>.32)continue;
+  const height=(1-Math.pow(step(at-.31,at),2))*41;
+  const raise=final?1.08-.08*go(2.14,2.35):1;
+  const color=final?"#ffe9b2":"#cf9fff";
+  const leg=path(`M${X} ${Y}v${-height}`,color,1.5,"none",'stroke-dasharray="2 5"');
+  const gem=sword(X,Y-height,(final?1.14:.87)*raise,0,final&&u>=.15)
+    +(final&&u<.15?wrap(X,Y-height-77*raise,"",path("M-36 0H36M0 -12V12","#ffe69c",2)+round(4,"#fff6c8")):"");
+  air+=wrap(0,0,"",(t>=from?leg:"")+gem,final?1:1-unit(u/.32));
+ }
+ const retreat=go(2.42,2.99)-go(3.36,4.1);
+ const px=425+55*retreat,py=230-104*retreat;
+ return floor+use("knight",425,34,.9)+air+use("hero",px,py,1.1);
+}
+function skewer(){
+ let s="";
+ const p=step(0,.83), travel=step(.83,1.15),head=111+274*travel;
+ const x=425+112*go(.5,.88),y=296-94*go(.9,1.79);
+ if(t<1.15){
+  const c=light?"#a10d30":"#ff6469";
+  s+=path(`M381 ${head}V385H469V${head}Z`,"#48192d",6,"#ac1e3d44");
+  s+=path(`M381 ${head}V385H469V${head}Z`,c,2.4,"#e8404522",t<.48?'stroke-dasharray="12 5"':"");
+  s+=path(`M388 ${head}V${head+(385-head)*p} M462 ${head}V${head+(385-head)*p}`,"#ffc397",2);
+  s+=path(`M425 ${head}V385`,c,1.5);
+  if(t>=.83)s+=wrap(425,head,"",path("M-43 -12Q0 16 43 -12","#ff5f34",18,"none",'filter="url(#halo)"')+path("M-43 -12Q0 16 43 -12","#fff6c8",5)+path("M0 2V-52","#fff1c8",3));
+ }
+ const z=go(.68,.83)-go(1.16,1.59);
+ s+=use("knight",425,66+23*z,1.1)+sword(452-27*z,138+47*z,.84,15*(1-z));
+ if(t>=.83&&t<1.1)s+=spark(425,121,12,step(.83,1.1),"#ffe2af");
+ return s+use("hero",x,y);
+}
+function judge(){
+ const u=t-1.23;
+ const fire=go(1.03,1.23)-go(2.32,2.95);
+ const run=go(.59,1.15)-go(1.42,2.28);
+ const x=425+221*run,y=283+32*run-77*go(1.48,2.34);
+ return (u<0?seal(425,248,210,step(0,1.23),2):impact(425,248,210,u))+
+  mark(425,192,use("knight",425,192+17*fire,1.2))+
+  sword(425,164+84*fire,1.18,26*(1-fire))+use("hero",x,y);
+}
+function counter(){
+ const k=go(.51,.65)-go(.87,1.18),run=go(.34,.67);
+ const side=go(.08,.43);
+ let s="";
+ if(t<.77)s+=path("M425 209L553 278A150 104 0 0 1 297 278Z",light?"#982d37":"#ff8880",2,"#db4b4721",'stroke-dasharray="6 7"');
+ s+=use("knight",425,186+k*27,1.4,13*side)+sword(394,209,.92,-25+25*side);
+ s+=wrap(454-20*k,198+88*k,"",round(28,"url(#pool)")+round(6,"#ffe7b3","#542831",1.4));
+ if(t>=.65&&t<.88)s+=spark(428,286,20,step(.65,.88),"#ffcc82");
+ return s+use("hero",425+127*run,277-95*run,1.12,run*-90);
+}
+function draw(){
+ const v=variants[mode];
+ scene.innerHTML=[rack,skewer,judge,counter][mode]();
+ slider.value=t;
+ $("#timer").textContent=t.toFixed(2)+" / "+v.length.toFixed(2)+"초";
+ document.querySelectorAll("#beats li").forEach((li,i)=>li.classList.toggle("on",t>=v.beats[i][0]&&(i+1===v.beats.length||t<v.beats[i+1][0])));
+}
+function stop(){playing=false;$("#play").textContent="▶ 재생"}
+function seek(n){stop();t=n;draw()}
+function pick(i){
+ mode=i;
+ const v=variants[i];
+ tabs.forEach((el,j)=>el.setAttribute("aria-pressed",String(j===i)));
+ $("#title").textContent=v.name;
+ $("#desc").textContent=v.desc;
+ $("#tip").textContent=v.tip;
+ $("#beats").innerHTML=v.beats.map(([time,caption])=>`<li><button aria-label="${time}초로 이동">${time.toFixed(2)}초</button><span>${caption}</span></li>`).join("");
+ document.querySelectorAll("#beats button").forEach((el,j)=>el.onclick=()=>seek(v.beats[j][0]));
+ slider.max=v.length;
+ seek(v.initial);
+}
+let raf=0;
+function tick(now){
+ if(!playing)return;
+ t=Math.min(variants[mode].length,t+Math.max(0,Math.min(100,now-last))*.001*rate);
+ last=now;draw();
+ if(t>=variants[mode].length)stop();
+ else raf=requestAnimationFrame(tick);
+}
+tabs.forEach((el,i)=>el.onclick=()=>pick(i));
+slider.oninput=()=>seek(Number(slider.value));
+$("#play").onclick=()=>{
+ if(playing){stop();return}
+ if(t>=variants[mode].length||t===variants[mode].initial)t=0;
+ playing=true;last=performance.now();$("#play").textContent="Ⅱ 정지";
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+};
+$("#rate").onclick=()=>{rate=rate===1 ? .5 : 1;$("#rate").textContent=rate+"배속"};
+$("#shade").onclick=()=>{
+ light=!light;
+ $("#ground").setAttribute("fill",light?"url(#day)":"url(#rock)");
+ $("#vignette").setAttribute("opacity",light ? .2 : 1);
+ $("#shade").textContent=light?"어두운 바닥으로":"밝은 바닥으로";
+ draw();
+};
+const clip=$("video");
+document.querySelectorAll("[data-cue]").forEach(b=>b.onclick=()=>{
+ stop();clip.currentTime=Number(b.dataset.cue);
+ clip.play().catch(()=>{clip.controls=true});
+});
+pick(0);
+</script>
+</body>
+</html>

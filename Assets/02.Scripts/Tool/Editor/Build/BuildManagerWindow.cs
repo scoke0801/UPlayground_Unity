@@ -16,13 +16,14 @@ namespace UPlayGround.Tool.Editor.Build
     {
         private const string ProfileFolder = "Assets/10.Datas/Build";
         private const string ProfilePrefKey = "UPlayGround.BuildManager.ProfileGuid";
-        private static readonly string[] s_modeLabels = { "전체 (번들 + exe)", "번들만 (대상 폴더 교체)", "exe만 (기존 콘텐츠 사용)" };
+        private static readonly string[] s_modeLabels = { "전체 (번들 최신화 + exe)", "번들만 (변경분 반영)", "exe만 (기존 콘텐츠 사용)" };
 
         [SerializeField] private BuildManagerProfileSO _profile;
         private SerializedObject _serializedProfile;
         private ReorderableList _scenes;
         private BuildManagerMode _mode;
         private bool _allowStaleContent;
+        private bool _forceContentBuild;
         private bool _excludeTestScenes = true;
         private bool _showGroups;
         private bool _needsStatus = true;
@@ -99,6 +100,8 @@ namespace UPlayGround.Tool.Editor.Build
                     _mode = (BuildManagerMode)GUILayout.SelectionGrid((int)_mode, s_modeLabels, 1);
                     if (_mode == BuildManagerMode.PlayerOnly)
                         _allowStaleContent = EditorGUILayout.ToggleLeft("검사 불일치 콘텐츠 재사용 (고급)", _allowStaleContent);
+                    else
+                        _forceContentBuild = EditorGUILayout.ToggleLeft("입력이 같아도 Addressables 빌드 실행 (Unity 캐시 유지)", _forceContentBuild);
                     if (EditorGUI.EndChangeCheck()) InvalidateStatus();
                     if (!_needsStatus)
                         foreach (BuildIssue issue in _issues)
@@ -269,7 +272,8 @@ namespace UPlayGround.Tool.Editor.Build
             RefreshStatus();
             if (_assessment == null || BuildPreflight.HasError(_issues)) return;
             if (!EditorUtility.DisplayDialog("빌드 실행", s_modeLabels[(int)_mode] + "\n" + _profile.GetOutputDirectory() + "\n기존 파일을 갱신합니다.", "실행", "취소")) return;
-            BuildManagerResult result = BuildManagerRunner.Run(_profile, _mode, _allowStaleContent);
+            BuildManagerResult result = BuildManagerRunner.Run(_profile, _mode, _allowStaleContent, _forceContentBuild);
+            _forceContentBuild = false;
             _lastResult = (result.Success ? "성공: " : "실패: ") + result.Summary;
             if (result.Elapsed > TimeSpan.Zero)
                 _lastResult += $"\n총 시간 {result.Elapsed:c} · BuildTimings.log";

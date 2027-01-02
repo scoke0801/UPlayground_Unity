@@ -21,12 +21,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Database
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 018aa6a034d548a4b94d8d9eb39a6dd7
-    m_Address: UIPrefabDatabase
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Database
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4c9a2f7b6e1d48a4d92b3c5e08f7a641
     m_Address: SpeakerPortraitTable
     m_ReadOnly: 0
@@ -55,12 +49,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e2a7edcbeea74d2438ccf623a9ca7205
-    m_Address: UIRoot
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Config
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 12555e14218dc364695cc81d97ae719f, type: 2}

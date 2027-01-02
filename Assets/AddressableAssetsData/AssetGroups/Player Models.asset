@@ -21,12 +21,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - PlayerModel.Hwarin
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4cc9c36edac443969daa7d6df383b3c1
-    m_Address: Player/Model/Yeohwa
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PlayerModel.Yeohwa
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 184f4db1ce8b24e469cef59b3870e614
     m_Address: Player/Model/Lili
     m_ReadOnly: 0

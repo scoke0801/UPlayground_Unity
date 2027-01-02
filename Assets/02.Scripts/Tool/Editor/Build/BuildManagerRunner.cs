@@ -75,6 +75,10 @@ namespace UPlayGround.Tool.Editor.Build
             string executable = BuildManagerFiles.GetExecutablePath(outputDirectory, profile.executableName);
             string catalogDirectory = Addressables.BuildPath;
             string cachedCatalogHash = BuildManagerFiles.ComputeCatalogHash(catalogDirectory);
+            var cache = BuildManagerFiles.ReadManifest(BuildManagerFingerprint.GetContentRecordDirectory(profile.buildTarget));
+            var player = BuildManagerFiles.ReadManifest(outputDirectory);
+            string playerAa = BuildManagerFiles.GetPlayerAaDirectory(executable);
+            string content = BuildManagerFingerprint.ComputeContent(AddressableAssetSettingsDefaultObject.Settings, out var groups);
 
             return new BuildPreflightInput
             {
@@ -87,16 +91,21 @@ namespace UPlayGround.Tool.Editor.Build
                 ExpectedExecutableName = profile.executableName,
                 CurrentScriptsHash = ComputePlayerScriptsHash(),
                 CurrentPlayerSettingsHash = BuildManagerFingerprint.ComputePlayerSettings(profile),
-                CurrentContentSourceHash = BuildManagerFingerprint.ComputeContent(AddressableAssetSettingsDefaultObject.Settings),
+                CurrentContentSourceHash = content,
+                CurrentGroupHashes = groups,
+                CacheIncomplete = cache == null || string.IsNullOrEmpty(cache.outputStamp)
+                    || cache.outputStamp != BuildManagerFiles.OutputStamp(catalogDirectory),
+                PlayerContentIncomplete = player == null || string.IsNullOrEmpty(player.outputStamp)
+                    || player.outputStamp != BuildManagerFiles.OutputStamp(playerAa),
                 BuildTargetMatches = EditorUserBuildSettings.activeBuildTarget == profile.buildTarget,
                 IsSupportedTarget = profile.buildTarget == BuildTarget.StandaloneWindows64,
                 Scenes = profile.GetScenePaths(),
                 SceneExists = path => File.Exists(path),
-                PlayerManifest = BuildManagerFiles.ReadManifest(outputDirectory),
+                PlayerManifest = player,
                 PlayerAaFolderExists = Directory.Exists(BuildManagerFiles.GetPlayerAaDirectory(executable)),
                 PlayerExecutableExists = File.Exists(executable),
                 PlayerCatalogHash = BuildManagerFiles.ComputeCatalogHash(BuildManagerFiles.GetPlayerAaDirectory(executable)),
-                CachedContentManifest = BuildManagerFiles.ReadManifest(BuildManagerFingerprint.GetContentRecordDirectory(profile.buildTarget)),
+                CachedContentManifest = cache,
                 CachedCatalogHash = cachedCatalogHash,
                 CatalogExists = !string.IsNullOrEmpty(cachedCatalogHash),
                 CatalogWriteUtc = GetCatalogWriteUtc(catalogDirectory),
@@ -105,7 +114,7 @@ namespace UPlayGround.Tool.Editor.Build
             };
         }
 
-        public static BuildManagerResult Run(BuildManagerProfileSO profile, BuildManagerMode mode, bool allowStaleContent)
+        public static BuildManagerResult Run(BuildManagerProfileSO profile, BuildManagerMode mode, bool allowStaleContent, bool forceContentBuild = false)
         {
             var timing = new BuildTiming();
             var result = new BuildManagerResult();
@@ -122,6 +131,7 @@ namespace UPlayGround.Tool.Editor.Build
             }
 
             BuildPreflightInput input = CreateInput(profile, mode, allowStaleContent);
+            input.ForceContentBuild = forceContentBuild;
             result.Issues = BuildPreflight.Evaluate(input);
             if (BuildPreflight.HasError(result.Issues))
             {
@@ -183,31 +193,54 @@ namespace UPlayGround.Tool.Editor.Build
             string outputDirectory = profile.GetOutputDirectory();
             string executable = BuildManagerFiles.GetExecutablePath(outputDirectory, profile.executableName);
 
-            if (mode != BuildManagerMode.PlayerOnly)
+            var cache = input.CachedContentManifest;
+            bool rebuild = BuildPreflight.NeedsContentBuild(input);
+            string contentSummary = "기존 콘텐츠 재사용";
+            if (rebuild)
             {
                 timing.Begin("Addressables 빌드");
-                BuildContent();
+                string record = BuildManagerFingerprint.GetContentRecordDirectory(profile.buildTarget);
+                // 실패한 빌드의 일부 산출물을 다음 실행에서 재사용하지 않는다.
+                BuildManagerFiles.WriteManifest(record, new BuildManifest());
+                DateTime started = DateTime.UtcNow;
+                int builtCount = BuildContent();
                 timing.Begin("콘텐츠 빌드 기록 저장");
-                BuildManagerFiles.WriteManifest(BuildManagerFingerprint.GetContentRecordDirectory(profile.buildTarget), new BuildManifest
+                var bundles = BuildManagerFiles.BundleNames(Addressables.BuildPath);
+                contentSummary = BuildManagerFiles.BuildStatistics(cache?.bundles, bundles, started, builtCount);
+                cache = new BuildManifest
                 {
                     unityVersion = input.ExpectedUnityVersion, buildTarget = input.ExpectedBuildTarget,
                     scriptsHash = input.CurrentScriptsHash, contentSourceHash = input.CurrentContentSourceHash,
+                    groupHashes = input.CurrentGroupHashes, bundles = bundles,
+                    outputStamp = BuildManagerFiles.OutputStamp(Addressables.BuildPath),
                     catalogHash = BuildManagerFiles.ComputeCatalogHash(Addressables.BuildPath),
                     contentBuiltAtUtc = DateTime.UtcNow.ToString("o"),
-                });
+                };
+                if (string.IsNullOrEmpty(cache.outputStamp))
+                    throw new InvalidOperationException("생성된 번들·카탈로그·설정을 확인할 수 없습니다.");
+                BuildManagerFiles.WriteManifest(record, cache);
             }
 
             if (mode == BuildManagerMode.ContentOnly)
             {
-                timing.Begin("콘텐츠 배포");
-                BuildManagerFiles.DeployContent(Addressables.BuildPath, BuildManagerFiles.GetPlayerAaDirectory(executable));
                 BuildManifest manifest = input.PlayerManifest;
-                manifest.contentBuiltAtUtc = DateTime.UtcNow.ToString("o");
-                manifest.catalogHash = BuildManagerFiles.ComputeCatalogHash(Addressables.BuildPath);
+                if (BuildPreflight.CanSkipDeployment(input))
+                {
+                    result.Success = true;
+                    result.Summary = "번들과 대상 폴더가 일치하여 빌드와 배포를 생략했습니다.";
+                    return;
+                }
+                timing.Begin("콘텐츠 배포");
+                string destination = BuildManagerFiles.GetPlayerAaDirectory(executable);
+                bool trusted = !input.PlayerContentIncomplete && manifest.catalogHash == input.PlayerCatalogHash;
+                var deployment = BuildManagerFiles.DeployContent(Addressables.BuildPath, destination, trusted);
+                manifest.outputStamp = BuildManagerFiles.OutputStamp(destination);
+                manifest.contentBuiltAtUtc = cache.contentBuiltAtUtc;
+                manifest.catalogHash = cache.catalogHash;
                 manifest.contentSourceHash = input.CurrentContentSourceHash;
                 BuildManagerFiles.WriteManifest(outputDirectory, manifest);
                 result.Success = true;
-                result.Summary = "콘텐츠를 기존 플레이어에 반영했습니다. 플레이어는 다시 빌드하지 않았습니다.";
+                result.Summary = contentSummary + "\n" + deployment;
                 return;
             }
 
@@ -225,7 +258,7 @@ namespace UPlayGround.Tool.Editor.Build
 
             WritePlayerManifest(profile, input, outputDirectory);
             result.Success = true;
-            result.Summary = mode == BuildManagerMode.Full ? "콘텐츠와 플레이어를 빌드했습니다." : "기존 콘텐츠로 플레이어를 빌드했습니다.";
+            result.Summary = contentSummary + "\n플레이어 빌드 완료";
         }
 
         private sealed class BuildTiming
@@ -258,8 +291,7 @@ namespace UPlayGround.Tool.Editor.Build
                 text.AppendLine($"{_startedAt:O} | {profile.profileName} | {mode} | {profile.buildTarget} | {profile.GetBuildOptions()}");
                 text.AppendLine($"결과: {(result.Success ? "성공" : "실패")} | 총 시간: {result.Elapsed:c}");
                 text.Append(_steps);
-                if (!result.Success)
-                    text.AppendLine(result.Summary);
+                text.AppendLine(result.Summary);
                 if (result.Report != null)
                 {
                     text.AppendLine("Unity Player 세부 단계 (하위 단계는 상위 시간에 포함)");
@@ -281,11 +313,12 @@ namespace UPlayGround.Tool.Editor.Build
             }
         }
 
-        private static void BuildContent()
+        private static int BuildContent()
         {
             AddressableAssetSettings.BuildPlayerContent(out AddressablesPlayerBuildResult contentResult);
             if (!string.IsNullOrEmpty(contentResult.Error))
                 throw new InvalidOperationException("Addressables 빌드 실패: " + contentResult.Error);
+            return contentResult.AssetBundleBuildResults.Count;
         }
 
         private static BuildReport BuildPlayer(BuildManagerProfileSO profile, IReadOnlyList<string> scenes, string executable)
@@ -327,6 +360,8 @@ namespace UPlayGround.Tool.Editor.Build
             BuildManagerFiles.WriteManifest(outputDirectory, new BuildManifest
             {
                 profileName = profile.profileName,
+                outputStamp = BuildManagerFiles.OutputStamp(BuildManagerFiles.GetPlayerAaDirectory(
+                    BuildManagerFiles.GetExecutablePath(outputDirectory, profile.executableName))),
                 executableName = profile.executableName,
                 unityVersion = input.ExpectedUnityVersion,
                 buildTarget = input.ExpectedBuildTarget,

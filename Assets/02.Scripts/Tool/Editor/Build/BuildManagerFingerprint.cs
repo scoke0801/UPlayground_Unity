@@ -28,23 +28,47 @@ namespace UPlayGround.Tool.Editor.Build
         }
 
         /// <summary>주소 지정 에셋의 간접 참조와 그룹·프로필 설정을 번들 입력으로 기록한다.</summary>
-        public static string ComputeContent(AddressableAssetSettings settings)
+        public static string ComputeContent(AddressableAssetSettings settings) => ComputeContent(settings, out _);
+
+        public static string ComputeContent(AddressableAssetSettings settings, out string[] groupHashes)
         {
+            groupHashes = Array.Empty<string>();
             if (settings == null) return string.Empty;
+            var groups = new List<string>();
             var rows = new List<string> { settings.activeProfileId, "remoteCatalog:" + settings.BuildRemoteCatalog };
+            string settingsPath = AssetDatabase.GetAssetPath(settings);
+            if (!string.IsNullOrEmpty(settingsPath))
+                rows.Add(File.ReadAllText(settingsPath));
+            rows.Add(File.ReadAllText("Packages/packages-lock.json"));
+            rows.Add(PlayerSettings.bundleVersion);
+            rows.Add(File.ReadAllText("ProjectSettings/ProjectSettings.asset"));
             foreach (string variable in settings.profileSettings.GetVariableNames())
                 rows.Add(variable + ":" + settings.profileSettings.GetValueByName(settings.activeProfileId, variable));
+            AddRenderingInputs(rows);
+            groups.Add("공통 설정|" + HashRows(rows));
             foreach (AddressableAssetGroup group in settings.groups)
             {
                 if (group == null) continue;
+                rows.Clear();
                 rows.Add(EditorJsonUtility.ToJson(group));
                 foreach (AddressableAssetGroupSchema schema in group.Schemas)
                     rows.Add(EditorJsonUtility.ToJson(schema));
                 foreach (AddressableAssetEntry entry in group.entries)
-                    rows.Add(entry.guid + ":" + AssetDatabase.GetAssetDependencyHash(entry.AssetPath));
+                {
+                    string path = entry.AssetPath;
+                    rows.Add(entry.guid + ":" + path + ":" + AssetDatabase.GetAssetDependencyHash(path));
+                    if (!AssetDatabase.IsValidFolder(path)) continue;
+                    foreach (string guid in AssetDatabase.FindAssets("", new[] { path }))
+                    {
+                        string child = AssetDatabase.GUIDToAssetPath(guid);
+                        rows.Add(guid + ":" + child + ":" + AssetDatabase.GetAssetDependencyHash(child));
+                    }
+                }
+                groups.Add(group.Name + "|" + HashRows(rows));
             }
-            AddRenderingInputs(rows);
-            return HashRows(rows);
+            string hash = HashRows(groups);
+            groupHashes = groups.ToArray();
+            return hash;
         }
 
         private static void AddRenderingInputs(List<string> rows)

@@ -193,6 +193,31 @@ namespace UPlayGround.BuildManager.Tests
             Assert.IsTrue(schema.IncludeAddressInCatalog);
         }
 
+        [TestCase("Combat_Data", true, "PartyConfig", "FXPrefabDatabase")]
+        [TestCase("UI_Data", true, "EquipmentAtlas", "ItemAtlas")]
+        [TestCase("Content_Data", true, "MapConfigDatabase", "QuestDatabase")]
+        [TestCase("Combat_Actors", false, "ActorDatabase", "Combat/PlayerExecutionPolicy")]
+        [TestCase("UI_Views", false, "UIRoot", "UIPrefabDatabase")]
+        [TestCase("Content_Items", false, "ItemDatabase", "StartingInventory")]
+        public void DataPacking_PreservesAddressesAndSharedRoots(string name, bool separate, string first, string second)
+        {
+            var settings = UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.Settings;
+            var group = settings.FindGroup(name);
+            Assert.IsNotNull(group);
+            var schema = group.GetSchema<UnityEditor.AddressableAssets.Settings.GroupSchemas.BundledAssetGroupSchema>();
+            Assert.IsTrue(schema.IncludeInBuild && schema.IncludeAddressInCatalog);
+            Assert.AreEqual(separate ? "PackSeparately" : "PackTogether", schema.BundleMode.ToString());
+            var addresses = new System.Collections.Generic.List<string>();
+            foreach (var entry in group.entries)
+            {
+                Assert.IsNotEmpty(entry.AssetPath);
+                Assert.AreSame(group, settings.FindAssetEntry(entry.guid).parentGroup);
+                addresses.Add(entry.address);
+            }
+            CollectionAssert.Contains(addresses, first);
+            CollectionAssert.Contains(addresses, second);
+        }
+
         [Test]
         public void FreshnessCheck_IncludesGroupSettings()
         {
@@ -322,6 +347,85 @@ namespace UPlayGround.BuildManager.Tests
             {
                 if (Directory.Exists(root))
                     Directory.Delete(root, true);
+            }
+        }
+
+        [Test]
+        public void BuildDecision_UsesPlayerOrCacheUnlessForced()
+        {
+            var input = Input(BuildManagerMode.Full);
+            Assert.IsFalse(BuildPreflight.NeedsContentBuild(input));
+            input.ForceContentBuild = true;
+            Assert.IsTrue(BuildPreflight.NeedsContentBuild(input));
+            input.Mode = BuildManagerMode.PlayerOnly;
+            Assert.IsFalse(BuildPreflight.NeedsContentBuild(input));
+            input.Mode = BuildManagerMode.ContentOnly;
+            input.ForceContentBuild = false;
+            input.CacheIncomplete = true;
+            Assert.IsFalse(BuildPreflight.NeedsContentBuild(input));
+            input.PlayerContentIncomplete = true;
+            Assert.IsTrue(BuildPreflight.NeedsContentBuild(input));
+            input.CacheIncomplete = false;
+            Assert.IsFalse(BuildPreflight.NeedsContentBuild(input));
+            input.CurrentContentSourceHash = "new";
+            Assert.IsTrue(BuildPreflight.NeedsContentBuild(input));
+        }
+
+        [Test]
+        public void Reuse_RequiresCompleteCacheAndReportsChangedGroups()
+        {
+            var input = Input(BuildManagerMode.ContentOnly);
+            input.CachedContentManifest.groupHashes = new[] { "UI|old", "Combat|same", "Removed|old" };
+            input.CurrentGroupHashes = new[] { "UI|new", "Combat|same", "Added|new" };
+            string reasons = string.Join(" ", BuildPreflight.Assess(input).Reasons);
+            StringAssert.Contains("UI", reasons);
+            StringAssert.Contains("Removed", reasons);
+            StringAssert.Contains("Added", reasons);
+            StringAssert.DoesNotContain("Combat", reasons);
+            input.PlayerContentIncomplete = true;
+            Assert.AreEqual(BuildManagerMode.ContentOnly, BuildPreflight.Assess(input).RecommendedMode);
+            Assert.IsTrue(BuildPreflight.CanReuseCachedContent(input));
+            input.CacheIncomplete = true;
+            Assert.IsFalse(BuildPreflight.CanReuseCachedContent(input));
+            input.Mode = BuildManagerMode.PlayerOnly;
+            input.AllowStaleContent = true;
+            Assert.IsTrue(BuildPreflight.HasError(BuildPreflight.Evaluate(input)));
+        }
+
+        [Test]
+        public void DeployContent_SkipsIdenticalAndRepairsSameLengthAndMissingBundles()
+        {
+            string root = Path.Combine(Path.GetTempPath(), "BuildDelta_" + Guid.NewGuid().ToString("N"));
+            string src = Path.Combine(root, "src");
+            string dst = Path.Combine(root, "dst");
+            string nested = Path.Combine("Win", "Sub", "test.bundle");
+            string file = Path.Combine(dst, nested);
+            try
+            {
+                Directory.CreateDirectory(Path.Combine(src, "Win", "Sub"));
+                File.WriteAllText(Path.Combine(src, nested), "abc");
+                File.WriteAllText(Path.Combine(src, "settings.json"), "{}");
+                File.WriteAllText(Path.Combine(src, "catalog.bin"), "catalog");
+                Assert.AreEqual(1, BuildManagerFiles.DeployContent(src, dst).Copied);
+                string stamp = BuildManagerFiles.OutputStamp(dst);
+                Assert.IsNotEmpty(stamp);
+                var unchanged = BuildManagerFiles.DeployContent(src, dst);
+                Assert.AreEqual(1, unchanged.Reused);
+                Assert.AreEqual(0, unchanged.Bytes);
+                File.WriteAllText(file, "bad");
+                File.SetLastWriteTimeUtc(file, DateTime.UtcNow.AddDays(-1));
+                Assert.AreNotEqual(stamp, BuildManagerFiles.OutputStamp(dst));
+                Assert.AreEqual(3, BuildManagerFiles.DeployContent(src, dst).Bytes);
+                Assert.AreEqual("abc", File.ReadAllText(file));
+                File.Delete(file);
+                Assert.IsEmpty(BuildManagerFiles.OutputStamp(dst));
+                Assert.AreEqual(1, BuildManagerFiles.DeployContent(src, dst).Copied);
+                File.Delete(Path.Combine(dst, "settings.json"));
+                Assert.IsEmpty(BuildManagerFiles.OutputStamp(dst));
+            }
+            finally
+            {
+                if (Directory.Exists(root)) Directory.Delete(root, true);
             }
         }
 

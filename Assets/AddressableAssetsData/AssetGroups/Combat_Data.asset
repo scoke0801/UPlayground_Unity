@@ -56,12 +56,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Actor
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b25552ac45df57f4a9916270b184490d
-    m_Address: ActorDatabase
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Database
-    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 12555e14218dc364695cc81d97ae719f, type: 2}
   m_SchemaSet:

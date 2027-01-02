@@ -41,12 +41,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8a2d353fbbabc154a9fa5052b89d3c27
-    m_Address: StartingInventory
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a2af1c6aea8cbee45aaec418a40c4d72
     m_Address: MapConfigDatabase
     m_ReadOnly: 0
@@ -60,12 +54,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d2d10791be7db9844ac959719e8eee6c
     m_Address: QuestDatabase
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Database
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f0b191b3781496047962d00691026a2e
-    m_Address: ItemDatabase
     m_ReadOnly: 0
     m_SerializedLabels:
     - Database

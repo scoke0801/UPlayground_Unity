@@ -72,6 +72,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d47f07eb3f0045f4184da67cdf492ae6, type: 2}
   - {fileID: 11400000, guid: dd874b817f97f6a4f9477f2fc983ef39, type: 2}
   - {fileID: 11400000, guid: ebaf7a86de0c8b0488b76a2bdb03f022, type: 2}
+  - {fileID: 11400000, guid: b7951a4ce86c45658875f9a43feeec3d, type: 2}
+  - {fileID: 11400000, guid: ffdbce603dbe4fa5bd856e19fa800d9d, type: 2}
+  - {fileID: 11400000, guid: 42717e7a968746c89d21f03b44540426, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -119,7 +122,6 @@ MonoBehaviour:
     - ingame
     - PlayerModel.Raon
     - PlayerModel.Hwarin
-    - PlayerModel.Yeohwa
     - PlayerModel.Reine
     - PlayerModel.Lian
     - PlayerModel.SeolA

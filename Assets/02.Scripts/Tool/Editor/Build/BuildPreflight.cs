@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace UPlayGround.Tool.Editor.Build
 {
@@ -17,11 +18,21 @@ namespace UPlayGround.Tool.Editor.Build
             result.PlayerNeedsBuild = playerIssues.Count > 0;
             foreach (BuildIssue issue in playerIssues) result.Reasons.Add(issue.Message);
             BuildManifest player = input.PlayerManifest;
-            result.ContentNeedsBuild = player == null || string.IsNullOrEmpty(player.contentSourceHash)
+            result.ContentNeedsBuild = input.PlayerContentIncomplete || player == null || string.IsNullOrEmpty(player.contentSourceHash)
                 || player.contentSourceHash != input.CurrentContentSourceHash
                 || string.IsNullOrEmpty(input.PlayerCatalogHash) || input.PlayerCatalogHash != player.catalogHash;
             if (result.ContentNeedsBuild)
-                result.Reasons.Add("대상 폴더의 번들 기록이 없거나 콘텐츠 입력·카탈로그가 달라졌습니다.");
+                result.Reasons.Add("대상 폴더의 콘텐츠 입력·카탈로그·번들 파일 또는 기록이 다릅니다.");
+            var previous = input.CachedContentManifest;
+            if (previous?.groupHashes != null && input.CurrentGroupHashes != null)
+            {
+                var changed = previous.groupHashes.Except(input.CurrentGroupHashes)
+                    .Concat(input.CurrentGroupHashes.Except(previous.groupHashes))
+                    .Select(row => row.Split('|')[0]).Distinct().ToArray();
+                if (changed.Length > 0) result.Reasons.Add("직전 캐시 대비 입력 변경 · " + string.Join(", ", changed));
+            }
+            if (input.CacheIncomplete) result.Reasons.Add("로컬 번들·설정 파일이 없거나 저장된 기록과 다릅니다.");
+            else if (CanReuseCachedContent(input)) result.Reasons.Add("로컬 콘텐츠 재사용 가능");
             if (result.PlayerNeedsBuild)
             {
                 bool reuse = CanReuseCachedContent(input);
@@ -33,10 +44,20 @@ namespace UPlayGround.Tool.Editor.Build
             return result;
         }
 
+        public static bool CanSkipDeployment(BuildPreflightInput input) =>
+            input.Mode == BuildManagerMode.ContentOnly && !input.ForceContentBuild
+            && !Assess(input).ContentNeedsBuild
+            && (!CanReuseCachedContent(input) || input.PlayerCatalogHash == input.CachedCatalogHash);
+
+        public static bool NeedsContentBuild(BuildPreflightInput input) =>
+            input.Mode != BuildManagerMode.PlayerOnly && (input.ForceContentBuild
+                || (!CanReuseCachedContent(input) && !CanSkipDeployment(input)));
+
         public static bool CanReuseCachedContent(BuildPreflightInput input)
         {
             BuildManifest content = input.CachedContentManifest;
-            return input.CatalogExists && content != null && !string.IsNullOrEmpty(content.contentSourceHash)
+            return !input.CacheIncomplete && input.CatalogExists && content != null && !string.IsNullOrEmpty(content.contentSourceHash)
+                && !(input.CatalogWriteUtc < input.LatestContentSourceUtc)
                 && content.contentSourceHash == input.CurrentContentSourceHash
                 && content.unityVersion == input.ExpectedUnityVersion && content.buildTarget == input.ExpectedBuildTarget
                 && content.scriptsHash == input.CurrentScriptsHash && content.catalogHash == input.CachedCatalogHash;
@@ -135,6 +156,11 @@ namespace UPlayGround.Tool.Editor.Build
 
         private static void CheckExistingContent(BuildPreflightInput input, List<BuildIssue> issues)
         {
+            if (input.CacheIncomplete)
+            {
+                issues.Add(Error("콘텐츠 산출물이 누락되었거나 변경됐습니다. 전체 빌드를 실행하세요."));
+                return;
+            }
             if (!input.CatalogExists)
             {
                 issues.Add(Error("콘텐츠 카탈로그가 없습니다. 이 상태로 플레이어를 만들면 실행 시 Addressables 로드가 실패합니다. 콘텐츠를 먼저 빌드하세요."));

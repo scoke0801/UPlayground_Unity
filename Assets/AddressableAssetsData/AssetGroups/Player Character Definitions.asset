@@ -120,11 +120,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7ef24d1cc17a42b5a42f556ee646a3e4
-    m_Address: Player/Definition/Yeohwa
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fbb7af99239d0324e850d4ac74e4d436
     m_Address: Player/Definition/Yura
     m_ReadOnly: 0

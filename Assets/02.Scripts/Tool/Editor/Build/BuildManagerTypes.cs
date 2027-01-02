@@ -6,10 +6,10 @@ namespace UPlayGround.Tool.Editor.Build
     /// <summary>빌드 매니저가 수행하는 작업 종류.</summary>
     public enum BuildManagerMode
     {
-        /// <summary>콘텐츠(번들)를 새로 만든 뒤 플레이어를 빌드한다.</summary>
+        /// <summary>콘텐츠를 최신 상태로 맞춘 뒤 플레이어를 빌드한다.</summary>
         Full,
 
-        /// <summary>콘텐츠만 새로 만들어 기존 플레이어의 번들 폴더에 덮어쓴다. 코드·씬 목록이 같을 때만 허용한다.</summary>
+        /// <summary>기존 플레이어와 호환되는 콘텐츠만 차등 배포한다.</summary>
         ContentOnly,
 
         /// <summary>마지막 콘텐츠 빌드 결과를 그대로 사용해 플레이어만 빌드한다.</summary>
@@ -50,6 +50,9 @@ namespace UPlayGround.Tool.Editor.Build
         public string catalogHash;
         public string playerSettingsHash;
         public string contentSourceHash;
+        public string[] groupHashes;
+        public string outputStamp;
+        public string[] bundles;
     }
 
     /// <summary>사전 점검에 필요한 입력. 에디터 상태를 읽는 일은 호출자가 맡아 점검 로직을 순수하게 유지한다.</summary>
@@ -65,6 +68,10 @@ namespace UPlayGround.Tool.Editor.Build
         public string CurrentScriptsHash;
         public string CurrentPlayerSettingsHash;
         public string CurrentContentSourceHash;
+        public string[] CurrentGroupHashes;
+        public bool CacheIncomplete;
+        public bool PlayerContentIncomplete;
+        public bool ForceContentBuild;
         public bool BuildTargetMatches = true;
         public bool IsSupportedTarget = true;
         public IReadOnlyList<string> Scenes = Array.Empty<string>();

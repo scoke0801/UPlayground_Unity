@@ -55,6 +55,7 @@ Unity 6(6000.3.21f1) URP 싱글플레이 TPS 액션 게임이다. Animancer Pro 
 | C# 코드 | [구조 경계](.claude/rules/architecture.md), [컨벤션](.claude/rules/code-conventions.md), [판단 기준](Assets/docs/guide/CODE_AUTHORING_GUIDE.md) | 핫패스 할당 금지. 하위 모듈에서 매니저 싱글톤을 새로 참조하지 않음. 스크립트 이동 시 `.meta` 동반 |
 | C# 컴파일(Unity MCP) | [Hot Reload](Assets/docs/guide/HOT_RELOAD_USAGE_GUIDE.md) | 지원되는 변경은 Hot Reload, 아니면 정상 컴파일. 재시작을 기본 해법으로 쓰지 않음 |
 | 플레이 확인·입력·치트·맵 검증 | [playtest 스킬](.claude/skills/uplayground-playtest/SKILL.md) | `uplay_*` 도구와 격리 저장 사용 |
+| 몬스터 AI·공격 패턴 수정 전후 비교 | [일대일 자동 전투 도구](Tools/AgentMcp/Duel/README.md) | 격리 Play에서 같은 프로필·시드로 전투 로그와 영상을 비교한다. 체력·강인도 보정과 내부 판정 시점 조회를 사용하므로 체감 난이도는 사용자 테스트로 확인한다. |
 | 테스트 범위·버그 제보 | [테스트 지침](Assets/docs/guide/TEST_VALIDATION_GUIDE.md), [qa-intake 스킬](.claude/skills/qa-intake/SKILL.md), [품질 검수](Assets/docs/guide/INGAME_QUALITY_REVIEW_GUIDE.md) | 품질 검수는 큰 기능을 인수할 때만 사용 |
 | 전투(BT·Ability·MotionSet) | [전투 저작](Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md), [Ability 계약](.claude/rules/gameplay-ability.md), [GAS 스킬](.claude/skills/generate-gas-ability/SKILL.md), [BT 스킬](.claude/skills/generate-bt-json/SKILL.md) | 판단은 BT, 수치는 GAS, 타이밍은 MotionSet |
 | 카메라 | [이식 경계](Assets/docs/guide/CAMERA_MODULE_PORTABILITY_GUIDE.md), [가림](Assets/docs/guide/CAMERA_OCCLUSION_FADE_GUIDE.md) | Camera 내부에서 `Svc`·`IWorldActor`를 직접 쓰지 않음 |

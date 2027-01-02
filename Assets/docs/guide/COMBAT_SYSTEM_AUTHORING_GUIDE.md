@@ -172,7 +172,7 @@ MotionWarp 프로필과 `MotionImpactCatalogSO`의 타격 운동 데이터는 �
 
 - 툴 런처 `UPlayGround/게임플레이/전투/전투 모션 분석`에서 대상 카탈로그의 모델·무기·공격·런타임 카탈로그·반응 규칙을 확인하고 **런타임 타격 데이터 베이크 (전체 공격)**를 실행한다. MCP에서는 `CombatMotionImpactBaker.Bake(source)`를 사용한다. 다른 카탈로그가 이미 연결돼 있으면 소유권 충돌을 해결하며 강제로 덮어쓰지 않는다.
 - 베이크는 실제 해석된 `ActorAnimationMotionSet.motionImpactCatalog` 연결, 운동 표본, 출처 지문과 반응 규칙을 함께 갱신한다. 예외·미측정·stale 결과를 성공으로 처리하지 않는다.
-- Player 빌드 없이 `new UPlayGround.Animation.Editor.MotionImpactBuildValidation().OnPreprocessBuild(null)`로 전체 검증을 실행할 수 있다. MotionWarp도 변경했다면 6.1절 검사까지 수행한다. 첫 실패만 고치고 종료하지 않으며 전체 검증 통과를 확인한다.
+- Player 빌드에서는 운동 데이터를 자동 검사하지 않는다. 모션 저작 후 `UPlayGround.Animation.Editor.MotionImpactBuildValidation.ValidateAll()`로 전체 검증을 직접 실행한다. MotionWarp도 변경했다면 6.1절 검사까지 수행한다. 첫 실패만 고치고 종료하지 않으며 전체 검증 통과를 확인한다.
 - 반영 에셋과 검증 원문을 상태 문서에 연결한다. 실제 타격 감각은 사용자 플레이 확인과 구분한다. [라온 연결 누락 수정 사례](../../../docs/work-status/motion-impact-build-fix.md).
 
 

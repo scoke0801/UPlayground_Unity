@@ -26,6 +26,8 @@ UPlayground의 `uplay_*`를 우선 사용한다. [프로젝트 설계](../../../
 
 ## 격리 Play
 
+에디터 플레이 화면을 동영상으로 녹화할 때는 [Unity Recorder 촬영 절차](../../../.agents/skills/uplayground-recorder/SKILL.md)를 따른다. 아래 `capture`는 정지 화면 확인용이다.
+
 1. 코드·데이터 조회로 답할 수 있으면 그 경로에서 끝낸다. Play가 필요하면 `mcpforunity://editor/state`에서 UPlayground 인스턴스, Play 전환·컴파일·에셋 갱신·테스트 유휴를 확인한다. `uplay_state snapshot`의 `dirtyScenes`와 `compileFailed`도 확인한다. 사용자나 다른 작업이 Editor를 쓰고 있으면 조회와 오프라인 검사를 진행한다.
 2. `uplay_session start(character)`로 타이틀과 같은 새 게임 경로를 실행한다. `load(slot)`은 저장 복사본에서 시작하며, 현재 빌드 씬에 연결된 슬롯을 확인했을 때 사용한다. 알려진 불러오기 사례와 한계는 작업 상태를 확인한다. 두 호출은 `READY`나 실패까지 최대 240초를 기다렸다가 돌아오므로 `status`를 반복하지 않는다. 시간 초과, `PENDING`, 연결 오류로 끊겨도 작업은 계속되므로 `status`를 한 번 호출해 이어서 기다린다. `READY` 뒤 실제 `mapId`, `player`, `paused`, `ui`를 확인한다. 가이드 팝업은 `READY` 뒤 자동으로 닫히고 닫은 수는 `status`의 `dismissedGuides`에 남는다. 닫는 동안 입력 단계의 시간도 멈춘다. 팝업 자체를 확인할 때는 `start(guides=true)`로 시작하고 `{ "press": "Cancel", "map": "UI" }`로 닫는다. 시작 지급을 검사할 때는 `verify`의 `expected`와 `actual`을 직접 비교한다.
 3. `uplay_input list_actions(filter)`로 필요한 게임패드 바인딩을 확인한다. `run(requestId, steps)`에 연속 입력과 `wait`·`until`을 묶고 `status`에서 같은 `runId`의 마지막 결과와 관찰값을 읽는다. 도중에 멈춰야 하면 현재 작업의 입력을 `cancel`한다. 치트가 필요한 재현은 `uplay_cheat list`로 명령과 인자를 확인한 뒤 격리 세션에서 `run(requestId, command, args)`를 실행한다. `args`는 객체로 보낸다.

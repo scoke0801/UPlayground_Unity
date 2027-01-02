@@ -1,5 +1,7 @@
 # 프로젝트 검증 도구
 
+[일대일 자동 전투](AgentMcp/Duel/README.md)는 격리 Play에서 가상 패드로 플레이어를 조작하고 몬스터별 전투 기록과 선택한 경우 영상을 남긴다.
+
 산출물 정리와 아트 인수 조건은 [작업 하네스](Harness/README.md)에 있다.
 
 `Validate-Project.ps1`은 Unity 프로젝트의 컴파일과 자동 테스트를 같은 순서로 반복 실행하는 Windows용 진입점이다. 결과 XML과 Unity 로그는 Git 비추적 경로인 `Temp/ProjectValidation/`에 저장한다.

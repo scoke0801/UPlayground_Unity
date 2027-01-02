@@ -15,8 +15,9 @@
 
 | 주제 | 문서 |
 |---|---|
-| 몬스터 BT 개선 | [상태](../work-status/monster-bt-improvement/STATUS.md) · [사용자 테스트](../work-status/monster-bt-improvement/USER_TESTS.md) · [설계](../../Assets/docs/design/combat/monster/MONSTER_BT_BEHAVIOR_IMPROVEMENT_DESIGN.md) |
+| 몬스터 BT 개선 | [상태](../work-status/monster-bt-improvement/STATUS.md) · [계열별 일대일 점검](../work-status/monster-bt-improvement/DUEL_REVIEW.md) · [사용자 테스트](../work-status/monster-bt-improvement/USER_TESTS.md) · [설계](../../Assets/docs/design/combat/monster/MONSTER_BT_BEHAVIOR_IMPROVEMENT_DESIGN.md) |
 | 보스 첫 조우 | [상태](../work-status/boss-intro.md) |
+| 보스 브레이크 구조 | [설계](../../Assets/docs/design/combat/monster/BOSS_BREAK_REWORK_DESIGN.html) |
 | 흑기사 | [상태](../work-status/dark-knight.md) · [설계](../../Assets/docs/design/combat/monster/DARK_KNIGHT_DESIGN.md) |
 | 그리핀 | [보스전](../work-status/griffin-boss.md) · [보스 연결](../work-status/griffin-boss-encounter.md) · [회전 공격](../work-status/griffin-spin.md) · [설계](../../Assets/docs/design/combat/monster/GRIFFIN_BOSS_DESIGN.md) |
 | 드래곤 3종 | [상태](../work-status/dragon-bosses.md) · [설계](../../Assets/docs/design/combat/monster/DRAGON_BOSSES.md) |
